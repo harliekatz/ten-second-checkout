@@ -15,7 +15,13 @@ export function useStoreCart(domain: string) {
     open: draft?.store === domain,
     close: () => {
       setDraft(null);
-      setTimeout(() => document.querySelector<HTMLElement>('.who .up button')?.focus());
+      // The button that opened it. Without one, the page's heading.
+      setTimeout(() =>
+        (
+          document.querySelector<HTMLElement>('.match, .who .up button') ??
+          document.querySelector<HTMLElement>('h1')
+        )?.focus(),
+      );
     },
   };
 }

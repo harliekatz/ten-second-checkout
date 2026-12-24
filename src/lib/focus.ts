@@ -1,3 +1,5 @@
+import { motionAllowed } from './motion';
+
 /** Moves the keyboard and screen reader to a section's heading. */
 export function focusHeading(id: string) {
   const section = document.getElementById(id);
@@ -5,6 +7,13 @@ export function focusHeading(id: string) {
   if (!target) return;
   target.tabIndex = -1;
   target.focus({ preventScroll: true });
+}
+
+/** Shows another code on the same store page, with the keyboard on its button. */
+export function goToOffer(id: string) {
+  const offer = document.getElementById(`offer-${id}`);
+  offer?.scrollIntoView({ block: 'center', behavior: motionAllowed() ? 'smooth' : 'auto' });
+  offer?.querySelector<HTMLElement>('.act')?.focus({ preventScroll: true });
 }
 
 const GLIDE_MS = 850;

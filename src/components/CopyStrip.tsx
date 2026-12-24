@@ -15,7 +15,7 @@ import { StoreLogo } from './StoreLogo';
 /** The cart link ignores a press in its first moments, so a double tap can't send anyone off. */
 const DOUBLE_TAP_MS = 500;
 
-export const StripLogo = ({ offer, scale }: { offer: FeaturedCode; scale: number }) => (
+const StripLogo = ({ offer, scale }: { offer: FeaturedCode; scale: number }) => (
   <div className="strip-logo">
     <Link to={routes.store(offer.domain)} aria-label={`All ${offer.store} codes`}>
       <StoreLogo name={offer.store} domain={offer.domain} scale={scale} eager />

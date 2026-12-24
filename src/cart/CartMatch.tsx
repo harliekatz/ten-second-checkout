@@ -47,8 +47,7 @@ const QUESTIONS: Record<string, { question: string; answers: Answer[] } | undefi
   },
 };
 
-const minimumOf = (offer: Code): Cents =>
-  Number(offer.eligibility.minimum?.replace('$', '') ?? 0) * 100;
+const minimumOf = (offer: Code): Cents => Number(offer.minimum?.replace('$', '') ?? 0) * 100;
 
 interface MatchProps {
   name: string;
@@ -161,7 +160,7 @@ function MatchBySubtotal({ codes, redeem }: MatchProps) {
                 ? `Add ${formatMoney(minimum - submitted)} to use it.`
                 : minimum
                   ? `Your ${formatMoney(submitted)} order reaches the ${formatMoney(minimum)} minimum.`
-                  : 'No minimum listed.';
+                  : 'No minimum.';
               return (
                 <Match key={offer.code} offer={offer} fits={fits} advice={advice} redeem={redeem} />
               );
@@ -173,12 +172,16 @@ function MatchBySubtotal({ codes, redeem }: MatchProps) {
   );
 }
 
-/** The highest minimum the order reaches comes first, then the ones it's closest to. */
-function sortByFit(codes: Code[], subtotal: Cents) {
-  const score = (offer: Code) => {
-    const minimum = minimumOf(offer);
-    return subtotal >= minimum ? minimum : -minimum;
-  };
+/** What a code could take off this order. It only decides the order they're listed in and is never shown, because some items may not count. */
+function estimate({ amount }: Code, subtotal: Cents): Cents {
+  const value = Number(/\d+/.exec(amount)?.[0] ?? 0);
+  return amount.startsWith('$') ? value * 100 : (subtotal * value) / 100;
+}
+
+/** The codes the order qualifies for come first, the one that could save the most at the top. Then the ones it's closest to. */
+export function sortByFit(codes: Code[], subtotal: Cents) {
+  const score = (offer: Code) =>
+    subtotal >= minimumOf(offer) ? estimate(offer, subtotal) : -minimumOf(offer);
   return [...codes].sort((a, b) => score(b) - score(a));
 }
 

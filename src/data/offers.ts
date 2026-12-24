@@ -1,6 +1,6 @@
 /**
  * Every code, sale and condition the pages show, read from offers.json.
- * The file is a dated snapshot. Nothing here is fetched, and nothing updates on its own.
+ * The file is a snapshot, and nothing updates on its own. Results, their times and some conditions are examples. The README says which.
  */
 import raw from './offers.json';
 
@@ -21,17 +21,30 @@ export interface Proof {
   ago?: string;
 }
 
-export interface Eligibility {
-  who: string;
-  /** Not everyone can use it. */
-  limited?: boolean;
-  /** The order minimum, like "$75". */
-  minimum?: string;
-  worksOn: string[];
-  excludes: string[];
-  /** What nobody has confirmed. It gets its own list, so a gap never reads as a yes. */
-  unconfirmed: string[];
-  ends?: string;
+/** How strong the evidence is that a code works now: recent successes, mixed results, or nothing recent. */
+export interface Trust {
+  level: 'good' | 'mixed' | 'none';
+  text: string;
+}
+
+export interface Result {
+  worked: boolean;
+  /** What was in the cart. */
+  cart: string;
+  /** What happened to the total. */
+  outcome: string;
+  by: 'Checkout test' | 'Shopper';
+  when: string;
+}
+
+/** One style from the store's own sale page, with the label that says a code covers it. */
+export interface LabeledExample {
+  name: string;
+  kind: string;
+  price: string;
+  label: string;
+  /** On the store's site. */
+  photo: string;
 }
 
 export interface Code {
@@ -41,16 +54,28 @@ export interface Code {
   /** The offer in a phrase, for short lists and screen readers. */
   amount: string;
   scope: string;
-  /** Each amount with the condition that earns it. One for most codes, three where the discount comes in steps. */
-  steps: [amount: string, condition: string][];
-  /** Conditions that eligibility doesn't already cover. */
-  tags: string[];
-  /** A label to look for on the store's own product pages. */
-  look?: { label: string; link: string };
+  /** The order minimum, like "$75". */
+  minimum?: string;
   proof?: Proof;
   uses?: string;
-  eligibility: Eligibility;
+  /** The amount, set large on its coupon. */
+  headline: string;
+  /** The one condition that decides whether it applies. */
+  condition: string;
+  /** Each amount and what earns it, where the discount comes in steps. */
+  steps?: [amount: string, condition: string][];
+  /** Only what could rule someone out: who it's for, what it leaves out, and an end that's close. */
+  facts?: { kind: 'who' | 'not' | 'ends'; text: string }[];
+  trust: Trust;
+  /** "Not published" is always one of them, so a gap never reads as a yes. */
+  terms: [term: string, answer: string][];
+  results: Result[];
+  ifRefused: string;
+  /** Where the terms came from. */
   source?: { label: string; url?: string };
+  tryNext?: { id: string; code: string };
+  /** For a code that only covers styles with a label on the store's own pages. */
+  label?: { stylesUrl: string; example: LabeledExample };
 }
 
 /** A code with an amount but few published terms. */
@@ -80,8 +105,9 @@ export interface StoreOffers {
   codes: Code[];
   moreCodes: MinorCode[];
   sales: Sale[];
-  /** Codes from other stores, for the row that ends the page. */
-  elsewhere: string[];
+  questions?: { question: string; answer: string }[];
+  /** For a store without codes, how the ones people send in did. */
+  tried?: Result[];
 }
 
 /** One code in a list that mixes stores. */
@@ -100,6 +126,9 @@ export interface FeaturedCode {
 }
 
 export const STORES = raw.stores as unknown as Record<string, StoreOffers | undefined>;
+/** Whether any of its codes are in this prototype. */
+export const hasCodes = (domain: string) =>
+  Object.hasOwn(STORES, domain) && STORES[domain]!.codes.length > 0;
 export const READ_ON = raw.readOn;
 
 export const FEATURED_CODES: FeaturedCode[] = raw.featured.map(({ store: domain, code, tags }) => {
@@ -121,11 +150,6 @@ export const FEATURED_CODES: FeaturedCode[] = raw.featured.map(({ store: domain,
     confirmedBy: found.proof.by,
   };
 });
-
-export const codesElsewhere = (domain: string): FeaturedCode[] =>
-  (STORES[domain]?.elsewhere ?? []).flatMap(
-    (code) => FEATURED_CODES.find((f) => f.code === code) ?? [],
-  );
 
 export const PROOF_LABEL: Record<ProofSource, string> = {
   test: 'Checkout tested',

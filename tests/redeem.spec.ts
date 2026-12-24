@@ -18,8 +18,8 @@ test('one press copies the code and opens the store’s cart in the same tab', a
 
 test('Back returns to the same place on the page', async ({ page }) => {
   await page.goto('/store/vistaprint.com');
-  await page.getByRole('button', { name: /^View \d+ more$/ }).click();
-  const code = page.locator('#more ~ ul .act').nth(10);
+  await page.getByRole('button', { name: 'Show 16 more codes' }).click();
+  const code = page.locator('.less .act').nth(10);
   await code.scrollIntoViewIfNeeded();
   const before = await page.evaluate(() => scrollY);
   await code.click();
@@ -70,4 +70,21 @@ test('the homepage copies without leaving', async ({ page, stores }) => {
   await expect(page.getByRole('status').filter({ hasText: 'COZY20 copied.' })).toBeAttached();
   expect(stores.visited).toEqual([]);
   expect(await pasted(page)).toBe('COZY20');
+});
+
+test('a refused code points to another one on the page', async ({ page }) => {
+  await page.goto('/store/crocs.com');
+  await page.getByRole('button', { name: 'Terms and recent results for VISA15' }).click();
+  for (const title of ['Terms', 'Recent results', 'If it’s refused'])
+    await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Go to COZY20' }).click();
+  await expect(redeemButton(page, 'COZY20')).toBeFocused();
+});
+
+test('Nike’s coupon still shows the label when its photo is blocked', async ({ page }) => {
+  await page.goto('/store/nike.com');
+  await page.locator('.listing img').dispatchEvent('error');
+  await expect(page.locator('.listing img')).toHaveCount(0);
+  await expect(page.getByText('Extra 25% off w/ code FINISH')).toBeVisible();
+  await expect(redeemButton(page, 'FINISH')).toBeVisible();
 });

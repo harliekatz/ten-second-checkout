@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useDraft } from '@/cart/draft';
 import { Footer, Header } from '@/components/Layout';
+import { hasCodes } from '@/data/offers';
 import { focusHeading } from '@/lib/focus';
 import { navigate, routes, usePath } from '@/lib/router';
 import { CartPage } from '@/pages/CartPage';
@@ -9,6 +10,7 @@ import { ListedStorePage } from '@/pages/ListedStorePage';
 import { NoCodesPage } from '@/pages/NoCodesPage';
 import { StorePage, hasFullRecord } from '@/pages/StorePage';
 import { StoresPage } from '@/pages/StoresPage';
+import { UnlistedStorePage } from '@/pages/UnlistedStorePage';
 
 const STORE = '/store/';
 
@@ -29,7 +31,8 @@ export function App() {
   if (!domain) return <NotFoundPage />;
   if (domain === 'apple.com') return <NoCodesPage />;
   if (hasFullRecord(domain)) return <StorePage key={domain} domain={domain} />;
-  return <ListedStorePage key={domain} domain={domain} />;
+  if (hasCodes(domain)) return <ListedStorePage key={domain} domain={domain} />;
+  return <UnlistedStorePage key={domain} domain={domain} />;
 }
 
 function domainFrom(segment: string) {

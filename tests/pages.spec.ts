@@ -13,6 +13,7 @@ const PAGES = [
   ['/store/sephora.com', 'Sephora promo codes'],
   ['/store/crocs.com', 'Crocs promo codes'],
   ['/store/apple.com', 'Apple promo codes'],
+  ['/store/constructor', 'We can’t find constructor.'],
   ['/store/temu.com', 'Temu promo codes'],
   ['/store/nosuchstore.example', 'We can’t find nosuchstore.example.'],
   ['/nothing-here', 'We can’t find that page.'],
@@ -42,7 +43,7 @@ test('search opens a store with the keyboard, and a refresh stays there', async 
   await expect(page).toHaveURL('/store/crocs.com');
   await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
   await page.reload();
-  await expect(redeemButton(page, 'SUNNYDEAL20')).toBeVisible();
+  await expect(redeemButton(page, 'COZY20')).toBeVisible();
 });
 
 test('categories filter the store list, and "All stores" brings it back', async ({
@@ -76,13 +77,24 @@ test('"How we verify" leads to the homepage section from another page', async ({
   await expect(page.getByRole('heading', { name: 'How codes are verified' })).toBeInViewport();
 });
 
-test('eligibility lists what works, what does not and what nobody has confirmed', async ({
-  page,
-}) => {
-  await page.goto('/store/nike.com');
-  await page.getByRole('button', { name: /^What’s eligible/ }).click();
-  for (const title of ['Works on', 'Doesn’t work on', 'Not confirmed'])
-    await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible();
+test('everything on a store page that opens has no accessibility violations', async ({ page }) => {
+  await page.goto('/store/vistaprint.com');
+  await page.getByRole('button', { name: 'Terms and recent results for AFFBMSM' }).click();
+  await page.getByRole('button', { name: 'Show 16 more codes' }).click();
+  await page.getByRole('button', { name: 'How to use a code' }).click();
+  await page.getByText('Can I use two codes?').click();
+  await expect(page.getByText('VistaPrint takes one code per order.')).toBeVisible();
+  await expect(page.getByText('Not published')).toBeVisible();
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  expect(violations.map((v) => `${v.id}: ${v.nodes[0].target}`)).toEqual([]);
+});
+
+test('a store without codes says what was tried and how else to save', async ({ page }) => {
+  await page.goto('/store/apple.com');
+  await expect(page.getByRole('heading', { name: 'No Apple codes right now' })).toBeVisible();
+  await page.getByRole('button', { name: 'What we tried' }).click();
+  await expect(page.getByText('AirPods Pro')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Ways to save at Apple' })).toBeVisible();
 });
 
 test('the phone on the homepage runs with animation on', async ({ page }) => {

@@ -1,50 +1,48 @@
-/** A well-known store that rarely offers codes. The page says so, and shows the other ways to pay less. */
-import { useEffect } from 'react';
-import { CartPanel } from '@/cart/CartPanel';
+/** Apple rarely offers codes. The page says so first, says how that's known, and puts what does save money right under it. */
+import { CaretDown } from '@phosphor-icons/react/dist/csr/CaretDown';
+import { useId } from 'react';
 import { useStoreCart } from '@/cart/useStoreCart';
-import { SaleRows } from '@/components/Coupon';
-import { Footer, Header } from '@/components/Layout';
-import { StoreColumns } from '@/components/StoreColumns';
-import { CodesElsewhere, NoCodes, StoreHeading } from '@/components/StorePageParts';
+import { Results, TrustLine } from '@/components/Results';
+import { OtherWaysToSave, StoreLayout } from '@/components/StoreLayout';
 import { STORES } from '@/data/offers';
-import { track } from '@/lib/events';
+import { useOpenDetails, useRestorePlace } from '@/hooks/useReturn';
 
 const DOMAIN = 'apple.com';
 
 export function NoCodesPage() {
-  const { name, sales } = STORES[DOMAIN]!;
-  const cartPanel = useStoreCart(DOMAIN);
-  useEffect(() => {
-    document.title = `${name} promo codes | SimplyCodes`;
-    track('view', undefined, DOMAIN);
-  }, [name]);
+  useRestorePlace();
+  // There's nothing to match a cart with here, so one added for another store is put away.
+  useStoreCart(DOMAIN);
+  const store = STORES[DOMAIN]!;
+  const details = useOpenDetails();
+  const triedId = useId();
+  const open = details.open === DOMAIN;
   return (
-    <>
-      <Header />
-      <main id="main" className="wrap store" data-side="">
-        <StoreColumns
-          name={name}
-          domain={DOMAIN}
-          heading={<StoreHeading name={name} domain={DOMAIN} />}
-        >
-          {cartPanel.open && (
-            <CartPanel
-              domain={DOMAIN}
-              name={name}
-              codes={[]}
-              onClose={cartPanel.close}
-              redeem={() => null}
-            />
-          )}
-          <NoCodes
-            body={`${name} rarely offers public promo codes, so it’s fine to check out without one.`}
-            asOf="Dec 23"
-          />
-          <SaleRows store={name} sales={sales} />
-        </StoreColumns>
-        <CodesElsewhere domain={DOMAIN} />
-      </main>
-      <Footer />
-    </>
+    <StoreLayout domain={DOMAIN} store={store}>
+      <div className="cpn none">
+        <h2>No {store.name} codes right now</h2>
+        <p>{store.name} rarely offers them. You can check out without one.</p>
+        <div className="none-by">
+          <TrustLine level="none" text="Last checked 2 hours ago" />
+          <button
+            type="button"
+            className="det"
+            aria-expanded={open}
+            aria-controls={triedId}
+            onClick={() => details.toggle(DOMAIN)}
+          >
+            What we tried
+            <CaretDown size={14} weight="bold" aria-hidden="true" />
+          </button>
+        </div>
+        {open && (
+          <div id={triedId}>
+            <Results list={store.tried!} />
+          </div>
+        )}
+      </div>
+      <OtherWaysToSave title={`Ways to save at ${store.name}`} sales={store.sales} large />
+      <p className="paid">We may earn a commission.</p>
+    </StoreLayout>
   );
 }

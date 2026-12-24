@@ -6,6 +6,7 @@ import { navigate, routes } from '@/lib/router';
 import { track } from '@/lib/events';
 import {
   TOP_STORES,
+  countAt,
   countCodes,
   domainIn,
   findStores,
@@ -161,7 +162,7 @@ export function StoreSearch({ small }: { small?: boolean }) {
                     <StoreLogo name={s.name} domain={s.domain} scale={0.46} />
                   </span>
                   <b>{s.name}</b>
-                  <span>{s.count ? countCodes(s.count) : 'No codes right now'}</span>
+                  <span>{s.count ? countCodes(countAt(s)) : 'No codes right now'}</span>
                 </li>
               ))}
             </ul>

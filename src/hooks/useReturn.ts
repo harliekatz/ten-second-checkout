@@ -5,6 +5,7 @@
  */
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { currentDraft, setDraft, type Draft } from '@/cart/draft';
+import { track } from '@/lib/events';
 
 interface Departure {
   at: number;
@@ -27,6 +28,22 @@ export const openSections: Pick<Departure, 'details' | 'allCodes'> = {
   details: null,
   allCodes: false,
 };
+
+/** One coupon's details open at a time, and still open after Back. */
+export function useOpenDetails() {
+  const [open, setOpen] = useState(() => returningVisit()?.details ?? null);
+  useEffect(() => {
+    openSections.details = open;
+    return () => {
+      openSections.details = null;
+    };
+  }, [open]);
+  const toggle = (id: string) => {
+    if (open !== id) track('details_opened', id);
+    setOpen(open === id ? null : id);
+  };
+  return { open, toggle };
+}
 
 export function rememberDeparture(code: string) {
   const draft = currentDraft();

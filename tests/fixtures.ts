@@ -1,8 +1,11 @@
 import { test as base, expect, type Page } from '@playwright/test';
 
+const PHOTO = 'https://static.nike.com/';
+const EMPTY_PICTURE = '<svg xmlns="http://www.w3.org/2000/svg" width="592" height="592"/>';
+
 /**
  * Every test fails on a console error, an uncaught error or a request to another site.
- * Stores are replaced with a blank page, so nothing here touches a real one.
+ * Stores are replaced with a blank page and Nike's photo with an empty picture, so nothing here touches a real site.
  */
 export const test = base.extend<{ stores: { visited: string[] } }>({
   stores: [
@@ -17,6 +20,8 @@ export const test = base.extend<{ stores: { visited: string[] } }>({
         (url) => url.protocol.startsWith('http') && url.origin !== baseURL,
         (route) => {
           const request = route.request();
+          if (request.url().startsWith(PHOTO) && new URL(page.url()).pathname === '/store/nike.com')
+            return route.fulfill({ contentType: 'image/svg+xml', body: EMPTY_PICTURE });
           if (!request.isNavigationRequest()) problems.push(`Requested ${request.url()}`);
           visited.push(request.url());
           return route.fulfill({ contentType: 'text/html', body: '<title>The store</title>' });

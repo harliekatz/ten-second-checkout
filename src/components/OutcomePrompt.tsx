@@ -7,7 +7,7 @@ import { useEffect, useRef } from 'react';
 import { nextStep, type NextStep } from '@/data/nextSteps';
 import type { Outcome, StoreVisit } from '@/hooks/useStoreVisit';
 import { trackStoreLink } from '@/lib/events';
-import { motionAllowed } from '@/lib/motion';
+import { goToOffer } from '@/lib/focus';
 import { ExternalIcon } from './OfferParts';
 
 const ANSWERS: [Outcome, string][] = [
@@ -121,10 +121,4 @@ function NextAction({
         </button>
       );
   }
-}
-
-function goToOffer(id: string) {
-  const offer = document.getElementById(`offer-${id}`);
-  offer?.scrollIntoView({ block: 'center', behavior: motionAllowed() ? 'smooth' : 'auto' });
-  offer?.querySelector<HTMLElement>('.act')?.focus({ preventScroll: true });
 }

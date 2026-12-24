@@ -90,14 +90,31 @@ test('Back brings an answer back, and a new cart replaces it', async ({ page }) 
   await expect(page).toHaveURL(/vistaprint\.com\/c/);
   await page.goBack();
   await expect(panel.getByRole('heading')).toHaveText('AFFBMSM should save you about $27.64');
+  // A new cart comes in by way of the homepage.
+  await page.getByRole('link', { name: 'SimplyCodes home' }).click();
   const chooser = page.waitForEvent('filechooser');
-  await page.getByRole('button', { name: /^Upload screenshot/ }).click();
+  await page.getByRole('button', { name: /^Upload a screenshot/ }).click();
   await (await chooser).setFiles(picture);
+  await page.getByRole('main').getByRole('button', { name: 'VistaPrint' }).click();
   await expect(panel.getByRole('heading')).toHaveText('What does your cart say?');
 });
 
+test('matching a code asks one question, and closing it returns to the button', async ({
+  page,
+}) => {
+  await page.goto('/store/sephora.com');
+  const match = page.getByRole('button', { name: 'Match a code to my cart' });
+  await match.click();
+  const panel = page.getByRole('region', { name: 'Codes for my cart' });
+  await panel.getByRole('button', { name: 'Full-size fragrance' }).click();
+  await expect(panel.getByRole('link', { name: /^SAVESCENTS/ })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(panel).toBeHidden();
+  await expect(match).toBeFocused();
+});
+
 test('a file that is not a picture is turned down', async ({ page }) => {
-  await page.goto('/store/nike.com');
+  await page.goto('/store/temu.com');
   const chooser = page.waitForEvent('filechooser');
   await page.getByRole('button', { name: /^Upload screenshot/ }).click();
   await (await chooser).setFiles({ ...picture, name: 'a.pdf', mimeType: 'application/pdf' });

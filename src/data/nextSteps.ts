@@ -18,7 +18,7 @@ const TRY_NEW20 = { kind: 'try', id: 'vp-new20', code: 'NEW20' } as const;
 const LABELED_STYLES = {
   kind: 'link',
   label: 'See labeled styles',
-  url: STORES['nike.com']!.codes[0].look!.link,
+  url: STORES['nike.com']!.codes[0].label!.stylesUrl,
 } as const;
 
 const NIKE: Record<Outcome, NextStep> = {

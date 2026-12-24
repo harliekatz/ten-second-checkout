@@ -178,7 +178,12 @@ export const Header = ({
   </header>
 );
 
-export const Footer = () => (
+export const Footer = ({
+  hideDate,
+}: {
+  /** Not every code on the page is from that day. */
+  hideDate?: boolean;
+}) => (
   <footer className="foot">
     <div className="wrap">
       <Wordmark height={28} />
@@ -188,8 +193,9 @@ export const Footer = () => (
       </nav>
       <p>SimplyCodes may earn a commission when you buy through its links.</p>
       <p>
-        Store names and logos belong to their owners. Design prototype, codes from {READ_ON}. Usage
-        counts, times and some offer details are examples.
+        Store names and logos belong to their owners. Design prototype
+        {!hideDate && `, codes from ${READ_ON}`}. Usage counts, times and some offer details are
+        examples.
       </p>
     </div>
   </footer>

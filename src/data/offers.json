@@ -6,7 +6,7 @@
     { "store": "crocs.com", "code": "SUNNYDEAL20", "tags": ["$100+ orders"] },
     { "store": "sephora.com", "code": "GRK4DB3K", "tags": ["Foundation", "Members"] },
     { "store": "vistaprint.com", "code": "SAVEBIG", "tags": ["$100+ orders", "Members"] },
-    { "store": "crocs.com", "code": "COZY20", "tags": ["Storewide"] }
+    { "store": "crocs.com", "code": "COZY20", "tags": ["Full-price styles"] }
   ],
   "stores": {
     "nike.com": {
@@ -18,35 +18,59 @@
           "code": "FINISH",
           "amount": "25% off",
           "scope": "select styles",
-          "steps": [["25% off", "select styles"]],
-          "tags": [],
           "proof": { "by": "user", "on": "Dec 15", "ago": "20h ago" },
           "uses": "8.2K",
-          "eligibility": {
-            "who": "Everyone",
-            "worksOn": ["Styles marked Extra 25% off", "Marked styles already on sale"],
-            "excludes": ["New releases", "Launch sneakers", "Gift cards"],
-            "unconfirmed": ["The full list of excluded styles"]
-          },
+          "headline": "25% off",
+          "condition": "Works only on Nike styles with this label under the price.",
+          "trust": { "level": "good", "text": "Last reported working 20 hours ago" },
+          "terms": [
+            ["Works on", "Styles labeled “Extra 25% off”, including some already on sale"],
+            ["Doesn’t work on", "New releases and anything marked “excluded from site promotions”"],
+            ["Ends", "No date given"],
+            ["Not published", "A full list of excluded styles"]
+          ],
+          "results": [
+            {
+              "worked": true,
+              "cart": "Labeled shoes",
+              "outcome": "$95 to $71.25",
+              "by": "Shopper",
+              "when": "20 hours ago"
+            },
+            {
+              "worked": true,
+              "cart": "Labeled shoes on sale",
+              "outcome": "$92.97 to $69.73",
+              "by": "Checkout test",
+              "when": "1 day ago"
+            },
+            {
+              "worked": false,
+              "cart": "Shoes without the label",
+              "outcome": "Not accepted",
+              "by": "Shopper",
+              "when": "2 days ago"
+            }
+          ],
+          "ifRefused": "Check your item for the label. Without it, the code won’t lower the price. We have no other Nike code.",
           "source": {
             "label": "Nike’s sale page",
             "url": "https://www.nike.com/w/finish-strong-sale-9xiq9"
           },
-          "look": {
-            "label": "Extra 25% off",
-            "link": "https://www.nike.com/w/finish-strong-sale-9xiq9"
+          "label": {
+            "stylesUrl": "https://www.nike.com/w/finish-strong-sale-9xiq9",
+            "example": {
+              "name": "Nike V5 RNR",
+              "kind": "Men’s Shoes",
+              "price": "$95",
+              "label": "Extra 25% off w/ code FINISH",
+              "photo": "https://static.nike.com/a/images/t_web_pw_592_v2/f_auto/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/2326519c-bc7b-4df4-b721-7c466e18b6d1/NIKE+V5+RNR.png"
+            }
           }
         }
       ],
       "moreCodes": [],
       "sales": [
-        {
-          "amount": "Up to 40% off",
-          "scope": "Finish Strong sale",
-          "tags": ["No code needed"],
-          "url": "https://www.nike.com/w/finish-strong-sale-9xiq9",
-          "action": "Shop sale"
-        },
         {
           "amount": "Free shipping",
           "tags": ["$50+ orders", "Members only"],
@@ -60,8 +84,7 @@
           "url": "https://www.nike.com/promo-code",
           "action": "Who qualifies"
         }
-      ],
-      "elsewhere": ["COZY20", "GRK4DB3K", "AFFBMSM"]
+      ]
     },
     "vistaprint.com": {
       "name": "VistaPrint",
@@ -72,67 +95,135 @@
           "code": "AFFBMSM",
           "amount": "15-25% off",
           "scope": "by number of products",
-          "steps": [
-            ["15% off", "1 product"],
-            ["20% off", "2 products"],
-            ["25% off", "3 products"]
-          ],
-          "tags": ["$100 off at most"],
           "proof": { "by": "shopper", "on": "Dec 5", "ago": "12h ago" },
           "uses": "6.1K",
-          "eligibility": {
-            "who": "Everyone",
-            "worksOn": ["Business cards", "Signs and banners", "Mugs and clothing"],
-            "excludes": ["Delivery", "Logo boxes", "Design services", "Digital products"],
-            "unconfirmed": ["Whether several of one item count as one product"],
-            "ends": "Dec 31"
-          },
-          "source": { "label": "other coupon sites" }
+          "headline": "15-25% off",
+          "condition": "On most products",
+          "steps": [
+            ["15%", "on 1 product"],
+            ["20%", "on 2"],
+            ["25%", "on 3"]
+          ],
+          "trust": { "level": "good", "text": "Last reported working 12 hours ago" },
+          "terms": [
+            ["Works on", "Most products, up to $100 off"],
+            ["Doesn’t work on", "Delivery, logo boxes, design services, digital products"],
+            ["Ends", "Dec 31"],
+            ["Not published", "Whether several of one item count as one product"]
+          ],
+          "results": [
+            {
+              "worked": true,
+              "cart": "2 products",
+              "outcome": "$90 to $72",
+              "by": "Shopper",
+              "when": "12 hours ago"
+            },
+            {
+              "worked": true,
+              "cart": "1 product",
+              "outcome": "$40 to $34",
+              "by": "Checkout test",
+              "when": "1 day ago"
+            },
+            {
+              "worked": false,
+              "cart": "A $40 mug on sale for $28",
+              "outcome": "Went up to $34",
+              "by": "Checkout test",
+              "when": "2 days ago"
+            }
+          ],
+          "ifRefused": "Take it off if your total went up. If this is your first order, try NEW20.",
+          "source": { "label": "other coupon sites" },
+          "tryNext": { "id": "vp-new20", "code": "NEW20" }
         },
         {
           "id": "vp-savebig",
           "code": "SAVEBIG",
           "amount": "$15-55 off",
           "scope": "orders of $100+",
-          "steps": [
-            ["$15 off", "$100+ order"],
-            ["$30 off", "$150+ order"],
-            ["$55 off", "$250+ order"]
-          ],
-          "tags": [],
+          "minimum": "$100",
           "proof": { "by": "shopper", "on": "Dec 2", "ago": "1d ago" },
           "uses": "2.3K",
-          "eligibility": {
-            "who": "Members",
-            "limited": true,
-            "minimum": "$100",
-            "worksOn": ["Business cards", "Signs and banners", "Mugs and clothing"],
-            "excludes": ["Delivery", "Logo boxes", "Design services", "Digital products"],
-            "unconfirmed": ["Whether you need to sign in"],
-            "ends": "Dec 31"
-          },
-          "source": { "label": "other coupon sites" }
+          "headline": "$15-55 off",
+          "condition": "For members, on orders of $100 or more",
+          "steps": [
+            ["$15", "on $100+"],
+            ["$30", "on $150+"],
+            ["$55", "on $250+"]
+          ],
+          "trust": { "level": "good", "text": "Last reported working 1 day ago" },
+          "terms": [
+            ["Works on", "Most products"],
+            ["Doesn’t work on", "Delivery, logo boxes, design services, digital products"],
+            ["Ends", "Dec 31"],
+            ["Not published", "What counts as a member"]
+          ],
+          "results": [
+            {
+              "worked": true,
+              "cart": "A $120 order",
+              "outcome": "$120 to $105",
+              "by": "Shopper",
+              "when": "1 day ago"
+            },
+            {
+              "worked": true,
+              "cart": "A $260 order",
+              "outcome": "$260 to $205",
+              "by": "Shopper",
+              "when": "3 days ago"
+            },
+            {
+              "worked": false,
+              "cart": "A $90 order",
+              "outcome": "Not accepted",
+              "by": "Checkout test",
+              "when": "4 days ago"
+            }
+          ],
+          "ifRefused": "Sign in, and check that you’re at $100 before delivery. Under $100, try AFFBMSM.",
+          "source": { "label": "other coupon sites" },
+          "tryNext": { "id": "vp-affbmsm", "code": "AFFBMSM" }
         },
         {
           "id": "vp-new20",
           "code": "NEW20",
           "amount": "20% off",
           "scope": "your first order",
-          "steps": [["20% off", "your first VistaPrint order"]],
-          "tags": ["$100 off at most"],
           "proof": { "by": "shopper", "on": "Nov 27" },
-          "eligibility": {
-            "who": "New customers",
-            "limited": true,
-            "worksOn": ["Business cards", "Signs and banners", "Mugs and clothing"],
-            "excludes": ["Delivery", "Logo boxes", "Design services", "Digital products"],
-            "unconfirmed": ["Whether you need to sign in"],
-            "ends": "June 30, 2027"
-          },
+          "headline": "20% off",
+          "condition": "On your first VistaPrint order",
+          "trust": { "level": "good", "text": "Last reported working 3 days ago" },
+          "terms": [
+            ["Works on", "Most products, up to $100 off"],
+            ["Doesn’t work on", "Delivery, logo boxes, design services, digital products"],
+            ["Ends", "June 30, 2027"],
+            ["Not published", "Whether you need to sign in"]
+          ],
+          "results": [
+            {
+              "worked": true,
+              "cart": "A first order",
+              "outcome": "$75 to $60",
+              "by": "Shopper",
+              "when": "3 days ago"
+            },
+            {
+              "worked": false,
+              "cart": "A second order",
+              "outcome": "Not accepted",
+              "by": "Checkout test",
+              "when": "5 days ago"
+            }
+          ],
+          "ifRefused": "You may need to sign in. If you’ve ordered before, try AFFBMSM.",
           "source": {
             "label": "VistaPrint’s offer terms",
             "url": "https://www.vistaprint.com/offers"
-          }
+          },
+          "tryNext": { "id": "vp-affbmsm", "code": "AFFBMSM" }
         }
       ],
       "moreCodes": [
@@ -273,7 +364,16 @@
           "action": "Who qualifies"
         }
       ],
-      "elsewhere": ["FINISH", "COZY20", "GRK4DB3K"]
+      "questions": [
+        {
+          "question": "Can I use two codes?",
+          "answer": "No. VistaPrint takes one code per order."
+        },
+        {
+          "question": "Why was I charged for delivery?",
+          "answer": "Delivery is free from $100 after your code. A code can take you below that."
+        }
+      ]
     },
     "sephora.com": {
       "name": "Sephora",
@@ -284,49 +384,107 @@
           "code": "GRK4DB3K",
           "amount": "20% off",
           "scope": "foundation, for members",
-          "steps": [["20% off", "foundation"]],
-          "tags": ["Sign in first"],
           "proof": { "by": "user", "on": "Dec 22", "ago": "12h ago" },
           "uses": "3.4K",
-          "eligibility": {
-            "who": "Beauty Insiders",
-            "limited": true,
-            "worksOn": ["Liquid foundation", "Powder foundation"],
-            "excludes": ["Value sets", "Minis", "Sale items"],
-            "unconfirmed": ["Whether tinted moisturizer counts"],
-            "ends": "Dec 31"
-          }
-        },
-        {
-          "id": "SAVESCENTS",
-          "code": "SAVESCENTS",
-          "amount": "20% off",
-          "scope": "full-size fragrance",
-          "steps": [["20% off", "full-size fragrance"]],
-          "tags": ["Sign in first"],
-          "eligibility": {
-            "who": "Beauty Insiders",
-            "limited": true,
-            "worksOn": ["Full-size perfume", "Full-size cologne"],
-            "excludes": ["Travel sizes", "Gift sets", "Candles"],
-            "unconfirmed": ["When it last worked"]
-          }
+          "headline": "20% off",
+          "condition": "On foundation",
+          "facts": [{ "kind": "who", "text": "Beauty Insider members only" }],
+          "trust": { "level": "good", "text": "Last reported working 12 hours ago" },
+          "terms": [
+            ["Members", "Free to join"],
+            ["Works on", "Liquid and powder foundation"],
+            ["Doesn’t work on", "Value sets, minis and sale items"],
+            ["Ends", "Dec 31"],
+            ["Not published", "Whether tinted moisturizer counts"]
+          ],
+          "results": [
+            {
+              "worked": true,
+              "cart": "Liquid foundation, signed in",
+              "outcome": "$48 to $38.40",
+              "by": "Shopper",
+              "when": "12 hours ago"
+            },
+            {
+              "worked": false,
+              "cart": "The same, signed out",
+              "outcome": "Not accepted",
+              "by": "Checkout test",
+              "when": "1 day ago"
+            },
+            {
+              "worked": false,
+              "cart": "Lipstick",
+              "outcome": "No change",
+              "by": "Shopper",
+              "when": "2 days ago"
+            }
+          ],
+          "ifRefused": "Sign in to Beauty Insider, then try it again. It only lowers foundation."
         },
         {
           "id": "GIFTNOW",
           "code": "GIFTNOW",
           "amount": "Free shipping",
           "scope": "for members",
-          "steps": [["Free shipping", "Same-Day or Fast Delivery"]],
-          "tags": ["Sign in first"],
-          "eligibility": {
-            "who": "Beauty Insiders",
-            "limited": true,
-            "worksOn": ["Same-Day Delivery", "Fast Delivery"],
-            "excludes": ["Standard shipping", "Store pickup"],
-            "unconfirmed": ["Which ZIP codes are covered"],
-            "ends": "Dec 24"
-          }
+          "headline": "Free shipping",
+          "condition": "With Same-Day or Fast Delivery",
+          "facts": [
+            { "kind": "who", "text": "Beauty Insider members only" },
+            { "kind": "ends", "text": "Ends in 2 days" }
+          ],
+          "trust": { "level": "good", "text": "Last reported working 1 day ago" },
+          "terms": [
+            ["Members", "Free to join"],
+            ["Works on", "Same-Day and Fast Delivery"],
+            ["Doesn’t work on", "Standard shipping and store pickup"],
+            ["Ends", "In 2 days"],
+            ["Not published", "Which ZIP codes are covered"]
+          ],
+          "results": [
+            {
+              "worked": true,
+              "cart": "Same-Day Delivery",
+              "outcome": "$6.95 to free",
+              "by": "Shopper",
+              "when": "1 day ago"
+            },
+            {
+              "worked": false,
+              "cart": "Standard shipping",
+              "outcome": "Not accepted",
+              "by": "Checkout test",
+              "when": "2 days ago"
+            }
+          ],
+          "ifRefused": "Sign in, choose Same-Day or Fast Delivery, then enter it."
+        },
+        {
+          "id": "SAVESCENTS",
+          "code": "SAVESCENTS",
+          "amount": "20% off",
+          "scope": "full-size fragrance",
+          "headline": "20% off",
+          "condition": "On full-size perfume and cologne",
+          "facts": [{ "kind": "who", "text": "Beauty Insider members only" }],
+          "trust": { "level": "none", "text": "No reports in the last month" },
+          "terms": [
+            ["Members", "Free to join"],
+            ["Works on", "Full-size perfume and cologne"],
+            ["Doesn’t work on", "Travel sizes, gift sets and candles"],
+            ["Ends", "No date given"],
+            ["Not published", "Whether it’s still running"]
+          ],
+          "results": [
+            {
+              "worked": true,
+              "cart": "Full-size perfume",
+              "outcome": "$120 to $96",
+              "by": "Shopper",
+              "when": "5 weeks ago"
+            }
+          ],
+          "ifRefused": "Sign in to Beauty Insider, then try it again. If it’s refused twice, it has probably ended."
         }
       ],
       "moreCodes": [],
@@ -344,63 +502,127 @@
           "url": "https://www.sephora.com/",
           "action": "Join free"
         }
-      ],
-      "elsewhere": ["COZY20", "FINISH", "AFFBMSM"]
+      ]
     },
     "crocs.com": {
       "name": "Crocs",
       "cart": { "label": "cart", "url": "https://www.crocs.com/cart" },
       "codes": [
         {
+          "id": "COZY20",
+          "code": "COZY20",
+          "amount": "20% off",
+          "scope": "full-price styles",
+          "proof": { "by": "shopper", "on": "Dec 16", "ago": "2h ago" },
+          "uses": "1.6K",
+          "headline": "20% off",
+          "condition": "On full-price styles",
+          "facts": [{ "kind": "not", "text": "Not clearance or limited editions" }],
+          "trust": { "level": "good", "text": "Last reported working 2 hours ago" },
+          "terms": [
+            ["Works on", "Full-price styles and Jibbitz charms"],
+            ["Doesn’t work on", "Clearance, limited editions and gift cards"],
+            ["Ends", "Jan 4"],
+            ["Not published", "Whether it adds to a sale price"]
+          ],
+          "results": [
+            {
+              "worked": true,
+              "cart": "Full-price clogs",
+              "outcome": "$60 to $48",
+              "by": "Shopper",
+              "when": "2 hours ago"
+            },
+            {
+              "worked": false,
+              "cart": "Clearance sandals",
+              "outcome": "No change",
+              "by": "Checkout test",
+              "when": "1 day ago"
+            }
+          ],
+          "ifRefused": "It skips clearance. If your order is $100 or more, try SUNNYDEAL20.",
+          "tryNext": { "id": "SUNNYDEAL20", "code": "SUNNYDEAL20" }
+        },
+        {
           "id": "SUNNYDEAL20",
           "code": "SUNNYDEAL20",
           "amount": "$20 off",
           "scope": "orders of $100+",
-          "steps": [["$20 off", "your order"]],
-          "tags": [],
+          "minimum": "$100",
           "proof": { "by": "shopper", "on": "Dec 18", "ago": "1h ago" },
           "uses": "5.0K",
-          "eligibility": {
-            "who": "Everyone",
-            "minimum": "$100",
-            "worksOn": ["Clogs and sandals", "Jibbitz charms", "Kids’ styles"],
-            "excludes": ["Gift cards", "Limited editions"],
-            "unconfirmed": ["Whether sale items count toward $100"],
-            "ends": "Dec 31"
-          }
-        },
-        {
-          "id": "COZY20",
-          "code": "COZY20",
-          "amount": "20% off",
-          "scope": "storewide",
-          "steps": [["20% off", "storewide"]],
-          "tags": [],
-          "proof": { "by": "shopper", "on": "Dec 16", "ago": "2h ago" },
-          "uses": "1.6K",
-          "eligibility": {
-            "who": "Everyone",
-            "worksOn": ["Full-price styles", "Jibbitz charms"],
-            "excludes": ["Limited editions", "Clearance", "Gift cards"],
-            "unconfirmed": ["Whether it adds to a sale price"],
-            "ends": "Jan 4"
-          }
+          "headline": "$20 off",
+          "condition": "On orders of $100 or more",
+          "facts": [{ "kind": "not", "text": "Not gift cards or limited editions" }],
+          "trust": { "level": "good", "text": "Last reported working 1 hour ago" },
+          "terms": [
+            ["Works on", "Clogs, sandals, kids’ styles and Jibbitz charms"],
+            ["Doesn’t work on", "Gift cards and limited editions"],
+            ["Ends", "Dec 31"],
+            ["Not published", "Whether sale items count toward $100"]
+          ],
+          "results": [
+            {
+              "worked": true,
+              "cart": "A $112 order",
+              "outcome": "$112 to $92",
+              "by": "Shopper",
+              "when": "1 hour ago"
+            },
+            {
+              "worked": true,
+              "cart": "A $104 order",
+              "outcome": "$104 to $84",
+              "by": "Checkout test",
+              "when": "1 day ago"
+            },
+            {
+              "worked": false,
+              "cart": "An $89 order",
+              "outcome": "Not accepted",
+              "by": "Shopper",
+              "when": "1 day ago"
+            }
+          ],
+          "ifRefused": "Check that you’re at $100 without gift cards. From $75, try VISA15.",
+          "tryNext": { "id": "VISA15", "code": "VISA15" }
         },
         {
           "id": "VISA15",
           "code": "VISA15",
           "amount": "$15 off",
           "scope": "orders of $75+",
-          "steps": [["$15 off", "your order"]],
-          "tags": [],
+          "minimum": "$75",
           "proof": { "by": "shopper", "on": "Dec 21" },
-          "eligibility": {
-            "who": "Everyone",
-            "minimum": "$75",
-            "worksOn": ["Clogs and sandals", "Kids’ styles"],
-            "excludes": ["Gift cards", "Limited editions"],
-            "unconfirmed": ["Whether you have to pay with a Visa"]
-          }
+          "headline": "$15 off",
+          "condition": "On orders of $75 or more",
+          "facts": [{ "kind": "not", "text": "Not gift cards or limited editions" }],
+          "trust": { "level": "good", "text": "Last reported working 3 days ago" },
+          "terms": [
+            ["Works on", "Clogs, sandals and kids’ styles"],
+            ["Doesn’t work on", "Gift cards and limited editions"],
+            ["Ends", "No date given"],
+            ["Not published", "Whether you have to pay with a Visa"]
+          ],
+          "results": [
+            {
+              "worked": true,
+              "cart": "An $80 order",
+              "outcome": "$80 to $65",
+              "by": "Shopper",
+              "when": "3 days ago"
+            },
+            {
+              "worked": false,
+              "cart": "A $70 order",
+              "outcome": "Not accepted",
+              "by": "Checkout test",
+              "when": "4 days ago"
+            }
+          ],
+          "ifRefused": "You may have to pay with a Visa. If your items are full price, try COZY20.",
+          "tryNext": { "id": "COZY20", "code": "COZY20" }
         }
       ],
       "moreCodes": [],
@@ -418,8 +640,7 @@
           "url": "https://www.crocs.com/",
           "action": "See terms"
         }
-      ],
-      "elsewhere": ["FINISH", "GRK4DB3K", "AFFBMSM"]
+      ]
     },
     "apple.com": {
       "name": "Apple",
@@ -454,7 +675,29 @@
           "action": "Who qualifies"
         }
       ],
-      "elsewhere": ["FINISH", "COZY20", "GRK4DB3K"]
+      "tried": [
+        {
+          "worked": false,
+          "cart": "AirPods Pro",
+          "outcome": "Not accepted",
+          "by": "Checkout test",
+          "when": "2 hours ago"
+        },
+        {
+          "worked": false,
+          "cart": "A MacBook Air",
+          "outcome": "Not accepted",
+          "by": "Shopper",
+          "when": "1 day ago"
+        },
+        {
+          "worked": false,
+          "cart": "An iPad case",
+          "outcome": "Not accepted",
+          "by": "Checkout test",
+          "when": "4 days ago"
+        }
+      ]
     }
   },
   "comparison": {

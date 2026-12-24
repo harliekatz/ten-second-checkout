@@ -3,14 +3,14 @@ import { describe, expect, it } from 'vitest';
 import logoSizes from './logoSizes.json';
 import { nextStep } from './nextSteps';
 import raw from './offers.json';
-import { FEATURED_CODES, STORES, codesElsewhere, isRestriction } from './offers';
+import { FEATURED_CODES, STORES, isRestriction } from './offers';
 import { loadStores } from './stores';
 
 const stores = Object.entries(STORES).map(([domain, store]) => ({ domain, ...store! }));
 const urls = stores.flatMap((s) => [
   s.cart?.url,
   ...s.sales.map((sale) => sale.url),
-  ...s.codes.flatMap((c) => [c.source?.url, c.look?.link]),
+  ...s.codes.flatMap((c) => [c.source?.url, c.label?.stylesUrl, c.label?.example.photo]),
 ]);
 
 /** offers.json is edited by hand or regenerated, so this checks what the types can't. */
@@ -22,23 +22,41 @@ describe('offers.json', () => {
     const ids = stores.flatMap((s) => [...s.codes, ...s.moreCodes].map((c) => c.id));
     expect(new Set(ids).size).toBe(ids.length);
   });
-  it('says what every full coupon leaves out and what is not confirmed', () => {
+  it('says for every code what it covers, what it leaves out, when it ends and what is not published', () => {
     for (const { codes } of stores)
-      for (const { eligibility, steps } of codes) {
-        expect(steps.length).toBeGreaterThan(0);
-        expect(eligibility.excludes.length).toBeGreaterThan(0);
-        expect(eligibility.unconfirmed.length).toBeGreaterThan(0);
+      for (const { terms, results, ifRefused } of codes) {
+        const named = terms.map(([term]) => term);
+        for (const term of ['Works on', 'Doesn’t work on', 'Ends', 'Not published'])
+          expect(named).toContain(term);
+        expect(results.length).toBeGreaterThan(0);
+        expect(ifRefused).not.toBe('');
       }
   });
-  it('never calls a result a checkout test, because none on record is one', () => {
-    for (const { codes } of stores) for (const c of codes) expect(c.proof?.by).not.toBe('test');
+  it('calls recent evidence good only where the latest result worked', () => {
+    for (const { codes } of stores)
+      for (const { trust, results } of codes)
+        if (trust.level === 'good') {
+          expect(results[0].worked).toBe(true);
+          expect(trust.text).toBe(`Last reported working ${results[0].when}`);
+        }
   });
-  it('suggests codes from other stores only', () => {
-    for (const { domain, elsewhere } of stores) {
-      const offers = codesElsewhere(domain);
-      expect(offers).toHaveLength(elsewhere.length);
-      expect(offers.map((o) => o.domain)).not.toContain(domain);
+  it('gives the same time on the homepage as on the store page', () => {
+    for (const { store: domain, code } of raw.featured) {
+      const offer = STORES[domain]!.codes.find((c) => c.code === code)!;
+      const short = offer.results[0].when.replace(/ (hour|day)s? /, (_, unit) => `${unit[0]} `);
+      expect(offer.proof!.ago).toBe(short);
     }
+  });
+  it('sends a refused code only to another code on the same page', () => {
+    for (const { codes } of stores)
+      for (const { id, tryNext } of codes) {
+        if (!tryNext) continue;
+        expect(tryNext.id).not.toBe(id);
+        expect(codes.find((c) => c.id === tryNext.id)?.code).toBe(tryNext.code);
+      }
+  });
+  it('has no working code on record for Apple, which says it has none', () => {
+    expect(STORES['apple.com']!.tried!.some((r) => r.worked)).toBe(false);
   });
   it('compares only codes the VistaPrint page shows', () => {
     const shown = STORES['vistaprint.com']!.codes.map((c) => c.code);

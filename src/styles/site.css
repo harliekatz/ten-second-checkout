@@ -19,7 +19,6 @@ body,
 h1,
 h2,
 h3,
-h4,
 p,
 ul,
 ol,
@@ -50,8 +49,7 @@ img {
 }
 h1,
 h2,
-h3,
-h4 {
+h3 {
   font-weight: 750;
   letter-spacing: -0.025em;
   line-height: 1.1;
@@ -176,10 +174,6 @@ summary::-webkit-details-marker {
 .lead {
   max-width: 60ch;
   margin-top: 8px;
-  color: var(--dim);
-}
-.fine {
-  font-size: 0.875rem;
   color: var(--dim);
 }
 .err {
@@ -517,39 +511,9 @@ summary::-webkit-details-marker {
 .cpn-in > * {
   padding: 18px 26px;
 }
-/* An amount and the condition that earns it are one thing to read, so they're set as one block. Three amounts are three blocks. */
-.off h3 {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 40px;
-}
-.need {
-  margin-top: 10px;
-}
-.need p {
-  line-height: 1.4;
-}
-.tag {
-  display: inline-block;
-  font-weight: 650;
-}
 /* Three sources, three marks. Green belongs to a check, and a shopper's report stays neutral. */
 [data-by='shopper'] svg {
   color: var(--text);
-}
-.need .in {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  min-height: 32px;
-  font-size: 0.9375rem;
-  font-weight: 550;
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
-  text-underline-offset: 0.22em;
-}
-.need .in {
-  min-height: 0;
 }
 /* The part you take with you starts at a fine perforation, with one small nick where a cutter would start. */
 .take {
@@ -564,29 +528,6 @@ summary::-webkit-details-marker {
 .cpn .take {
   position: relative;
   align-self: stretch;
-}
-.cpn-in > .take::before {
-  content: '';
-  position: absolute;
-  inset: 10px auto 10px -1.5px;
-  width: 3px;
-  background: radial-gradient(circle at 50% 50%, var(--perf) 1.4px, #0000 1.7px) 0 0 / 3px 8px
-    repeat-y;
-}
-.cpn-in > .take::after {
-  content: '';
-  position: absolute;
-  left: -7px;
-  top: -8px;
-  width: 14px;
-  height: calc(100% + 16px);
-  pointer-events: none;
-  background:
-    radial-gradient(circle 7px at 50% 7px, var(--bg) 6px, var(--rim) 6.2px 6.9px, #0000 7.2px) 0 0 /
-      14px 14px no-repeat,
-    radial-gradient(circle 7px at 50% 7px, var(--bg) 6px, var(--rim) 6.2px 6.9px, #0000 7.2px) 0
-      100% / 14px 14px no-repeat;
-  clip-path: inset(7px 0);
 }
 /* The code is the button, with what it does written small inside it. Copying makes the box shorter to let the way to the cart in, and the code itself stays where it was. */
 .code {
@@ -664,37 +605,7 @@ summary::-webkit-details-marker {
 .code.act:active {
   transform: scale(0.985);
 }
-.details {
-  margin: -6px 12px 0;
-  padding: 26px 26px 14px;
-  border: 1px solid var(--line);
-  border-top: 0;
-  border-radius: 0 0 var(--R) var(--R);
-  font-size: 0.9375rem;
-  background: var(--sunk);
-}
-.details > p {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 4px;
-  min-height: 44px;
-  margin-top: 12px;
-  font-size: 0.875rem;
-  color: var(--dim);
-}
-.details a {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  color: var(--text);
-}
-.details p .t {
-  margin-left: auto;
-  color: var(--text);
-}
-li[data-out] .cpn,
-.sheet li[data-out] {
+li[data-out] .cpn {
   opacity: 1;
 }
 /* A code the store turned down stops asking to be pressed. What to do next is right under it. */
@@ -707,18 +618,6 @@ li[data-out] .take .cart {
 }
 li[data-out] .take {
   grid-template-columns: minmax(0, 1fr);
-}
-
-@media (min-width: 1200px) {
-  .cpn-in > .take {
-    padding-inline: 20px;
-  }
-}
-/* With room for it, an amount and its condition run on one line and read as a phrase. A hairline keeps three phrases apart. */
-@media (min-width: 1200px) {
-  .cpns .off h3 {
-    gap: 8px 22px;
-  }
 }
 
 /* What an order needs, a few words each. The ones that can rule someone out are brighter and outlined; the rest only inform. */
@@ -927,54 +826,6 @@ li[data-out] .take {
 .strip:has(.act:active) {
   transform: scale(0.992);
 }
-.strips[data-row] {
-  --stub: 128px;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-top: 16px;
-}
-.strip[data-small] {
-  grid-template-columns: 78px minmax(0, 1fr) var(--stub);
-  min-height: 72px;
-  background: none;
-}
-.strip[data-small] .strip-logo {
-  padding-left: 14px;
-}
-.strip[data-small] .strip-logo .logo {
-  max-width: 56px;
-  max-height: 24px;
-}
-.strip[data-small] .strip-off {
-  padding: 8px 6px 9px 4px;
-}
-.strip[data-small] .open-cart {
-  margin-left: 0;
-  white-space: nowrap;
-}
-.strip[data-small] h3 {
-  white-space: nowrap;
-  font-size: 1.0625rem;
-  font-weight: 750;
-  letter-spacing: -0.025em;
-}
-.strip[data-small] .strip-top {
-  gap: 4px 8px;
-}
-.strip[data-small] .code {
-  width: calc(100% - 20px);
-  min-height: 38px;
-  padding: 0 8px;
-  gap: 5px;
-  background: none;
-}
-.strip[data-small] .code b {
-  font-size: 0.8125rem;
-  letter-spacing: 0;
-}
-.strip[data-small] .strip-off > p {
-  margin-top: 3px;
-  font-size: 0.8125rem;
-}
 
 /* ---------- a store ---------- */
 .store,
@@ -1004,43 +855,14 @@ li[data-out] .take {
   margin-top: 5px;
   color: var(--dim);
 }
-.who p b {
-  font-weight: 600;
-  color: var(--text);
-}
 .who > .up {
   margin-left: auto;
-}
-.sale {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px 24px;
-  margin-bottom: 14px;
-  padding: 0 26px;
-}
-.sale b {
-  font-weight: 650;
-}
-.sale .t {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  flex: none;
-  min-height: 44px;
-}
-.store > .fine {
-  margin-top: 14px;
 }
 .store > section {
   margin-top: clamp(44px, 5vw, 68px);
 }
-.store h2,
-.cartpage h2 {
+.store h2 {
   font-size: 1.5rem;
-}
-.store > .panel {
-  margin-top: 0;
 }
 .panel {
   scroll-margin-top: 16px;
@@ -1053,11 +875,6 @@ li[data-out] .take {
 }
 .cpns .how {
   padding: 12px 26px 6px;
-}
-.sheet > li > .how,
-.sheet > li > div:has(.how) {
-  grid-column: 1 / -1;
-  padding-top: 12px;
 }
 .how p {
   max-width: 62ch;
@@ -1087,101 +904,6 @@ li[data-out] .take {
   padding-inline: 14px;
   font-weight: 550;
 }
-.sheet {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 16px;
-}
-.sheet > li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 236px;
-  align-items: center;
-  gap: 0 20px;
-  min-height: 108px;
-  padding: 14px 16px 14px 20px;
-  border: 1px solid var(--rim);
-  border-radius: var(--R);
-  background: var(--card);
-}
-.sheet h3 {
-  font-size: 1.25rem;
-  letter-spacing: -0.02em;
-}
-.sheet h3 + p {
-  margin-top: 3px;
-  font-weight: 550;
-  line-height: 1.3;
-}
-.when {
-  margin-top: 4px;
-  font-size: 0.875rem;
-  line-height: 1.35;
-  color: var(--dim);
-}
-.when[data-bad] {
-  font-weight: 550;
-  color: var(--warn);
-}
-.when svg {
-  display: inline;
-  margin-right: 5px;
-  vertical-align: -3px;
-}
-.sheet .take,
-.sheet .take:has(.cart) {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 4px;
-}
-.sheet .code {
-  min-height: 46px;
-  padding: 0 12px;
-  background: none;
-}
-.sheet .code b {
-  font-size: 0.9375rem;
-}
-.sheet .code small {
-  font-size: 0.8125rem;
-}
-.sheet .tags {
-  margin-top: 6px;
-}
-.sheet .tags li {
-  padding: 2px 8px 3px;
-  font-size: 0.8125rem;
-}
-.sheet .cart {
-  min-height: 32px;
-  padding: 0;
-  font-size: 0.9375rem;
-  color: var(--text);
-  background: none;
-  box-shadow: none;
-}
-.sheet .cart:hover {
-  text-decoration: underline;
-  transform: none;
-}
-.more-codes > .btn {
-  margin-top: 18px;
-}
-.store .elsewhere h2 {
-  font-size: 1.25rem;
-}
-.zero .cpn-in {
-  grid-template-columns: minmax(0, 1fr);
-}
-.zero .cpn-in > div {
-  padding: 26px 28px;
-}
-.zero h2 {
-  font-size: 1.625rem;
-}
-.zero p {
-  margin-top: 8px;
-  max-width: 58ch;
-}
 .live {
   display: flex;
   flex-wrap: wrap;
@@ -1207,9 +929,6 @@ li[data-out] .take {
   border-radius: var(--R);
   background: var(--raise);
   box-shadow: var(--rest);
-}
-.cartpage .panel {
-  margin-top: 22px;
 }
 .cartpage h1 {
   font-size: clamp(1.75rem, 3vw, 2.5rem);
@@ -2021,36 +1740,8 @@ legend {
   border: 1.5px solid var(--edge);
   background: none;
 }
-.sheet .take[data-redeem] .code {
-  gap: 1px;
-  min-height: 60px;
-  padding: 6px 12px 8px;
-  background: var(--tint);
-}
-.sheet .take[data-redeem] .code b {
-  font-size: 1.0625rem;
-}
-.sheet .take[data-redeem] .code small {
-  font-size: 0.875rem;
-}
-.sheet .take[data-redeem] .cart {
-  min-height: 44px;
-  font-size: 0.9375rem;
-  box-shadow: inset 0 0 0 1px var(--edge);
-}
-.sheet .take[data-redeem] .cart:hover {
-  text-decoration: none;
-}
 a.code {
   text-decoration: none;
-}
-.two {
-  display: inline-flex;
-  flex: none;
-  gap: 4px;
-}
-.strips[data-row]:has([data-redeem]) {
-  --stub: 146px;
 }
 
 /* ---------- how codes are verified ---------- */
@@ -2088,9 +1779,6 @@ a.code {
     font-size: 0.8125rem;
     letter-spacing: 0;
   }
-  .strip[data-small] {
-    grid-template-columns: 78px minmax(0, 1fr) var(--stub);
-  }
   .strip {
     grid-template-columns: 92px minmax(0, 1fr) var(--stub);
   }
@@ -2101,27 +1789,6 @@ a.code {
     max-width: 68px;
   }
   /* One row at every size. Without room for three, it moves sideways. */
-  .strips[data-row] {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(300px, 1fr);
-    grid-auto-rows: auto;
-    margin: 6px calc(-1 * var(--gut)) 0;
-    padding: 10px var(--gut);
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    scroll-padding-inline: var(--gut);
-    scrollbar-width: none;
-  }
-  .strips[data-row]::-webkit-scrollbar {
-    display: none;
-  }
-  .strips[data-row] > li {
-    scroll-snap-align: start;
-  }
-  .strip[data-small] .open-cart svg {
-    display: none;
-  }
   .cpn-in {
     grid-template-columns: minmax(0, 1fr) 292px;
   }
@@ -2150,15 +1817,12 @@ a.code {
   .answer .take {
     max-width: 440px;
   }
-  .sheet {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .bar:not([data-bare]) nav > a:last-child {
     display: none;
   }
 }
 @media (max-width: 1023px) {
-  .strips:not([data-row]) {
+  .strips {
     grid-template-columns: minmax(0, 1fr);
     gap: 10px;
   }
@@ -2167,7 +1831,7 @@ a.code {
   .strip-off > p > span:last-child:not(:first-child) {
     display: none;
   }
-  .strips:not([data-row]) h3 {
+  .strips h3 {
     font-size: 1.1875rem;
   }
 }
@@ -2237,7 +1901,7 @@ a.code {
   .check figure {
     max-width: 420px;
   }
-  .strips:not([data-row]) {
+  .strips {
     grid-template-columns: minmax(0, 1fr);
     gap: 10px;
   }
@@ -2282,14 +1946,8 @@ a.code {
   }
 }
 @media (max-width: 767px) {
-  .t,
-  .need .in {
+  .t {
     min-height: 44px;
-  }
-  .need .in {
-    display: flex;
-    width: fit-content;
-    margin-left: 0;
   }
   .bar > .wrap {
     flex-wrap: wrap;
@@ -2359,15 +2017,6 @@ a.code {
     grid-template-rows: none;
     min-height: 0;
   }
-  .cpn-in > .off {
-    padding: 18px 16px 6px;
-  }
-  .cpn-in > .off:not(:has(.more)) {
-    padding-bottom: 14px;
-  }
-  .cpn-in > .take {
-    padding: 16px 16px 18px;
-  }
   .cpns .cpn .take:has(.cart) {
     grid-template-columns: minmax(min-content, 1fr) auto;
   }
@@ -2381,39 +2030,8 @@ a.code {
   .cart {
     padding-inline: 14px;
   }
-  .cpn-in > .take::before {
-    inset: -1.5px 10px auto 10px;
-    width: auto;
-    height: 3px;
-    background: radial-gradient(circle at 50% 50%, var(--perf) 1.4px, #0000 1.7px) 0 0 / 8px 3px
-      repeat-x;
-  }
-  .cpn-in > .take::after {
-    left: -8px;
-    top: -7px;
-    width: calc(100% + 16px);
-    height: 14px;
-    background:
-      radial-gradient(circle 7px at 50% 7px, var(--bg) 6px, var(--rim) 6.2px 6.9px, #0000 7.2px) 0
-        0 / 14px 14px no-repeat,
-      radial-gradient(circle 7px at 50% 7px, var(--bg) 6px, var(--rim) 6.2px 6.9px, #0000 7.2px)
-        100% 0 / 14px 14px no-repeat;
-    clip-path: inset(0 7px);
-  }
-  .off h3 {
-    gap: 10px 20px;
-  }
-  .off h3[data-n='3'] {
-    flex-wrap: nowrap;
-    justify-content: space-between;
-    gap: 8px;
-  }
   .cpns .how {
     padding: 12px 0 6px;
-  }
-  .details {
-    margin-inline: 8px;
-    padding: 22px 16px 18px;
   }
   .who {
     display: grid;
@@ -2462,27 +2080,6 @@ a.code {
   .up-t {
     font-size: 0.9375rem;
   }
-  .sale {
-    display: grid;
-    gap: 0;
-    margin-bottom: 8px;
-    padding: 0;
-    line-height: 1.4;
-  }
-  .sale .t {
-    justify-self: start;
-  }
-  .zero .cpn-in > div {
-    padding: 22px 18px;
-  }
-  .sheet > li {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-    padding: 16px;
-  }
-  .sheet .code {
-    min-height: 48px;
-  }
   .fits li {
     grid-template-columns: minmax(0, 1fr);
     padding: 14px;
@@ -2490,20 +2087,20 @@ a.code {
   .check .sub {
     grid-template-columns: minmax(0, 1fr) auto;
   }
-  .strips:not([data-row]) {
+  .strips {
     --stub: 148px;
     grid-auto-rows: auto;
   }
-  .strips:not([data-row]) .strip {
+  .strips .strip {
     grid-template-columns: auto minmax(0, 1fr) var(--stub);
     gap: 0 12px;
     padding: 12px 0 12px 14px;
     column-gap: 0;
   }
-  .strips:not([data-row]) :is(.strip-off, .strip-top) {
+  .strips :is(.strip-off, .strip-top) {
     display: contents;
   }
-  .strips:not([data-row]) .strip-logo {
+  .strips .strip-logo {
     grid-area: 1 / 1;
     padding: 0 10px 0 0;
   }
@@ -2515,55 +2112,56 @@ a.code {
     position: absolute;
     inset: -12px -8px -6px -14px;
   }
-  .strips:not([data-row]) .logo {
+  .strips .logo {
     max-width: 60px;
     max-height: 22px;
   }
-  .strips:not([data-row]) h3 {
+  .strips h3 {
     grid-area: 1 / 2;
     font-size: 1.125rem;
     white-space: nowrap;
   }
-  .strips:not([data-row]) .tags {
+  .strips .tags {
     grid-area: 2 / 1 / 3 / 3;
     margin-top: 6px;
   }
-  .strips:not([data-row]) .strip-off > p {
+  .strips .strip-off > p {
     grid-area: 3 / 1 / 4 / 3;
   }
   .strip-off > p > span:last-child:not(:first-child) {
     display: none;
   }
-  .strips:not([data-row]) .strip-off > p {
+  .strips .strip-off > p {
     flex-wrap: nowrap;
     white-space: nowrap;
     font-size: 0.8125rem;
   }
   /* The outline and the check already say it was copied. */
-  .strips:not([data-row]) .strip-off > p > b:not([data-bad]):has(+ .open-cart) {
+  .strips .strip-off > p > b:not([data-bad]):has(+ .open-cart) {
     display: none;
   }
-  .strips:not([data-row]) .open-cart {
+  .strips .open-cart {
     margin-left: 0;
   }
-  .strips:not([data-row]) .code {
+  .strips .code {
     grid-area: 1 / 3 / 4 / 4;
     width: calc(100% - 20px);
     padding: 0 8px;
     gap: 5px;
   }
-  .strips:not([data-row]) .code b {
+  .strips .code b {
     font-size: 0.75rem;
     letter-spacing: 0;
   }
   .opts {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     width: 100%;
   }
   .opts .btn {
     padding-inline: 8px;
     font-size: 0.9375rem;
+    white-space: normal;
   }
   .panel {
     padding: 20px 16px 16px;
@@ -2634,28 +2232,28 @@ a.code {
   }
 }
 @media (max-width: 359px) {
-  .strips:not([data-row]) {
+  .strips {
     --stub: 132px;
   }
-  .strips:not([data-row]) .strip {
+  .strips .strip {
     grid-template-rows: auto;
   }
-  .strips:not([data-row]) .strip-logo {
+  .strips .strip-logo {
     grid-area: 1 / 1 / 2 / 3;
   }
-  .strips:not([data-row]) h3 {
+  .strips h3 {
     grid-area: 2 / 1 / 3 / 3;
   }
-  .strips:not([data-row]) .tags {
+  .strips .tags {
     grid-area: 3 / 1 / 4 / 3;
   }
-  .strips:not([data-row]) .strip-off > p {
+  .strips .strip-off > p {
     grid-area: 4 / 1 / 5 / 3;
   }
-  .strips:not([data-row]) .strip-off > p:has(.open-cart) {
+  .strips .strip-off > p:has(.open-cart) {
     white-space: normal;
   }
-  .strips:not([data-row]) .code {
+  .strips .code {
     grid-area: 1 / 3 / 5 / 4;
     width: calc(100% - 12px);
     padding: 0 6px;

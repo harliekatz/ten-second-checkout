@@ -1,4 +1,6 @@
 /** The store list and its search. The best-known stores load with the page, the other 670 or so when someone goes looking. */
+import { STORES, hasCodes } from './offers';
+
 export interface StoreEntry {
   name: string;
   domain: string;
@@ -97,6 +99,9 @@ export const loadStores = () =>
   ));
 export const loadedStores = () => all ?? [...TOP_STORES, ...WITHOUT_CODES];
 
+/** The number beside a store's name is the number of codes on its page. For the other stores it's SimplyCodes' own count. */
+export const countAt = ({ domain, count }: StoreEntry) =>
+  hasCodes(domain) ? STORES[domain]!.codes.length + STORES[domain]!.moreCodes.length : count;
 export const countCodes = (n: number) => `${n} ${n === 1 ? 'code' : 'codes'}`;
 
 /** Well-known names first, then whoever has the most codes. */
