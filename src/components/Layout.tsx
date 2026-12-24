@@ -194,8 +194,8 @@ export const Footer = ({
       <p>SimplyCodes may earn a commission when you buy through its links.</p>
       <p>
         Store names and logos belong to their owners. Design prototype
-        {!hideDate && `, codes from ${READ_ON}`}. Usage counts, times and some offer details are
-        examples.
+        {!hideDate && `, codes from ${READ_ON}`}. Usage counts, results, times and some offer
+        details are examples.
       </p>
     </div>
   </footer>
