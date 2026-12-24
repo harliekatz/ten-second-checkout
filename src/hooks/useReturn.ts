@@ -107,6 +107,7 @@ export function useRestorePlace() {
       untouched = false;
       listeners.abort();
       clearTimeout(done);
+      history.scrollRestoration = 'auto';
     };
   }, []);
 }

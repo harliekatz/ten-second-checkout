@@ -1,5 +1,6 @@
 /** What to do after each result. The four stay apart because each needs a different next step. */
-import type { Outcome, Takeable } from '@/hooks/useStoreVisit';
+import type { Takeable } from '@/hooks/useCopyCode';
+import type { Outcome } from '@/hooks/useStoreVisit';
 import { STORES } from './offers';
 
 export interface NextStep {

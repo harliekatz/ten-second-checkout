@@ -220,10 +220,12 @@ function MoreCodes({
   // A code they already took is never hidden.
   const heldIsHidden = codes.findIndex((c) => c.id === visit.held?.id) >= FIRST_SHOWN;
   const all = expanded || heldIsHidden;
+  useEffect(() => {
+    openSections.allCodes = all;
+  }, [all]);
   const showAll = () => {
     // The button disappears, so the keyboard moves to the first new code in the same step.
     flushSync(() => setExpanded(true));
-    openSections.allCodes = true;
     list.current
       ?.querySelectorAll<HTMLElement>('.act')
       [FIRST_SHOWN]?.focus({ preventScroll: true });

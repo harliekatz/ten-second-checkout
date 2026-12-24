@@ -1,4 +1,4 @@
-/** Stores without a full record. Sephora and Crocs show the codes with sourced conditions. Any other says its codes aren't here and shows the stores that have some. Nothing is made up. */
+/** Stores without a full record. Sephora and Crocs show a few of their codes. Any other says its codes aren't here and shows the stores that have some. */
 import { useEffect, useState } from 'react';
 import { CartPanel } from '@/cart/CartPanel';
 import { useStoreCart } from '@/cart/useStoreCart';
@@ -55,7 +55,7 @@ export function ListedStorePage({ domain }: { domain: string }) {
         store={entry.name}
         cart={cart}
         copyState={stateOf(offer.code)}
-        onRedeem={() => copyAndGo(offer.code)}
+        onRedeem={() => copyAndGo(offer)}
       />
     );
   const toggle = (id: string) => {

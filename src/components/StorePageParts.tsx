@@ -42,7 +42,7 @@ export const NoCodes = ({ body, asOf }: { body: string; asOf: string }) => (
 
 /** One quiet row at the end, for someone who's shopping around. */
 export function CodesElsewhere({ domain }: { domain: string }) {
-  const { result, stateOf, copyAndGo } = useCopyCode('elsewhere');
+  const { result, stateOf, copyAndGo } = useCopyCode();
   const offers = codesElsewhere(domain);
   if (!offers.length) return null;
   return (
@@ -54,7 +54,7 @@ export function CodesElsewhere({ domain }: { domain: string }) {
             key={offer.code}
             offer={offer}
             copyState={stateOf(offer.code)}
-            onRedeem={() => copyAndGo(offer.code)}
+            onRedeem={() => copyAndGo(offer)}
           />
         ))}
       </ul>

@@ -1,6 +1,7 @@
 /**
  * The cart a shopper chose to show us, on its way from one page to the next.
- * It lives in this tab's memory. The picture is never sent anywhere, and isn't read automatically.
+ * It lives in memory. When someone leaves for the store, useReturn keeps the numbers in this tab for an hour, without the picture.
+ * The picture is never sent anywhere, and isn't read automatically.
  */
 import { useSyncExternalStore } from 'react';
 import type { CartTotals, Cents } from './compareCodes';
@@ -52,10 +53,13 @@ export function addPicture(file: File | undefined, store?: string) {
   if (!file) return;
   const isPicture = file.type.startsWith('image/');
   update({
-    draft: isPicture ? { from: 'own', picture: file, store } : null,
+    draft: isPicture ? { from: 'own', picture: file, store } : state.draft,
     notAPicture: !isPicture,
   });
 }
+
+/** Tells two pictures apart. Pasted ones all have the same name. */
+export const pictureKey = (picture?: File) => picture && `${picture.name}-${picture.lastModified}`;
 
 /** Opens the file chooser. Changing your mind leaves the page as it was. */
 export function openFilePicker(store?: string) {

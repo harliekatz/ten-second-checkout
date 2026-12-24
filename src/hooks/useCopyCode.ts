@@ -3,26 +3,32 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { copy, copyNow } from '@/lib/clipboard';
 import { track } from '@/lib/events';
 
+/** The part of an offer that copying needs. */
+export interface Takeable {
+  /** What the event log calls it. */
+  id: string;
+  code: string;
+}
+
 export type CopyState = 'idle' | 'copied' | 'blocked';
 export type CopyResult = { code: string; state: 'copied' | 'blocked' } | null;
 
 /** A write can hang behind a permission prompt. After this long the page shows the code, and a late success corrects it. */
 const COPY_TIMEOUT = 1500;
 
-/** `list` is what the event log calls these codes. */
-export function useCopyCode(list = 'listed') {
+export function useCopyCode() {
   const [result, setResult] = useState<CopyResult>(null);
   const latest = useRef(0);
 
   /** Copies and stays on the page. */
-  const copyOnly = (code: string) => {
+  const copyOnly = ({ id, code }: Takeable) => {
     const mine = ++latest.current;
     const settle = (state: 'copied' | 'blocked') => {
       if (mine !== latest.current) return;
       setResult({ code, state });
-      track(state === 'copied' ? 'copy_done' : 'copy_blocked', list);
+      track(state === 'copied' ? 'copy_done' : 'copy_blocked', id);
     };
-    track('copy_requested', list);
+    track('copy_requested', id);
     const timer = setTimeout(() => settle('blocked'), COPY_TIMEOUT);
     copy(code)
       .then(
@@ -33,13 +39,13 @@ export function useCopyCode(list = 'listed') {
   };
 
   /** Copies in the same press that opens the store's cart. Returns whether the cart may open. */
-  const copyAndGo = (code: string): boolean => {
+  const copyAndGo = ({ id, code }: Takeable): boolean => {
     latest.current++;
-    track('copy_requested', list);
+    track('copy_requested', id);
     const copied = copyNow(code);
     setResult({ code, state: copied ? 'copied' : 'blocked' });
-    track(copied ? 'copy_done' : 'copy_blocked', list);
-    if (copied) track('cart_opened', list);
+    track(copied ? 'copy_done' : 'copy_blocked', id);
+    if (copied) track('cart_opened', id);
     return copied;
   };
 

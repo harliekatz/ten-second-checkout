@@ -13,14 +13,13 @@ import {
   type ReactNode,
   type RefObject,
 } from 'react';
-import { DollarField } from '@/components/DollarField';
+import { DollarField, INVALID_AMOUNT } from '@/components/DollarField';
 import type { Code } from '@/data/offers';
-import { returningVisit } from '@/hooks/useReturn';
 import { track } from '@/lib/events';
 import { CartMatch } from './CartMatch';
 import { formatMoney, type CartTotals, type Cents } from './compareCodes';
 import { ComparisonResult } from './ComparisonResult';
-import { setDraft, useDraft, type CartItem, type Draft } from './draft';
+import { pictureKey, setDraft, useDraft, type CartItem, type Draft } from './draft';
 import { OwnScreenshot } from './OwnScreenshot';
 import { SAMPLE_CARTS, type SampleCart } from './sampleCarts';
 
@@ -44,9 +43,9 @@ export function CartPanel({
   redeemBest?: (code: string, describe: string) => ReactNode;
 }) {
   const { draft } = useDraft();
-  const [totals, setTotals] = useState<CartTotals | null>(
-    () => returningVisit()?.cart?.totals ?? null,
-  );
+  /** Going back over numbers that already have an answer. */
+  const [editing, setEditing] = useState(false);
+  const totals = editing ? undefined : draft?.totals;
   const heading = useRef<HTMLHeadingElement>(null);
   const panel = useRef<HTMLElement>(null);
   // The button someone pressed is gone once the next step is up, so the keyboard starts again at the new heading.
@@ -66,17 +65,17 @@ export function CartPanel({
   const compare = (next: CartTotals, items?: CartItem[]) => {
     setDraft({ ...draft, totals: next, items });
     track('cart_compared');
-    setTotals(next);
+    setEditing(false);
   };
   const startOver = () => {
-    setTotals(null);
+    setEditing(false);
     setDraft({ from: 'typed', store: domain });
   };
   const step = () => {
     if (!redeemBest)
       return (
         <CartMatch
-          key={draft.picture?.name}
+          key={pictureKey(draft.picture)}
           domain={domain}
           name={name}
           picture={draft.picture}
@@ -91,7 +90,7 @@ export function CartPanel({
           totals={totals}
           heading={heading}
           redeem={redeemBest}
-          onEdit={() => setTotals(null)}
+          onEdit={() => setEditing(true)}
           onStartOver={startOver}
         />
       );
@@ -108,7 +107,7 @@ export function CartPanel({
       );
     return (
       <EnterTotals
-        key={draft.picture?.name ?? 'typed'}
+        key={pictureKey(draft.picture) ?? 'typed'}
         draft={draft}
         heading={heading}
         onDone={compare}
@@ -176,8 +175,8 @@ function ReviewSampleCart({
     focus('li:last-child input');
   };
 
-  const subtotal = items.reduce((sum, i) => sum + (i.fullPrice ?? 0), 0);
-  const now = items.reduce((sum, i) => sum + (i.price ?? 0), 0);
+  const subtotal = items.reduce((sum, i) => sum + (i.fullPrice || 0), 0);
+  const now = items.reduce((sum, i) => sum + (i.price || 0), 0);
   const submit = (e: FormEvent) => {
     e.preventDefault();
     setTried(true);
@@ -280,11 +279,12 @@ function EnterTotals({
   const [savings, setSavings] = useState<Cents | undefined>(draft.totals?.savings);
   const [tried, setTried] = useState(false);
   const tooMuchSaved = !!subtotal && !!savings && savings >= subtotal;
+  const unreadable = tried && Number.isNaN(savings);
   const noProducts = tried && !products;
   const submit = (e: FormEvent) => {
     e.preventDefault();
     setTried(true);
-    if (!products || !subtotal || tooMuchSaved) {
+    if (!products || !subtotal || tooMuchSaved || Number.isNaN(savings)) {
       requestAnimationFrame(() =>
         form.current?.querySelector<HTMLElement>('[data-invalid], [aria-invalid="true"]')?.focus(),
       );
@@ -335,7 +335,13 @@ function EnterTotals({
                 label="Savings so far"
                 minus
                 value={savings}
-                error={tooMuchSaved ? 'Savings should be less than the subtotal.' : undefined}
+                error={
+                  tooMuchSaved
+                    ? 'Savings should be less than the subtotal.'
+                    : unreadable
+                      ? INVALID_AMOUNT
+                      : undefined
+                }
                 onChange={setSavings}
               />
               <p className="hint">Leave it empty if there are none.</p>

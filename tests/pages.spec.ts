@@ -58,6 +58,17 @@ test('categories filter the store list, and "All stores" brings it back', async 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Beauty stores');
 });
 
+test('Back finds the store list as long as it was', async ({ page }) => {
+  await page.goto('/stores');
+  await page.getByRole('button', { name: 'Show more' }).click();
+  const tiles = page.locator('.tiles.four > li');
+  await expect(tiles).toHaveCount(96);
+  await tiles.nth(70).getByRole('link').click();
+  await expect(page).toHaveURL(/\/store\//);
+  await page.goBack();
+  await expect(tiles).toHaveCount(96);
+});
+
 test('"How we verify" leads to the homepage section from another page', async ({ page }) => {
   await page.goto('/store/nike.com');
   await page.getByRole('contentinfo').getByRole('link', { name: 'How we verify' }).click();

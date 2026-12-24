@@ -58,6 +58,12 @@ test('asks how it went only after a visit to the store, and answers with a next 
   await expect(redeemButton(page, 'AFFBMSM')).toBeFocused();
 });
 
+test('the homepage says when a copy was blocked', async ({ page }) => {
+  await page.goto('/?noclip');
+  await page.getByRole('button', { name: /^COZY20/ }).click();
+  await expect(page.getByText('Copy blocked')).toBeVisible();
+});
+
 test('the homepage copies without leaving', async ({ page, stores }) => {
   await page.goto('/');
   await page.getByRole('button', { name: /^COZY20/ }).click();

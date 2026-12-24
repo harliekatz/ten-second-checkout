@@ -1,13 +1,17 @@
 import { useEffect, useId, useState } from 'react';
 import type { Cents } from '@/cart/compareCodes';
 
+export const INVALID_AMOUNT = 'Enter an amount, like 42.50.';
+
 const MAX: Cents = 99_999_00;
 
 const formatCents = (c?: Cents) =>
-  c === undefined ? '' : c % 100 === 0 ? String(c / 100) : (c / 100).toFixed(2);
+  c === undefined || Number.isNaN(c) ? '' : c % 100 === 0 ? String(c / 100) : (c / 100).toFixed(2);
+/** NaN is something typed that isn't an amount, which is different from nothing typed. */
 const parseCents = (s: string): Cents | undefined => {
+  if (!s.trim()) return undefined;
   const n = Number(s.replace(/[$,\s−-]/g, ''));
-  return s.trim() && Number.isFinite(n) && n > 0 ? Math.min(Math.round(n * 100), MAX) : undefined;
+  return /\d/.test(s) && Number.isFinite(n) && n >= 0 ? Math.min(Math.round(n * 100), MAX) : NaN;
 };
 
 /** Updates as you type. Leaves what you typed alone until you're done. */
@@ -28,12 +32,10 @@ export function DollarField({
   const [text, setText] = useState(formatCents(value));
   const [focused, setFocused] = useState(false);
   useEffect(() => {
-    if (!focused) setText(formatCents(value));
+    if (!focused && !Number.isNaN(value)) setText(formatCents(value));
   }, [value, focused]);
-  const bad = text.trim() !== '' && parseCents(text) === undefined;
-  const message = error ?? (bad && !focused ? 'Enter an amount, like 42.50.' : undefined);
   return (
-    <div className="dollars" data-bad={!!message}>
+    <div className="dollars" data-bad={!!error}>
       <label htmlFor={id}>{label}</label>
       <div className="box">
         <span aria-hidden="true">{minus ? '−$' : '$'}</span>
@@ -43,8 +45,8 @@ export function DollarField({
           autoComplete="off"
           placeholder="0.00"
           value={text}
-          aria-invalid={!!message}
-          aria-describedby={message ? `${id}-e` : undefined}
+          aria-invalid={!!error}
+          aria-describedby={error ? `${id}-e` : undefined}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
           onChange={(e) => {
@@ -53,9 +55,9 @@ export function DollarField({
           }}
         />
       </div>
-      {message && (
+      {error && (
         <p id={`${id}-e`} className="err">
-          {message}
+          {error}
         </p>
       )}
     </div>

@@ -6,16 +6,10 @@
 import { useEffect, useReducer, useRef } from 'react';
 import { copyNow } from '@/lib/clipboard';
 import { track } from '@/lib/events';
-import type { CopyState } from './useCopyCode';
+import type { CopyState, Takeable } from './useCopyCode';
 
 /** saved: the total went down. refused: the store didn't take the code. same: it took it and nothing changed. up: it took it and they'd pay more. Each needs a different next step. */
 export type Outcome = 'saved' | 'refused' | 'same' | 'up';
-
-/** The part of an offer a visit needs. */
-export interface Takeable {
-  id: string;
-  code: string;
-}
 
 export interface VisitState {
   held: Takeable | null;
@@ -107,7 +101,9 @@ function save(domain: string, visit: VisitState) {
 function read<T>(storage: () => Storage, key: string): T | null {
   try {
     const saved = JSON.parse(storage().getItem(key) ?? 'null') as (T & { at: number }) | null;
-    return saved && Date.now() - saved.at < HOUR ? saved : null;
+    if (saved && Date.now() - saved.at < HOUR) return saved;
+    storage().removeItem(key);
+    return null;
   } catch {
     return null;
   }
@@ -144,7 +140,7 @@ export function useStoreVisit(domain: string) {
     const back = () => {
       if (!away) return;
       away = false;
-      track('came_back');
+      if (latest.current.opened) track('came_back', latest.current.held?.id);
       dispatch({ type: 'back', at: Date.now() });
     };
     const onVisibility = () => (document.hidden ? left() : back());

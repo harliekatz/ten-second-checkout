@@ -51,6 +51,51 @@ test('a screenshot from the homepage asks whose it is, then opens that store', a
   await expect(page.getByText('Add $20 to use it.')).toBeVisible();
 });
 
+test('a screenshot without a store never traps anyone on the cart page', async ({ page }) => {
+  await page.goto('/');
+  const chooser = page.waitForEvent('filechooser');
+  await page.getByRole('button', { name: /^Upload a screenshot/ }).click();
+  await (await chooser).setFiles(picture);
+  await expect(page).toHaveURL('/cart');
+  await page.goBack();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Verified codes');
+  await expect(page).toHaveURL('/');
+  await page.goForward();
+  const search = page.getByRole('combobox', { name: 'Find codes for a store' });
+  await search.fill('nike');
+  await search.press('Enter');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Nike promo codes');
+  await expect(page).toHaveURL('/store/nike.com');
+});
+
+test('savings that cannot be read are never taken as none', async ({ page }) => {
+  await page.goto('/store/vistaprint.com');
+  await page.getByRole('button', { name: 'Compare my cart' }).click();
+  await page.getByRole('radio', { name: '1', exact: true }).check();
+  await page.getByLabel('Subtotal').fill('16.29');
+  await page.getByLabel('Savings so far').fill('6..52');
+  await page.getByRole('button', { name: 'Compare codes' }).click();
+  await expect(page.getByText('Enter an amount, like 42.50.')).toBeVisible();
+  await expect(page.getByLabel('Savings so far')).toBeFocused();
+  await page.getByLabel('Savings so far').fill('6.52');
+  await page.getByRole('button', { name: 'Compare codes' }).click();
+  await expect(page.getByText('Keep the price you have')).toBeVisible();
+});
+
+test('Back brings an answer back, and a new cart replaces it', async ({ page }) => {
+  await page.goto('/store/vistaprint.com?sample=both');
+  await page.getByRole('button', { name: 'Compare codes' }).click();
+  const panel = page.getByRole('region', { name: 'Codes for my cart' });
+  await panel.getByRole('link', { name: /^AFFBMSM/ }).click();
+  await expect(page).toHaveURL(/vistaprint\.com\/c/);
+  await page.goBack();
+  await expect(panel.getByRole('heading')).toHaveText('AFFBMSM should save you about $27.64');
+  const chooser = page.waitForEvent('filechooser');
+  await page.getByRole('button', { name: /^Upload screenshot/ }).click();
+  await (await chooser).setFiles(picture);
+  await expect(panel.getByRole('heading')).toHaveText('What does your cart say?');
+});
+
 test('a file that is not a picture is turned down', async ({ page }) => {
   await page.goto('/store/nike.com');
   const chooser = page.waitForEvent('filechooser');

@@ -52,7 +52,7 @@ function FeaturedCodes() {
             key={offer.code}
             offer={offer}
             copyState={stateOf(offer.code)}
-            onCopy={() => copyOnly(offer.code)}
+            onCopy={() => copyOnly(offer)}
           />
         ))}
       </ul>
@@ -86,7 +86,9 @@ function PopularStores() {
   const name = categoryName(category);
   return (
     <section className="wrap popular" aria-labelledby="popular">
-      <h2 id="popular">{category ? `${name} stores` : `${STORE_COUNT} stores`}</h2>
+      <h2 id="popular" aria-live="polite">
+        {category ? `${name} stores` : `${STORE_COUNT} stores`}
+      </h2>
       <div className="chips" role="group" aria-label="Filter stores by category">
         <button type="button" aria-pressed={!category} onClick={() => choose('')}>
           Popular
@@ -108,7 +110,7 @@ function PopularStores() {
           ))}
         </select>
       </label>
-      <ul className="tiles" aria-live="polite" aria-busy={!!category && !all}>
+      <ul className="tiles">
         {stores.map((store) => (
           <li key={store.domain}>
             <StoreTile store={store} eager />

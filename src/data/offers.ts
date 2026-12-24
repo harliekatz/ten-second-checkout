@@ -17,7 +17,7 @@ export interface Proof {
   by: ProofSource;
   /** The date on record. */
   on: string;
-  /** An example of the same thing in hours, for the codes the homepage features. */
+  /** An example time, for the codes the homepage features. It isn't worked out from the date. */
   ago?: string;
 }
 
@@ -86,6 +86,7 @@ export interface StoreOffers {
 
 /** One code in a list that mixes stores. */
 export interface FeaturedCode {
+  id: string;
   domain: string;
   store: string;
   cart: Cart;
@@ -105,6 +106,7 @@ export const FEATURED_CODES: FeaturedCode[] = raw.featured.map(({ store: domain,
   const found = store?.codes.find((c) => c.code === code);
   if (!store?.cart || !found) throw new Error(`Featured code ${code} is missing from ${domain}`);
   return {
+    id: found.id,
     domain,
     store: store.name,
     cart: store.cart,

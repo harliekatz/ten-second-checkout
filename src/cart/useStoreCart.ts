@@ -7,8 +7,9 @@ export function useStoreCart(domain: string) {
   const { draft } = useDraft();
   useEffect(() => {
     const sample = reviewStates.sampleCart();
+    if (currentDraft()?.store === domain) return;
     if (domain === 'vistaprint.com' && sample) setDraft({ from: sample, store: domain });
-    else if (currentDraft() && currentDraft()!.store !== domain) setDraft(null);
+    else if (currentDraft()) setDraft(null);
   }, [domain]);
   return {
     open: draft?.store === domain,

@@ -463,8 +463,7 @@
       {
         "code": "NEW20",
         "benefit": { "kind": "percent", "pct": 20, "cap": 10000 },
-        "rules": [{ "k": "firstOrder" }],
-        "ends": "2027-06-30"
+        "rules": [{ "k": "firstOrder" }]
       },
       {
         "code": "AFFBMSM",
@@ -477,8 +476,7 @@
           ],
           "cap": 10000
         },
-        "rules": [],
-        "ends": "2026-12-31"
+        "rules": []
       },
       {
         "code": "SAVEBIG",
@@ -490,8 +488,7 @@
             { "spend": 25000, "off": 5500 }
           ]
         },
-        "rules": [{ "k": "minSpend", "cents": 10000 }],
-        "ends": "2026-12-31"
+        "rules": [{ "k": "minSpend", "cents": 10000 }]
       }
     ]
   }

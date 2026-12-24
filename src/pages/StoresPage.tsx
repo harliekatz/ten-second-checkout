@@ -7,17 +7,19 @@ import { knownStoresFirst, loadStores, loadedStores } from '@/data/stores';
 import { Link, navigate, routes, useQuery } from '@/lib/router';
 
 const PAGE_SIZE = 48;
+/** Kept with the address, so Back finds the list as long as it was. */
+const rememberedCount = (): number => history.state?.shown ?? PAGE_SIZE;
 
 export function StoresPage() {
   const requested = useQuery('kind') ?? '';
   const category = CATEGORIES.some(([id]) => id === requested) ? requested : '';
   const [all, setAll] = useState(loadedStores);
-  const [shown, setShown] = useState(PAGE_SIZE);
+  const [shown, setShown] = useState(rememberedCount);
   useEffect(() => {
     void loadStores().then(setAll);
   }, []);
   useEffect(() => {
-    setShown(PAGE_SIZE);
+    setShown(rememberedCount());
     document.title = `${category ? categoryName(category) : 'All'} stores | SimplyCodes`;
   }, [category]);
   const stores = useMemo(
@@ -28,6 +30,7 @@ export function StoresPage() {
   const showMore = () => {
     const firstNew = shown;
     setShown(shown + PAGE_SIZE);
+    history.replaceState({ shown: shown + PAGE_SIZE }, '');
     setTimeout(() =>
       document
         .querySelectorAll<HTMLElement>('.tiles li > a')
@@ -38,7 +41,7 @@ export function StoresPage() {
     <>
       <Header />
       <main id="main" className="wrap browse">
-        <h1 tabIndex={-1}>
+        <h1 tabIndex={-1} aria-live="polite">
           {category ? `${categoryName(category)} stores` : 'Stores with verified codes'}
         </h1>
         <div className="aside">
@@ -74,7 +77,7 @@ export function StoresPage() {
                 ))}
               </select>
             </label>
-            <ul className="tiles four" aria-live="polite">
+            <ul className="tiles four">
               {stores.slice(0, shown).map((store) => (
                 <li key={store.domain}>
                   <StoreTile store={store} />

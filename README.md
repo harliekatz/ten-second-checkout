@@ -66,12 +66,13 @@ Everything comes from files in `src/data`. Nothing is fetched, and nothing updat
 | Data                                                                   | Source                                                                                                                                           |
 | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Codes, amounts, order minimums and dated results                       | Public pages on simplycodes.com, nike.com, vistaprint.com, sephora.com and crocs.com, read December 22–23, 2026                                  |
+| Amounts for VistaPrint's AFFBMSM and SAVEBIG                           | Other public coupon sites. VistaPrint doesn't publish them                                                                                       |
 | VistaPrint's rules on sale prices, multiple products and free delivery | vistaprint.com/offers                                                                                                                            |
 | Store names, code counts and categories                                | simplycodes.com                                                                                                                                  |
 | Tests, receipts and stores tracked, under "How codes are verified"     | Published by SimplyCodes about itself                                                                                                            |
 | **Example data**                                                       | Most use counts, "worked 20h ago" times, some sale amounts, and most of each coupon's lists of what it works on, excludes and leaves unconfirmed |
 
-The example data shows what the page would say with full terms on file. **It shouldn't be read as a store's actual terms.** The codes are real, but they expire, and some end in December 2026.
+The example data shows what the page would say with full terms on file. **It shouldn't be read as a store's actual terms.** The codes are real, but the prototype doesn't check end dates, so codes stay listed after they expire. Some end in December 2026.
 
 ## Getting started
 
@@ -125,17 +126,19 @@ Built with React, TypeScript, Vite and three.js. Routing is about 60 lines in `s
 
 The proposed primary metric is the share of eligible visitors from search who copy a verified code within ten seconds of a store page becoming usable. No one has used the prototype under test conditions, so there's no baseline and no result to report. Copying a different code later is reported separately, as a diagnostic, because it can mean the first one failed or that someone is comparing carefully.
 
-`src/lib/events.ts` records what the metric needs, in memory only. Nothing is stored or sent.
+`src/lib/events.ts` records what the metric needs, in memory only. Events aren't stored or sent, and a page reload clears them.
 
-| Event                                                             | Recorded when                                 |
-| ----------------------------------------------------------------- | --------------------------------------------- |
-| `view`                                                            | A store page opens                            |
-| `copy_requested`, `copy_done`, `copy_blocked`                     | A code is pressed, and what the browser did   |
-| `cart_opened`, `came_back`                                        | The shopper leaves for the store, and returns |
-| `total_dropped`, `total_did_not_drop`, `not_yet`                  | They say how the code went                    |
-| `details_opened`, `cart_compared`, `store_searched`, `store_link` | They look further                             |
+| Event                                                             | Recorded when                                                            |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| `view`                                                            | A store page opens                                                       |
+| `copy_requested`, `copy_done`, `copy_blocked`                     | A code is pressed, and what the browser did                              |
+| `cart_opened`, `came_back`                                        | The shopper leaves for the store, and returns (Nike and VistaPrint only) |
+| `total_dropped`, `total_did_not_drop`, `not_yet`                  | They say how the code went                                               |
+| `details_opened`, `cart_compared`, `store_searched`, `store_link` | They look further                                                        |
 
-Events carry an offer's id, and never the clipboard, cart amounts or a screenshot. A copy isn't a saving: whether a code worked is known only when someone says so. In development, each event is printed to the console at the Verbose level.
+Events carry an offer's id, and never the clipboard, cart amounts or a screenshot. A copy isn't a saving: whether a code worked is known only when someone says so. In development, each event is printed to the console at the Verbose level, and React's Strict Mode records `view` twice.
+
+Separately, so that Back works, the browser keeps the last code used, the cart amounts typed in and the shopper's answers. They're ignored after an hour, never leave the device and don't include screenshots.
 
 ## Before production
 

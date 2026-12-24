@@ -17,10 +17,10 @@ export function App() {
   useFocusOnNavigation(path);
   // A screenshot added where the store isn't known yet: the next page asks whose it is.
   const { draft } = useDraft();
-  const needsStore = draft?.from === 'own' && !draft.store;
+  // Once for each picture, so they can still go Back or anywhere else.
   useEffect(() => {
-    if (needsStore && path !== routes.cart) navigate(routes.cart);
-  }, [needsStore, path]);
+    if (draft?.from === 'own' && !draft.store) navigate(routes.cart);
+  }, [draft]);
 
   if (path === routes.home) return <HomePage />;
   if (path === routes.stores()) return <StoresPage />;
