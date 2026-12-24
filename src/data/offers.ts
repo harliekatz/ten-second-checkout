@@ -96,6 +96,7 @@ export interface FeaturedCode {
   tags: string[];
   uses: string;
   confirmed: string;
+  confirmedBy: ProofSource;
 }
 
 export const STORES = raw.stores as unknown as Record<string, StoreOffers | undefined>;
@@ -104,7 +105,8 @@ export const READ_ON = raw.readOn;
 export const FEATURED_CODES: FeaturedCode[] = raw.featured.map(({ store: domain, code, tags }) => {
   const store = STORES[domain];
   const found = store?.codes.find((c) => c.code === code);
-  if (!store?.cart || !found) throw new Error(`Featured code ${code} is missing from ${domain}`);
+  if (!store?.cart || !found?.proof)
+    throw new Error(`Featured code ${code} is missing from ${domain}`);
   return {
     id: found.id,
     domain,
@@ -115,7 +117,8 @@ export const FEATURED_CODES: FeaturedCode[] = raw.featured.map(({ store: domain,
     scope: found.scope,
     tags,
     uses: found.uses ?? '',
-    confirmed: found.proof?.ago ?? found.proof?.on ?? '',
+    confirmed: found.proof.ago ?? found.proof.on,
+    confirmedBy: found.proof.by,
   };
 });
 

@@ -4,13 +4,12 @@
  */
 import { CheckCircle } from '@phosphor-icons/react/dist/csr/CheckCircle';
 import { Copy } from '@phosphor-icons/react/dist/csr/Copy';
-import { SealCheck } from '@phosphor-icons/react/dist/csr/SealCheck';
 import { useLayoutEffect, useRef } from 'react';
 import type { FeaturedCode } from '@/data/offers';
 import { useBlockedCopy, type CopyState } from '@/hooks/useCopyCode';
 import { trackStoreLink } from '@/lib/events';
 import { Link, routes } from '@/lib/router';
-import { ExternalIcon, Tags } from './OfferParts';
+import { ExternalIcon, ProofMark, Tags } from './OfferParts';
 import { StoreLogo } from './StoreLogo';
 
 /** The cart link ignores a press in its first moments, so a double tap can't send anyone off. */
@@ -71,8 +70,8 @@ export function CopyStrip({
               </a>
             </p>
           ) : (
-            <p>
-              <SealCheck size={16} weight="fill" aria-hidden="true" />
+            <p data-by={offer.confirmedBy}>
+              <ProofMark by={offer.confirmedBy} size={16} />
               <b>Confirmed {offer.confirmed}</b> <span>Used {offer.uses} times</span>
             </p>
           )}

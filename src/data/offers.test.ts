@@ -45,7 +45,10 @@ describe('offers.json', () => {
     for (const { code } of raw.comparison.offers) expect(shown).toContain(code);
   });
   it('fills in every featured code', () => {
-    for (const f of FEATURED_CODES) expect([f.uses, f.confirmed, f.cart.url]).not.toContain('');
+    for (const f of FEATURED_CODES) {
+      expect([f.uses, f.confirmed, f.cart.url]).not.toContain('');
+      expect(f.confirmedBy).toBe(STORES[f.domain]!.codes.find((c) => c.code === f.code)!.proof!.by);
+    }
   });
 });
 

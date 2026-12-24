@@ -18,11 +18,11 @@ export const ExternalIcon = ({
 );
 
 /** One mark for each source: a filled seal for a checkout test, an outlined one for the community, and a person for a shopper's report. */
-export const ProofMark = ({ by }: { by: ProofSource }) =>
+export const ProofMark = ({ by, size = 19 }: { by: ProofSource; size?: number }) =>
   by === 'shopper' ? (
-    <UserCheck size={19} weight="bold" aria-hidden="true" />
+    <UserCheck size={size} weight="bold" aria-hidden="true" />
   ) : (
-    <SealCheck size={19} weight={by === 'test' ? 'fill' : 'bold'} aria-hidden="true" />
+    <SealCheck size={size} weight={by === 'test' ? 'fill' : 'bold'} aria-hidden="true" />
   );
 
 export const Tags = ({ list }: { list: string[] }) => (
