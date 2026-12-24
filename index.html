@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a0b0b" />
+    <!-- A prototype shouldn't appear in search results beside the real site. -->
+    <meta name="robots" content="noindex" />
+    <meta
+      name="description"
+      content="Find a promo code for your store. See what it applies to, when it last worked, and what to do if it doesn’t."
+    />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <title>SimplyCodes</title>
+    <style>
+      html {
+        background: #0a0b0b;
+      }
+    </style>
+    <script>
+      // The homepage opens on a picture, so it's asked for before the app that shows it has arrived.
+      if (location.pathname === '/') {
+        const still = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'after' : 'before';
+        for (const name of [still, 'sheen', 'floor']) {
+          const link = document.createElement('link');
+          Object.assign(link, { rel: 'preload', as: 'image', href: `/hero/still-${name}.webp` });
+          document.head.append(link);
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

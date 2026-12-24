@@ -1,0 +1,687 @@
+/* Store pages: a column on the left, and one wide coupon for each code. */
+[data-side].store {
+  position: relative;
+  padding-top: clamp(20px, 3vw, 40px);
+}
+.beside {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: 0 clamp(24px, 3vw, 36px);
+  align-items: start;
+}
+.beside-main {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+}
+[data-side] .who {
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+[data-side] .who:not(:has(+ .tabs)) {
+  margin-bottom: 28px;
+}
+[data-side] .who h1 {
+  font-size: clamp(2rem, 3.7vw, 3.125rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.04;
+}
+[data-side] .who p {
+  font-size: 1.0625rem;
+}
+
+/* ---------- the column ---------- */
+.rail {
+  grid-column: 1;
+  grid-row: 1;
+  border: 1px solid var(--rim);
+  border-radius: var(--R);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  background: var(--card);
+}
+.rail-logo {
+  display: grid;
+  place-items: center;
+  height: 136px;
+  padding: 24px;
+}
+.rail-logo .logo {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 80px;
+}
+.rail-logo img.logo {
+  width: 140px;
+}
+.rail-name {
+  padding: 0 20px 16px;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.rail section,
+.rail .paid {
+  padding: 18px 20px;
+  border-top: 1px solid var(--line);
+}
+.rail h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.rail dl {
+  display: grid;
+  gap: 14px;
+  margin-top: 12px;
+}
+.rail dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 650;
+}
+.rail dt svg {
+  color: var(--accent);
+}
+.rail [data-by='shopper'] dt svg {
+  color: var(--text);
+}
+.rail dd {
+  margin-top: 3px;
+  color: var(--dim);
+}
+.rail .paid {
+  font-size: 0.875rem;
+  color: var(--dim);
+}
+.rail section > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  margin: 6px 0 -8px;
+  font-weight: 550;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+
+/* ---------- links to each part ---------- */
+.tabs {
+  margin-bottom: 30px;
+  border-bottom: 1px solid var(--line);
+}
+.tabs ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 26px;
+}
+.tabs a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  margin-bottom: -1px;
+  font-size: 1.0625rem;
+  font-weight: 550;
+  color: var(--dim);
+  text-decoration: none;
+}
+.tabs a[data-on] {
+  color: var(--text);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+.tabs a:hover {
+  color: var(--text);
+}
+.tabs span {
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+.beside .sale {
+  min-height: 44px;
+  margin: -12px 0 28px;
+  padding: 0;
+}
+
+/* ---------- an offer ---------- */
+.beside {
+  --part: 284px;
+}
+.beside .cpns:not(.lesser),
+.rows {
+  display: grid;
+  gap: 14px;
+}
+.beside .cpn-in {
+  grid-template-columns: minmax(0, 1fr) var(--part);
+  grid-template-rows: 1fr auto;
+  align-items: stretch;
+  min-height: 0;
+}
+.beside .cpn-in > .off {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr);
+  align-items: center;
+  gap: 0 20px;
+  padding: 20px 24px;
+}
+.beside .cpn-in > .take {
+  grid-area: 1 / 2 / 3 / 3;
+  padding: 18px 20px;
+}
+.big {
+  align-self: center;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.96;
+}
+.big b {
+  display: block;
+  font-size: 2.5rem;
+  font-weight: 800;
+}
+.big b[data-long] {
+  font-size: 1.9375rem;
+}
+.big span {
+  display: block;
+  font-size: 1.75rem;
+}
+.big small {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.big[data-words] {
+  font-size: 1.5rem;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+.what {
+  min-width: 0;
+}
+.kinds {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+.kind {
+  width: fit-content;
+  padding: 2px 8px 3px;
+  border-radius: 7px;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  color: var(--accent);
+  background: var(--tint);
+}
+.no-code .kind {
+  color: var(--dim);
+  background: var(--chip);
+}
+.ok {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.ok svg {
+  color: var(--accent);
+}
+.ok[data-by='shopper'] svg {
+  color: var(--text);
+}
+.beside .what h3 {
+  display: block;
+  margin-top: 8px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.beside .what h3.sr {
+  margin: 0;
+}
+.beside .what h3[data-n='3'] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  font-size: 1.0625rem;
+  font-weight: 550;
+  letter-spacing: -0.015em;
+}
+.step b {
+  font-weight: 750;
+}
+.step {
+  white-space: nowrap;
+}
+.beside .tags {
+  margin-top: 10px;
+}
+.beside .tags li[data-is] {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-left: 7px;
+}
+.beside .tags li[data-is] svg {
+  flex: none;
+}
+[data-is='yes'] svg {
+  color: var(--accent);
+}
+[data-is='ask'] svg,
+[data-is='gap'] svg,
+.gap svg {
+  color: var(--warn);
+}
+[data-is='no'] svg {
+  color: var(--dim);
+}
+.beside .tags:empty {
+  display: none;
+}
+.beside .need {
+  margin-top: 9px;
+  font-size: 0.9375rem;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 11px;
+  font-size: 0.9375rem;
+  color: var(--dim);
+}
+.meta span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.beside .cpn-in > .more {
+  grid-area: 2 / 1;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 46px;
+  margin: 0 24px;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.gap {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  padding-right: 12px;
+  font-weight: 500;
+  color: var(--dim);
+}
+.beside .more > svg {
+  flex: none;
+  color: var(--accent);
+  transition: transform 200ms var(--out);
+}
+.beside .more[aria-expanded='true'] > svg {
+  transform: rotate(180deg);
+}
+.works {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px 32px;
+}
+.works h4 {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.works ul {
+  display: grid;
+  gap: 7px;
+  margin-top: 9px;
+}
+.works li {
+  display: grid;
+  grid-template-columns: 17px minmax(0, 1fr);
+  gap: 7px;
+  line-height: 1.35;
+  color: var(--dim);
+}
+.works [data-is='yes'] li {
+  color: var(--text);
+}
+.works svg {
+  margin-top: 2px;
+}
+@media (hover: hover) {
+  .beside .cpn-in > .more:hover > span:first-child {
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+  }
+}
+/* The first one has a green edge, and the homepage's light under it. */
+[data-top] {
+  position: relative;
+  margin-top: 14px;
+}
+.beside [data-top] .cpn {
+  --rim: var(--code-edge);
+}
+[data-top]:not(:has(.details))::before {
+  content: '';
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: -34px;
+  height: 84px;
+  pointer-events: none;
+  opacity: 0.34;
+  background: radial-gradient(50% 50% at 50% 50%, var(--fill), #0000 72%);
+}
+.first {
+  position: absolute;
+  z-index: 1;
+  top: -15px;
+  left: 18px;
+  padding: 2px 11px 3px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.45;
+  color: var(--on-fill);
+  background: var(--fill);
+}
+.beside [data-top] .cpn-in > .off {
+  padding-top: 26px;
+}
+
+/* The code is the button, and it fills its part of the card. */
+.beside .cpn .take {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: 8px;
+}
+.beside .take > .btn {
+  width: 100%;
+  min-height: 48px;
+  padding-inline: 12px;
+}
+.beside [data-out] .big {
+  color: var(--dim);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.beside .no-code {
+  margin-top: 14px;
+  scroll-margin-top: 14px;
+}
+.beside .no-code .cpn-in > .off {
+  padding-block: 16px;
+}
+.beside .more-codes {
+  margin-top: 44px;
+}
+.sheet.lesser {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.lesser > li {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.beside .lesser .cpn-in > .off {
+  padding-block: 13px;
+}
+.lesser .big b {
+  font-size: 1.5rem;
+}
+.lesser .big b[data-long] {
+  font-size: 1.3125rem;
+}
+.lesser .big span {
+  font-size: 1.0625rem;
+}
+.lesser .big small {
+  font-size: 0.875rem;
+}
+.lesser .big[data-words] {
+  font-size: 1.125rem;
+}
+.lesser .what > p:first-of-type:not(.when) {
+  font-weight: 550;
+}
+.beside .lesser .tags {
+  margin-top: 0;
+}
+.beside .lesser .cpn-in > .take {
+  padding-block: 12px;
+}
+.beside .zero .cpn-in {
+  grid-template-columns: minmax(0, 1fr);
+}
+.beside + .elsewhere {
+  margin-top: clamp(44px, 5vw, 68px);
+}
+
+@media (min-width: 900px) {
+  [data-side] .who-logo {
+    display: none;
+  }
+}
+@media (min-width: 900px) and (min-height: 700px) {
+  .rail {
+    position: sticky;
+    top: 16px;
+  }
+}
+
+/* ---------- narrower ---------- */
+@media (max-width: 1199px) {
+  .beside {
+    grid-template-columns: 204px minmax(0, 1fr);
+    --part: 258px;
+  }
+  .beside .take[data-redeem] .code {
+    padding-inline: 8px;
+  }
+  .beside .take[data-redeem] .code small {
+    font-size: 0.875rem;
+  }
+  .rail-logo {
+    height: 112px;
+  }
+  .rail-logo img.logo {
+    width: 120px;
+  }
+  .rail-name {
+    padding-inline: 16px;
+  }
+  .rail section,
+  .rail .paid {
+    padding-inline: 16px;
+  }
+  [data-side] .who > .up {
+    margin-left: 0;
+  }
+  .beside .cpn-in > .off {
+    grid-template-columns: 94px minmax(0, 1fr);
+    gap: 0 16px;
+    padding: 18px;
+  }
+  .beside .cpn-in > .more {
+    margin-inline: 18px;
+  }
+  .beside .cpn-in > .take {
+    padding-inline: 14px;
+  }
+  .big b {
+    font-size: 2.0625rem;
+  }
+  .big b[data-long] {
+    font-size: 1.5625rem;
+  }
+  .big span {
+    font-size: 1.4375rem;
+  }
+  .big[data-words] {
+    font-size: 1.25rem;
+  }
+}
+/* One column. The logo goes back beside the title, and what the marks mean comes after the offers. */
+@media (max-width: 899px) {
+  .beside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .beside-main {
+    grid-column: 1;
+  }
+  .rail {
+    grid-row: 2;
+    margin-top: 32px;
+  }
+  .rail-logo,
+  .rail-name {
+    display: none;
+  }
+  .rail section:first-of-type,
+  .rail-name + .paid {
+    border-top: 0;
+  }
+  .tabs {
+    margin-bottom: 28px;
+  }
+}
+/* On a phone the amount is a line of its own, so the rules get the full width. The part with the code tears off the bottom. */
+@media (max-width: 345px) {
+  .beside .cpn-in > .more {
+    font-size: 0.875rem;
+    letter-spacing: -0.01em;
+  }
+}
+@media (max-width: 767px) {
+  .works {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 16px;
+  }
+  .works [data-is='gap'] {
+    grid-column: 1 / -1;
+  }
+  [data-side].store {
+    padding-top: 16px;
+  }
+  [data-side] .who h1 {
+    font-size: 1.5rem;
+    letter-spacing: -0.035em;
+  }
+  .tabs a {
+    min-height: 44px;
+    font-size: 1rem;
+  }
+  .tabs ul {
+    gap: 0 20px;
+  }
+  .tabs span {
+    display: none;
+  }
+  .beside .sale {
+    margin: -12px 0 10px;
+  }
+  .tabs {
+    margin-bottom: 26px;
+  }
+  .beside .cpn-in {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+  .beside .cpn-in > :is(.off, .more, .take) {
+    grid-area: auto;
+  }
+  .beside .cpn-in > .off {
+    display: block;
+    padding: 16px;
+  }
+  .beside [data-top] .cpn-in > .off {
+    padding-top: 24px;
+  }
+  .beside .cpn-in > .more {
+    margin: 0 16px;
+    min-height: 44px;
+  }
+  .beside .cpn-in > .take {
+    padding-bottom: 12px;
+  }
+  .gap {
+    padding-right: 6px;
+  }
+  .beside .cpn-in > .take {
+    padding: 14px 16px;
+  }
+  .meta {
+    gap: 4px 12px;
+    font-size: 0.875rem;
+  }
+  .meta span {
+    gap: 5px;
+  }
+  .big,
+  .beside .big[data-words] {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 9px;
+    font-size: 1.625rem;
+    line-height: 1.1;
+  }
+  .big :is(b, small, span),
+  .big b[data-long] {
+    margin: 0;
+    font-size: 1.625rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+  }
+  .beside .what h3 {
+    font-size: 1.0625rem;
+    font-weight: 650;
+  }
+  .beside .off:has(h3[data-n='3']) .big {
+    display: none;
+  }
+  .beside .what h3[data-n='3'] {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: 0.9375rem;
+  }
+  .step b {
+    display: block;
+    font-size: 1.3125rem;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+  }
+  .lesser .big :is(b, small, span),
+  .lesser .big b[data-long],
+  .beside .lesser .big[data-words] {
+    font-size: 1.25rem;
+  }
+  .beside .lesser .cpn-in > .off {
+    padding: 14px 16px 12px;
+  }
+}

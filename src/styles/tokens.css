@@ -1,0 +1,35 @@
+/* Every color, shadow and shape in one place. Words hold WCAG AA at 4.5:1, and the edges of anything you can press or type in hold 3:1. */
+:root {
+  --R: 14px;
+  --r: 10px;
+  --gut: clamp(16px, 5vw, 72px);
+  --out: cubic-bezier(0.22, 1, 0.36, 1);
+  --face: 'Figtree Variable', system-ui, sans-serif;
+  color-scheme: dark;
+  --bg: #0a0b0b;
+  --card: #151817;
+  --raise: #1a1e1c;
+  --sunk: #101312;
+  --line: #2a302d;
+  --edge: #717a74;
+  --text: #f4f6f4;
+  --dim: #a9b1ac;
+  --fill: #03ff88;
+  --on-fill: #04140c;
+  --fill-up: #4dffac;
+  --accent: #03ff88;
+  --word: #03ff88;
+  --chip: #232926;
+  --tint: #0c2519;
+  --code-edge: #2f8f62;
+  --err: #ff9d8c;
+  --warn: #ffc46b;
+  --perf: #465049;
+  --rim: #262c29;
+  --stock: none;
+  --rest: 0 1px 0 rgb(255 255 255 / 0.03) inset;
+  --lift: 0 24px 60px -16px rgb(0 0 0 / 0.8);
+  --glow: 0 0 0 1px #7dffc3, 0 0 26px 0 rgb(3 255 136 / 0.34);
+  --glow-line: inset 0 0 0 1.5px #03ff88;
+  --glow-tile: inset 0 0 0 1.5px rgb(3 255 136 / 0.6);
+}

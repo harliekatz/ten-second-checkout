@@ -1,0 +1,498 @@
+{
+  "readOn": "Dec 22, 2026",
+  "featured": [
+    { "store": "nike.com", "code": "FINISH", "tags": ["Select styles"] },
+    { "store": "vistaprint.com", "code": "AFFBMSM", "tags": ["No minimum"] },
+    { "store": "crocs.com", "code": "SUNNYDEAL20", "tags": ["$100+ orders"] },
+    { "store": "sephora.com", "code": "GRK4DB3K", "tags": ["Foundation", "Members"] },
+    { "store": "vistaprint.com", "code": "SAVEBIG", "tags": ["$100+ orders", "Members"] },
+    { "store": "crocs.com", "code": "COZY20", "tags": ["Storewide"] }
+  ],
+  "stores": {
+    "nike.com": {
+      "name": "Nike",
+      "cart": { "label": "bag", "url": "https://www.nike.com/cart" },
+      "codes": [
+        {
+          "id": "nike-finish",
+          "code": "FINISH",
+          "amount": "25% off",
+          "scope": "select styles",
+          "steps": [["25% off", "select styles"]],
+          "tags": [],
+          "proof": { "by": "user", "on": "Dec 15", "ago": "20h ago" },
+          "uses": "8.2K",
+          "eligibility": {
+            "who": "Everyone",
+            "worksOn": ["Styles marked Extra 25% off", "Marked styles already on sale"],
+            "excludes": ["New releases", "Launch sneakers", "Gift cards"],
+            "unconfirmed": ["The full list of excluded styles"]
+          },
+          "source": {
+            "label": "Nike’s sale page",
+            "url": "https://www.nike.com/w/finish-strong-sale-9xiq9"
+          },
+          "look": {
+            "label": "Extra 25% off",
+            "link": "https://www.nike.com/w/finish-strong-sale-9xiq9"
+          }
+        }
+      ],
+      "moreCodes": [],
+      "sales": [
+        {
+          "amount": "Up to 40% off",
+          "scope": "Finish Strong sale",
+          "tags": ["No code needed"],
+          "url": "https://www.nike.com/w/finish-strong-sale-9xiq9",
+          "action": "Shop sale"
+        },
+        {
+          "amount": "Free shipping",
+          "tags": ["$50+ orders", "Members only"],
+          "url": "https://www.nike.com/membership",
+          "action": "Join free"
+        },
+        {
+          "amount": "10% off",
+          "scope": "most items",
+          "tags": ["Students and military"],
+          "url": "https://www.nike.com/promo-code",
+          "action": "Who qualifies"
+        }
+      ],
+      "elsewhere": ["COZY20", "GRK4DB3K", "AFFBMSM"]
+    },
+    "vistaprint.com": {
+      "name": "VistaPrint",
+      "cart": { "label": "cart", "url": "https://www.vistaprint.com/c/" },
+      "codes": [
+        {
+          "id": "vp-affbmsm",
+          "code": "AFFBMSM",
+          "amount": "15-25% off",
+          "scope": "by number of products",
+          "steps": [
+            ["15% off", "1 product"],
+            ["20% off", "2 products"],
+            ["25% off", "3 products"]
+          ],
+          "tags": ["$100 off at most"],
+          "proof": { "by": "shopper", "on": "Dec 5", "ago": "12h ago" },
+          "uses": "6.1K",
+          "eligibility": {
+            "who": "Everyone",
+            "worksOn": ["Business cards", "Signs and banners", "Mugs and clothing"],
+            "excludes": ["Delivery", "Logo boxes", "Design services", "Digital products"],
+            "unconfirmed": ["Whether several of one item count as one product"],
+            "ends": "Dec 31"
+          },
+          "source": { "label": "other coupon sites" }
+        },
+        {
+          "id": "vp-savebig",
+          "code": "SAVEBIG",
+          "amount": "$15-55 off",
+          "scope": "orders of $100+",
+          "steps": [
+            ["$15 off", "$100+ order"],
+            ["$30 off", "$150+ order"],
+            ["$55 off", "$250+ order"]
+          ],
+          "tags": [],
+          "proof": { "by": "shopper", "on": "Dec 2", "ago": "1d ago" },
+          "uses": "2.3K",
+          "eligibility": {
+            "who": "Members",
+            "limited": true,
+            "minimum": "$100",
+            "worksOn": ["Business cards", "Signs and banners", "Mugs and clothing"],
+            "excludes": ["Delivery", "Logo boxes", "Design services", "Digital products"],
+            "unconfirmed": ["Whether you need to sign in"],
+            "ends": "Dec 31"
+          },
+          "source": { "label": "other coupon sites" }
+        },
+        {
+          "id": "vp-new20",
+          "code": "NEW20",
+          "amount": "20% off",
+          "scope": "your first order",
+          "steps": [["20% off", "your first VistaPrint order"]],
+          "tags": ["$100 off at most"],
+          "proof": { "by": "shopper", "on": "Nov 27" },
+          "eligibility": {
+            "who": "New customers",
+            "limited": true,
+            "worksOn": ["Business cards", "Signs and banners", "Mugs and clothing"],
+            "excludes": ["Delivery", "Logo boxes", "Design services", "Digital products"],
+            "unconfirmed": ["Whether you need to sign in"],
+            "ends": "June 30, 2027"
+          },
+          "source": {
+            "label": "VistaPrint’s offer terms",
+            "url": "https://www.vistaprint.com/offers"
+          }
+        }
+      ],
+      "moreCodes": [
+        {
+          "id": "vp-listed-15",
+          "code": "HOLIDAY50",
+          "amount": "Up to 50% off",
+          "tags": ["Holiday cards and calendars"],
+          "lastUsed": "Last used Dec 21"
+        },
+        {
+          "id": "vp-listed-8",
+          "code": "OFR50",
+          "amount": "Up to $50 off",
+          "tags": ["$100+ orders"],
+          "lastUsed": "Last used mid-December"
+        },
+        {
+          "id": "vp-listed-9",
+          "code": "RMN50",
+          "amount": "Up to $50 off",
+          "tags": ["$100+ orders"],
+          "lastUsed": "Last used mid-December"
+        },
+        {
+          "id": "vp-listed-12",
+          "code": "NEXT25",
+          "amount": "$25 off",
+          "tags": ["$75+ orders", "Members only"],
+          "lastUsed": "Last used Dec 18"
+        },
+        {
+          "id": "vp-listed-13",
+          "code": "foryou",
+          "amount": "$40 off",
+          "tags": ["$120+ orders", "Select products"],
+          "lastUsed": "Last used Dec 20"
+        },
+        {
+          "id": "vp-listed-2",
+          "code": "WELCOME15",
+          "amount": "15% off",
+          "tags": ["Storewide"],
+          "lastUsed": "Last used Dec 18"
+        },
+        {
+          "id": "vp-listed-3",
+          "code": "15WELCOME",
+          "amount": "15% off",
+          "tags": ["Storewide"],
+          "lastUsed": "Last used mid-December"
+        },
+        {
+          "id": "vp-listed-6",
+          "code": "FSB15",
+          "amount": "$15 off",
+          "tags": ["Members only"],
+          "lastUsed": "Last used mid-December"
+        },
+        {
+          "id": "vp-listed-11",
+          "code": "VPCREATOR20",
+          "amount": "Free gift",
+          "tags": ["Members only"],
+          "lastUsed": "Last used early December"
+        },
+        {
+          "id": "vp-listed-1",
+          "code": "OFR20",
+          "amount": "20% off",
+          "note": "No conditions listed",
+          "lastUsed": "Last used Dec 18"
+        },
+        {
+          "id": "vp-listed-4",
+          "code": "SIMPLYSNOW20",
+          "amount": "$20 off",
+          "note": "No conditions listed",
+          "lastUsed": "Last used mid-December"
+        },
+        {
+          "id": "vp-listed-5",
+          "code": "RMN20",
+          "amount": "20% off",
+          "note": "No conditions listed",
+          "lastUsed": "Last used Dec 17"
+        },
+        {
+          "id": "vp-listed-7",
+          "code": "jenna10",
+          "amount": "10% off",
+          "note": "No conditions listed",
+          "lastUsed": "Last used mid-December"
+        },
+        {
+          "id": "vp-get50",
+          "code": "GET50",
+          "amount": "Up to 50% off",
+          "tags": ["Invitations and announcements"],
+          "lastUsed": "Reported not working Dec 1",
+          "notWorking": true
+        },
+        {
+          "id": "vp-perks15",
+          "code": "PERKS15",
+          "amount": "$15 off",
+          "tags": ["$65+ orders", "Members only"],
+          "lastUsed": "Reported not working Aug 27",
+          "notWorking": true
+        },
+        {
+          "id": "vp-listed-10",
+          "code": "BLACKFRIDAY",
+          "amount": "Amount not confirmed",
+          "note": "The last published terms ended Nov 20, 2025",
+          "lastUsed": "Last shopper report Dec 12"
+        }
+      ],
+      "sales": [
+        {
+          "amount": "Up to 50% off",
+          "scope": "holiday cards",
+          "tags": ["No code needed"],
+          "url": "https://www.vistaprint.com/offers",
+          "action": "Shop sale"
+        },
+        {
+          "amount": "Free delivery",
+          "scope": "after your code",
+          "tags": ["$100+ orders"],
+          "url": "https://www.vistaprint.com/offers",
+          "action": "See terms"
+        },
+        {
+          "amount": "Military discount",
+          "tags": ["Active and former military"],
+          "url": "https://www.vistaprint.com/military-discount",
+          "action": "Who qualifies"
+        }
+      ],
+      "elsewhere": ["FINISH", "COZY20", "GRK4DB3K"]
+    },
+    "sephora.com": {
+      "name": "Sephora",
+      "cart": { "label": "basket", "url": "https://www.sephora.com/basket" },
+      "codes": [
+        {
+          "id": "GRK4DB3K",
+          "code": "GRK4DB3K",
+          "amount": "20% off",
+          "scope": "foundation, for members",
+          "steps": [["20% off", "foundation"]],
+          "tags": ["Sign in first"],
+          "proof": { "by": "user", "on": "Dec 22", "ago": "12h ago" },
+          "uses": "3.4K",
+          "eligibility": {
+            "who": "Beauty Insiders",
+            "limited": true,
+            "worksOn": ["Liquid foundation", "Powder foundation"],
+            "excludes": ["Value sets", "Minis", "Sale items"],
+            "unconfirmed": ["Whether tinted moisturizer counts"],
+            "ends": "Dec 31"
+          }
+        },
+        {
+          "id": "SAVESCENTS",
+          "code": "SAVESCENTS",
+          "amount": "20% off",
+          "scope": "full-size fragrance",
+          "steps": [["20% off", "full-size fragrance"]],
+          "tags": ["Sign in first"],
+          "eligibility": {
+            "who": "Beauty Insiders",
+            "limited": true,
+            "worksOn": ["Full-size perfume", "Full-size cologne"],
+            "excludes": ["Travel sizes", "Gift sets", "Candles"],
+            "unconfirmed": ["When it last worked"]
+          }
+        },
+        {
+          "id": "GIFTNOW",
+          "code": "GIFTNOW",
+          "amount": "Free shipping",
+          "scope": "for members",
+          "steps": [["Free shipping", "Same-Day or Fast Delivery"]],
+          "tags": ["Sign in first"],
+          "eligibility": {
+            "who": "Beauty Insiders",
+            "limited": true,
+            "worksOn": ["Same-Day Delivery", "Fast Delivery"],
+            "excludes": ["Standard shipping", "Store pickup"],
+            "unconfirmed": ["Which ZIP codes are covered"],
+            "ends": "Dec 24"
+          }
+        }
+      ],
+      "moreCodes": [],
+      "sales": [
+        {
+          "amount": "Up to 50% off",
+          "scope": "sale items",
+          "tags": ["No code needed"],
+          "url": "https://www.sephora.com/",
+          "action": "Shop sale"
+        },
+        {
+          "amount": "Free shipping",
+          "tags": ["Beauty Insider members only"],
+          "url": "https://www.sephora.com/",
+          "action": "Join free"
+        }
+      ],
+      "elsewhere": ["COZY20", "FINISH", "AFFBMSM"]
+    },
+    "crocs.com": {
+      "name": "Crocs",
+      "cart": { "label": "cart", "url": "https://www.crocs.com/cart" },
+      "codes": [
+        {
+          "id": "SUNNYDEAL20",
+          "code": "SUNNYDEAL20",
+          "amount": "$20 off",
+          "scope": "orders of $100+",
+          "steps": [["$20 off", "your order"]],
+          "tags": [],
+          "proof": { "by": "shopper", "on": "Dec 18", "ago": "1h ago" },
+          "uses": "5.0K",
+          "eligibility": {
+            "who": "Everyone",
+            "minimum": "$100",
+            "worksOn": ["Clogs and sandals", "Jibbitz charms", "Kids’ styles"],
+            "excludes": ["Gift cards", "Limited editions"],
+            "unconfirmed": ["Whether sale items count toward $100"],
+            "ends": "Dec 31"
+          }
+        },
+        {
+          "id": "COZY20",
+          "code": "COZY20",
+          "amount": "20% off",
+          "scope": "storewide",
+          "steps": [["20% off", "storewide"]],
+          "tags": [],
+          "proof": { "by": "shopper", "on": "Dec 16", "ago": "2h ago" },
+          "uses": "1.6K",
+          "eligibility": {
+            "who": "Everyone",
+            "worksOn": ["Full-price styles", "Jibbitz charms"],
+            "excludes": ["Limited editions", "Clearance", "Gift cards"],
+            "unconfirmed": ["Whether it adds to a sale price"],
+            "ends": "Jan 4"
+          }
+        },
+        {
+          "id": "VISA15",
+          "code": "VISA15",
+          "amount": "$15 off",
+          "scope": "orders of $75+",
+          "steps": [["$15 off", "your order"]],
+          "tags": [],
+          "proof": { "by": "shopper", "on": "Dec 21" },
+          "eligibility": {
+            "who": "Everyone",
+            "minimum": "$75",
+            "worksOn": ["Clogs and sandals", "Kids’ styles"],
+            "excludes": ["Gift cards", "Limited editions"],
+            "unconfirmed": ["Whether you have to pay with a Visa"]
+          }
+        }
+      ],
+      "moreCodes": [],
+      "sales": [
+        {
+          "amount": "Up to 50% off",
+          "scope": "sale styles",
+          "tags": ["No code needed"],
+          "url": "https://www.crocs.com/",
+          "action": "Shop sale"
+        },
+        {
+          "amount": "Free shipping",
+          "tags": ["$55+ orders"],
+          "url": "https://www.crocs.com/",
+          "action": "See terms"
+        }
+      ],
+      "elsewhere": ["FINISH", "GRK4DB3K", "AFFBMSM"]
+    },
+    "apple.com": {
+      "name": "Apple",
+      "codes": [],
+      "moreCodes": [],
+      "sales": [
+        {
+          "amount": "Up to 15% off",
+          "scope": "Certified Refurbished",
+          "tags": ["No code needed"],
+          "url": "https://www.apple.com/shop/refurbished",
+          "action": "Shop now"
+        },
+        {
+          "amount": "Trade-in credit",
+          "scope": "toward a new device",
+          "tags": ["No code needed"],
+          "url": "https://www.apple.com/shop/trade-in",
+          "action": "Get estimate"
+        },
+        {
+          "amount": "Education pricing",
+          "scope": "select products",
+          "tags": ["Students and school staff only"],
+          "url": "https://www.apple.com/shop/browse/open/salespolicies/edu",
+          "action": "Who qualifies"
+        },
+        {
+          "amount": "10% off",
+          "tags": ["Military and veterans only"],
+          "url": "https://www.apple.com/shop/browse/home/veterans_military",
+          "action": "Who qualifies"
+        }
+      ],
+      "elsewhere": ["FINISH", "COZY20", "GRK4DB3K"]
+    }
+  },
+  "comparison": {
+    "store": "vistaprint.com",
+    "offers": [
+      {
+        "code": "NEW20",
+        "benefit": { "kind": "percent", "pct": 20, "cap": 10000 },
+        "rules": [{ "k": "firstOrder" }],
+        "ends": "2027-06-30"
+      },
+      {
+        "code": "AFFBMSM",
+        "benefit": {
+          "kind": "byItems",
+          "steps": [
+            { "items": 1, "pct": 15 },
+            { "items": 2, "pct": 20 },
+            { "items": 3, "pct": 25 }
+          ],
+          "cap": 10000
+        },
+        "rules": [],
+        "ends": "2026-12-31"
+      },
+      {
+        "code": "SAVEBIG",
+        "benefit": {
+          "kind": "bySpend",
+          "steps": [
+            { "spend": 10000, "off": 1500 },
+            { "spend": 15000, "off": 3000 },
+            { "spend": 25000, "off": 5500 }
+          ]
+        },
+        "rules": [{ "k": "minSpend", "cents": 10000 }],
+        "ends": "2026-12-31"
+      }
+    ]
+  }
+}
