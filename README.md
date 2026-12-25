@@ -121,7 +121,7 @@ Unit tests cover the logic where a mistake would mislead someone: which code sui
 
 End-to-end tests open every kind of page directly at widths from 320 to 1440 pixels, redeem codes, upload carts, report on codes and run automated accessibility checks. They replace the stores with a blank page, so they never touch a real site. Any console error or other outside request fails them.
 
-It hasn't been tested on physical phones, in browsers other than Chromium, or by people who use screen readers. Sharing a tab was checked once in Chromium, with the tab chosen automatically, and isn't in the automated tests. Reading carts was tested on a small set of pictures, so there's no accuracy figure to give.
+Copying a code was tried once on an iPhone. Nothing else has been tested on a physical phone, and the site hasn't been tested in desktop browsers other than Chromium or by people who use screen readers. Sharing a tab was checked once in Chromium, with the tab chosen automatically, and isn't in the automated tests. Reading carts was tested on a small set of pictures, so there's no accuracy figure to give.
 
 ## Project structure
 
