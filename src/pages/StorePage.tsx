@@ -184,13 +184,13 @@ export function StorePage({ domain, store }: { domain: string; store: Store }) {
                 {list.length === 0 && (
                   <p className="codes-empty">No {name} codes match those filters.</p>
                 )}
-                {!isWide && terms}
                 {more.length > 0 && (
                   <>
                     <h2 className="more-codes">More codes</h2>
                     <ul className="code-list">{more.map(card)}</ul>
                   </>
                 )}
+                {!isWide && terms}
                 <p className="sr" role="status">
                   {list.length < codes.length && `${list.length} of ${codes.length} codes shown`}
                 </p>

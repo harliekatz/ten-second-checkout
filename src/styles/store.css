@@ -438,6 +438,7 @@
 .code-link {
   position: relative;
   display: block;
+  text-decoration: none;
   width: 100%;
   height: var(--tall);
   border-radius: 999px;
@@ -516,10 +517,10 @@
   --p: 48px;
 }
 .lid[data-off] .lid-face {
-  animation: lid-peel 560ms cubic-bezier(0.45, 0.05, 0.25, 1) both;
+  animation: lid-peel 360ms cubic-bezier(0.45, 0.05, 0.25, 1) both;
 }
 .lid[data-off] .lid-fold {
-  animation: lid-fold-away 560ms cubic-bezier(0.45, 0.05, 0.25, 1) both;
+  animation: lid-fold-away 360ms cubic-bezier(0.45, 0.05, 0.25, 1) both;
 }
 .lid[data-off] .lid-fold > span {
   clip-path: polygon(0 0, 100% 100%, 0 100%);
@@ -641,7 +642,8 @@
     opacity 140ms,
     transform 200ms var(--out);
 }
-.code-link:is(:focus-visible, [data-now], [data-held]) .code-tip {
+:is(.show-code, .code-link):focus-visible .code-tip,
+.code-link:is([data-now], [data-held]) .code-tip {
   opacity: 1;
   transform: none;
 }
@@ -655,16 +657,13 @@
   [data-is='no'] .code-link:not([data-took]):hover .code-icons {
     background: var(--raise);
   }
-  .code-link:hover .code-tip {
+  :is(.show-code, .code-link):hover .code-tip {
     opacity: 1;
     transform: none;
   }
 }
-@media (hover: none) {
-  .code-link[data-new] .code-tip {
-    opacity: 1;
-    transform: none;
-  }
+.tip-touch {
+  display: none;
 }
 @media (prefers-reduced-motion: reduce) {
   .code-icons > :is(.copy-icon, svg),
@@ -2119,34 +2118,72 @@
     white-space: normal;
   }
 }
-/* A touch screen always shows what the button does, and the words look like something to press, so they're part of the button. */
+/* "Did the code work?" waits until the cart has opened, so nothing moves while the code is showing. */
+.code-link:is([data-sliding], [data-now]) ~ .card-foot .did-it-work {
+  display: none;
+}
+/* A touch screen has nothing to point with, so what the button does is always written under it. Once it's pressed, the same place says what happened. */
 @media (hover: none) {
-  .code-link:is([data-new], [data-now], [data-held]) .code-tip {
+  .tip-hover {
+    display: none;
+  }
+  .tip-touch {
+    display: inline;
+  }
+  .codes-page .code-tip {
+    top: calc(100% + 9px);
+    right: auto;
+    bottom: auto;
+    left: 0;
+    padding: 2px 0;
+    border-radius: 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--dim);
+    background: none;
+    transform: none;
+  }
+  .codes-page :is(.show-code, .code-link:is([data-sliding], [data-now], [data-held])) .code-tip {
+    opacity: 1;
     pointer-events: auto;
   }
-}
-/* See details moves out of the words' way. They get a line of their own where both don't fit, or when they stay because the browser held the store's tab back. */
-@media (hover: none) {
-  @container offers (max-width: 659px) {
-    .code-link[data-new] ~ .card-foot [data-see] {
-      margin-inline: 0 auto;
-    }
+  .codes-page .code-link:not([data-sliding]) .code-tip {
+    font-weight: 650;
+    color: var(--accent);
+  }
+  /* Firefox still counts a link as pressed after a tap, which left the button a little small. */
+  .codes-page .code-link:active {
+    transform: none;
   }
 }
-@media (hover: none) {
-  @container offers (max-width: 319px) {
-    .code-link[data-new] ~ .card-foot {
+/* In a narrow window with a mouse, the words sit under the button too. */
+@media (hover: hover) {
+  @container offers (max-width: 659px) {
+    .code-link[data-held] ~ .card-foot {
       margin-top: 46px;
     }
   }
 }
-@container offers (max-width: 659px) {
-  .code-link[data-held] ~ .card-foot {
-    margin-top: 46px;
+/* On a phone the words share a line with See details. They get their own where both don't fit, or when they stay because the browser held the store's tab back. */
+@media (hover: none) {
+  @container offers (max-width: 659px) {
+    .code-link[data-held] ~ .card-foot {
+      margin-top: 38px;
+    }
   }
-}
-@container offers (max-width: 319px) {
-  .code-link[data-held] .code-tip {
-    font-size: 0.8125rem;
+  @container offers (max-width: 319px) {
+    :is(.show-code, .code-link:is([data-sliding], [data-now])) ~ .card-foot {
+      margin-top: 38px;
+    }
+  }
+  @container offers (min-width: 660px) {
+    :is(.show-code, .code-link:is([data-sliding], [data-now], [data-held])) ~ .card-foot {
+      margin-top: 34px;
+    }
+    .codes-page .code-link[data-held] .code-tip {
+      right: 0;
+      left: auto;
+    }
   }
 }

@@ -1,60 +1,116 @@
-import { card, expect, expectAccessible, pasted, showCode, test } from './fixtures';
+import { card, codeButton, expect, expectAccessible, pasted, test } from './fixtures';
 
 const LABELED = '25% off styles labeled “Extra 25% off”';
 
-test('shows the code, then one press copies it and opens the bag in a new tab', async ({
+test('one press shows the code, copies it and opens the bag in a new tab', async ({
   page,
   context,
   stores,
 }) => {
   await page.goto('/store/nike.com');
   await expect(page.locator('#codes')).not.toContainText('FINISH');
-  const code = await showCode(page, LABELED);
-  await expect(code).toContainText('FINISH');
+  const code = codeButton(page, LABELED);
+  await expect(code).toHaveAccessibleName(/^Show code for .+ opens bag at Nike in a new tab$/);
   expect(stores.visited).toEqual([]);
 
   const opened = context.waitForEvent('page');
   await code.click();
+  await expect(code).toContainText('FINISH');
   await opened;
   await expect.poll(() => stores.visited).toEqual(['https://www.nike.com/cart']);
   await expect(page).toHaveURL('/store/nike.com');
-  await expect(code).toHaveAccessibleName(/Copied\. Copy again/);
+  await expect(code).toHaveAccessibleName(/^FINISH Copied\. Copy again/);
   await page.bringToFront();
   expect(await pasted(page)).toBe('FINISH');
+
+  // Back from the store, the same press works again.
+  const again = context.waitForEvent('page');
+  await code.click();
+  await again;
+  await expect.poll(() => stores.visited).toHaveLength(2);
 });
 
-test('a double click shows the code without opening the store', async ({ page, context }) => {
+test('the keyboard does the same, and stays on the button', async ({ page, context }) => {
   await page.goto('/store/nike.com');
-  await card(page, LABELED)
-    .getByRole('button', { name: /^Show code/ })
-    .dblclick();
-  await expect(card(page, LABELED).getByRole('link')).toContainText('FINISH');
-  await page.waitForTimeout(900);
+  const code = codeButton(page, LABELED);
+  await code.focus();
+  const opened = context.waitForEvent('page');
+  await page.keyboard.press('Enter');
+  await expect(code).toContainText('FINISH');
+  await expect(code).toBeFocused();
+  await opened;
+});
+
+test('the button says what it did, a beat after the cover slides off', async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: 'no-preference' });
+  const page = await context.newPage();
+  await page.addInitScript(() => {
+    window.open = () => {
+      document.body.dataset.opened = String(performance.now());
+      return {} as Window;
+    };
+    document.addEventListener(
+      'click',
+      () => (document.body.dataset.pressed ??= String(performance.now())),
+      true,
+    );
+  });
+  await page.goto('/store/nike.com');
+  const code = codeButton(page, LABELED);
+  await code.click();
+  await expect(code).toHaveAttribute('data-sliding', 'true');
+  await expect(page.locator('.code-link .code-tip')).toHaveText('Copied. Opening bag…');
+  await expect(page.locator('body')).toHaveAttribute('data-opened', /./);
+  const wait = await page.evaluate(
+    () => Number(document.body.dataset.opened) - Number(document.body.dataset.pressed),
+  );
+  expect(wait).toBeGreaterThan(800);
+  // Safari lets a page open a tab for about a second after a press.
+  expect(wait).toBeLessThan(1000);
+  await context.close();
+});
+
+test('a double click opens the store once', async ({ page, context }) => {
+  await page.goto('/store/nike.com');
+  await codeButton(page, LABELED).dblclick();
+  await page.waitForTimeout(1500);
+  expect(context.pages()).toHaveLength(2);
+});
+
+test('leaving the page before the store opens calls it off', async ({ page, context }) => {
+  await page.goto('/store/nike.com');
+  await codeButton(page, LABELED).click();
+  await page.goBack().catch(() => {});
+  await page.goto('/about');
+  await page.waitForTimeout(1200);
   expect(context.pages()).toHaveLength(1);
 });
 
 test('a blocked copy opens nothing, and leaves the code selected', async ({ page, stores }) => {
   await page.goto('/store/nike.com?noclip');
-  await (await showCode(page, LABELED)).click();
+  await codeButton(page, LABELED).click();
   await expect(card(page, LABELED)).toContainText('Your browser blocked the copy.');
   await expect(card(page, LABELED).getByRole('link', { name: /^Open bag/ })).toBeFocused();
   expect(await page.evaluate(() => getSelection()?.toString())).toBe('FINISH');
+  await page.waitForTimeout(1000);
   expect(stores.visited).toEqual([]);
 });
 
-test('a code stays shown after a refresh', async ({ page }) => {
+test('a code stays shown after a refresh', async ({ page, context }) => {
   await page.goto('/store/nike.com');
-  await showCode(page, LABELED);
+  const opened = context.waitForEvent('page');
+  await codeButton(page, LABELED).click();
+  await opened;
   await page.reload();
-  await expect(card(page, LABELED).getByRole('link')).toContainText('FINISH');
+  await expect(codeButton(page, LABELED)).toContainText('FINISH');
 });
 
 test('asks if the code worked once it’s copied, and takes an answer back', async ({ page }) => {
   await page.goto('/store/nike.com');
   const nike = card(page, LABELED);
   await expect(nike.getByText('Did the code work?')).toBeHidden();
-  await (await showCode(page, LABELED)).click();
-  await page.waitForTimeout(800);
+  await codeButton(page, LABELED).click();
+  await expect(nike.getByText('Did the code work?')).toBeVisible({ timeout: 5000 });
   await page.bringToFront();
 
   await nike.getByRole('button', { name: 'No', exact: true }).click();
@@ -70,43 +126,51 @@ test('asks if the code worked once it’s copied, and takes an answer back', asy
 });
 
 for (const width of [402, 360, 320])
-  test(`on a ${width}px touch screen, the words under a code are part of its button`, async ({
+  test(`on a ${width}px touch screen, the words under the button say what it does`, async ({
     page,
     context,
     isMobile,
   }) => {
-    test.skip(!isMobile, 'Only touch screens always show the words');
+    test.skip(!isMobile, 'A mouse shows the words by pointing');
     await page.setViewportSize({ width, height: 812 });
-    /** Inside the card, over nothing else that can be pressed. */
+    /** Showing, inside the card and over nothing else. */
     const isClear = () =>
-      page.locator('.code-tip').evaluate((tip) => {
-        const box = tip.closest('.code-card')!;
-        const a = tip.getBoundingClientRect();
-        const c = box.getBoundingClientRect();
-        const covered = [...box.querySelectorAll('.card-foot button, .did-it-work > span')].some(
-          (e) => {
-            const b = e.getBoundingClientRect();
-            return a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
-          },
-        );
-        const inside = a.left >= c.left && a.right <= c.right && a.bottom <= c.bottom;
-        return getComputedStyle(tip).opacity === '1' && inside && !covered;
-      });
-    for (const store of ['vistaprint.com', 'doordash.com']) {
-      await page.goto(`/store/${store}`);
-      await page
-        .getByRole('button', { name: /^Show code/ })
+      page
+        .locator('.code-tip')
         .first()
-        .tap();
-      await page.waitForTimeout(550);
+        .evaluate((tip) => {
+          const box = tip.closest('.code-card')!;
+          const a = tip.getBoundingClientRect();
+          const c = box.getBoundingClientRect();
+          const covers = [...box.querySelectorAll('.card-foot button, .did-it-work > span')].some(
+            (e) => {
+              const b = e.getBoundingClientRect();
+              return (
+                b.width > 0 &&
+                a.left < b.right &&
+                b.left < a.right &&
+                a.top < b.bottom &&
+                b.top < a.bottom
+              );
+            },
+          );
+          const inside = a.left >= c.left && a.right <= c.right && a.bottom <= c.bottom;
+          return getComputedStyle(tip).opacity === '1' && inside && !covers;
+        });
+    for (const [store, words] of [
+      ['vistaprint.com', 'Copies code & opens cart'],
+      ['doordash.com', 'Copies & opens DoorDash'],
+    ]) {
+      await page.goto(`/store/${store}`);
+      const button = page.locator('.code-card .act').first();
+      const tip = page.locator('.code-tip').first();
+      await expect(tip).toHaveText(words, { useInnerText: true });
       await expect.poll(isClear).toBe(true);
-      const code = await page.locator('.code-text').innerText();
-      const words = (await page.locator('.code-tip').boundingBox())!;
       const opened = context.waitForEvent('page');
-      await page.touchscreen.tap(words.x + words.width / 2, words.y + words.height / 2);
+      await tip.tap();
       await (await opened).close();
-      expect(context.pages()).toHaveLength(1);
       await expect(page.getByRole('button', { name: /^Hide details/ })).toHaveCount(0);
+      const code = await page.locator('.code-text').innerText();
       expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(code.trim());
 
       // The browser holds the store's tab back, so the words stay and say what to do.
@@ -115,13 +179,8 @@ for (const width of [402, 360, 320])
       await page.evaluate(() => {
         window.open = () => null;
       });
-      await page
-        .getByRole('button', { name: /^Show code/ })
-        .first()
-        .tap();
-      await page.waitForTimeout(550);
-      await page.locator('.code-link').first().tap();
-      await expect(page.locator('.code-tip')).toContainText('Press again to open');
+      await button.tap();
+      await expect(tip).toContainText('Press again to open');
       await expect.poll(isClear).toBe(true);
     }
   });

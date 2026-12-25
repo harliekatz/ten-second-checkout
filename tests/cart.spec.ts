@@ -1,5 +1,5 @@
 import type { Browser, Locator, Page } from '@playwright/test';
-import { card, expect, expectAccessible, showCode, test } from './fixtures';
+import { card, codeButton, expect, expectAccessible, test } from './fixtures';
 
 const BLANK = Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==',
@@ -133,7 +133,7 @@ test('the best code for a cart still shows, copies and opens like any other', as
 }) => {
   await page.goto('/store/vistaprint.com?sample=both');
   await expect(page.getByText('Best for your cart')).toBeVisible({ timeout: 20_000 });
-  await (await showCode(page, VISTAPRINT_BEST)).click();
+  await codeButton(page, VISTAPRINT_BEST).click();
   await expect.poll(() => stores.visited).toHaveLength(1);
   expect(stores.visited[0]).toContain('vistaprint.com');
 });

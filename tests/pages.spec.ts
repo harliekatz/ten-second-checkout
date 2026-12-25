@@ -152,3 +152,13 @@ test('the arrow beside Categories opens the list for a finger, and goes to the s
   await expect(list).toBeVisible();
   await expect(page).toHaveURL('/about');
 });
+
+test('the promo code terms come after every code on phones', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'Wide screens have them in the left column');
+  for (const store of ['vistaprint.com', 'sephora.com', 'nike.com']) {
+    await page.goto(`/store/${store}`);
+    const terms = await page.getByRole('heading', { name: 'Promo code terms' }).boundingBox();
+    const lastCode = await page.locator('.code-card').last().boundingBox();
+    expect(terms!.y).toBeGreaterThan(lastCode!.y + lastCode!.height);
+  }
+});

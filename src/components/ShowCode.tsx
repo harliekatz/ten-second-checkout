@@ -1,5 +1,6 @@
 /**
- * "Show code", then the code itself. The first press uncovers it. The next one copies it, shows that it copied, and opens the store's cart in a new tab.
+ * "Show code": one press uncovers the code, copies it and opens the store's cart in a new tab.
+ * The press itself copies, because browsers don't allow it later. Then the cover slides off, the copy icon turns into a check, and the cart opens. The code is still there when they come back, and pressing it does the same again.
  * If the browser refuses to copy, the code is shown and selected, with a link to the cart beside it. If it holds the new tab back, the next press opens it.
  */
 import { ArrowUpRight } from '@phosphor-icons/react/dist/csr/ArrowUpRight';
@@ -14,9 +15,13 @@ import { track, trackStoreLink } from '@/lib/events';
 import { motionAllowed } from '@/lib/motion';
 import { isModified } from '@/lib/router';
 
-/** Long enough to see that it copied. Then the store opens. */
+/** When the check shows, after a press that slides the cover off. The slide itself is 360 ms, in store.css. */
+const CHECK_DELAY = 480;
+/** When the cart opens. Safari only lets a page open a tab within about a second of the press, and only from a timer the press sets itself. */
+const OPEN_AFTER_SLIDE = 860;
+/** The same when nothing slides: long enough to see that it copied. */
 const OPEN_DELAY = 650;
-/** A second press this soon is part of a double click, so it can't open the store. */
+/** A second press this soon is part of a double click, so it does nothing more. */
 const DOUBLE_PRESS = 500;
 /** How long the button says it copied. */
 const CONFIRM_MS = 1600;
@@ -41,35 +46,11 @@ interface Props {
 }
 
 export function ShowCode(props: Props) {
-  const { code, title, shown, onShow, result } = props;
-  /** When "Show code" was pressed. 0 if the code was already showing. */
-  const [shownAt, setShownAt] = useState(0);
-  const [peeling, setPeeling] = useState(false);
-  const copiedLast = useLastCopied() === code;
-  if (result?.code === code && !result.copied) return <CopyBlocked {...props} />;
-  if (!shown && !copiedLast)
-    return (
-      <button
-        type="button"
-        className="show-code act"
-        onClick={(e) => {
-          setShownAt(e.timeStamp);
-          setPeeling(motionAllowed());
-          onShow();
-        }}
-      >
-        <Lid />
-        <span className="sr">Show code for {title}</span>
-      </button>
-    );
-  return (
-    <CodeLink
-      {...props}
-      copiedLast={copiedLast}
-      shownAt={shownAt}
-      peeling={peeling}
-      onPeeled={() => setPeeling(false)}
-    />
+  const { code, result } = props;
+  return result?.code === code && !result.copied ? (
+    <CopyBlocked {...props} />
+  ) : (
+    <CodeLink {...props} />
   );
 }
 
@@ -90,44 +71,31 @@ const Lid = ({ off, onPeeled }: { off?: boolean; onPeeled?: () => void }) => (
   </span>
 );
 
-function CodeLink({
-  code,
-  title,
-  storeName,
-  cart,
-  onCopy,
-  copiedLast,
-  shownAt,
-  peeling,
-  onPeeled,
-}: Props & {
-  copiedLast: boolean;
-  shownAt: number;
-  peeling: boolean;
-  onPeeled: () => void;
-}) {
-  const link = useRef<HTMLAnchorElement>(null);
-  const lastPress = useRef(shownAt);
-  const [justCopied, setJustCopied] = useState(false);
+function CodeLink({ code, title, storeName, cart, shown, onShow, onCopy }: Props) {
+  const lastPress = useRef(-DOUBLE_PRESS);
+  const [step, setStep] = useState<'sliding' | 'copied' | null>(null);
+  const [peeling, setPeeling] = useState(false);
+  const [opening, setOpening] = useState(false);
   const [heldBack, setHeldBack] = useState(false);
-  // The button they pressed has become this link, so the keyboard moves with it.
-  useLayoutEffect(() => {
-    if (shownAt) link.current?.focus({ preventScroll: true });
-  }, [shownAt]);
+  const copiedLast = useLastCopied() === code;
+  const uncovered = shown || copiedLast;
   useEffect(() => {
-    if (!justCopied) return;
-    const timer = setTimeout(() => setJustCopied(false), CONFIRM_MS);
+    if (!step) return;
+    const timer = setTimeout(
+      () => setStep(step === 'sliding' ? 'copied' : null),
+      step === 'sliding' ? CHECK_DELAY : CONFIRM_MS,
+    );
     return () => clearTimeout(timer);
-  }, [justCopied]);
+  }, [step]);
 
-  const copyAndOpen = (e: MouseEvent) => {
-    const isDoublePress =
-      e.detail > 1 || (lastPress.current > 0 && e.timeStamp - lastPress.current < DOUBLE_PRESS);
-    if (lastPress.current && !copiedLast && isDoublePress) {
-      lastPress.current = e.timeStamp;
+  const showCopyAndOpen = (e: MouseEvent) => {
+    const isDoublePress = e.detail > 1 || e.timeStamp - lastPress.current < DOUBLE_PRESS;
+    lastPress.current = e.timeStamp;
+    if (isDoublePress) {
       e.preventDefault();
       return;
     }
+    onShow();
     // Nothing opens with an empty clipboard.
     if (!onCopy(code)) {
       e.preventDefault();
@@ -135,58 +103,82 @@ function CodeLink({
     }
     rememberDeparture(code);
     trackStoreLink(cart.url, code);
-    setJustCopied(true);
+    const slides = !uncovered && motionAllowed();
+    setPeeling(slides);
+    setStep(slides ? 'sliding' : 'copied');
     setHeldBack(false);
     // Asking for a tab or window of its own opens it straight away, and so does pressing again after the browser held one back.
-    if (heldBack || e.button || e.altKey || isModified(e)) return;
+    const opensItself = heldBack || e.button > 0 || e.altKey || isModified(e);
+    setOpening(!opensItself);
+    if (opensItself) return;
     e.preventDefault();
     cancelOpeningCart();
-    openingCart = setTimeout(() => {
-      const opened = window.open(cart.url, '_blank');
-      if (opened) opened.opener = null;
-      else setHeldBack(true);
-    }, OPEN_DELAY);
+    openingCart = setTimeout(
+      () => {
+        const opened = window.open(cart.url, '_blank');
+        if (opened) opened.opener = null;
+        else setHeldBack(true);
+      },
+      slides ? OPEN_AFTER_SLIDE : OPEN_DELAY,
+    );
   };
 
   const place = cart.opens ?? cart.label;
-  const tip = heldBack
-    ? `Copied. Press again to open ${place}`
-    : justCopied
-      ? `Copied. Opening ${cart.opens ?? `your ${cart.label}`}`
-      : `Copy & open ${place}`;
+  const where = cart.opens ?? `${cart.label} at ${storeName}`;
   return (
     <a
-      className="code-link act"
-      ref={link}
+      className={`${uncovered ? 'code-link' : 'show-code'} act`}
       href={cart.url}
       {...NEW_TAB}
-      onClick={copyAndOpen}
+      onClick={showCopyAndOpen}
       onAuxClick={(e) => {
-        if (isMiddleClick(e)) copyAndOpen(e);
+        if (isMiddleClick(e)) showCopyAndOpen(e);
       }}
-      data-took={copiedLast || undefined}
-      data-now={justCopied || undefined}
-      data-new={(!copiedLast && shownAt > 0) || undefined}
+      data-took={(copiedLast && step !== 'sliding') || undefined}
+      data-sliding={step === 'sliding' || undefined}
+      data-now={step === 'copied' || undefined}
       data-held={heldBack || undefined}
     >
-      <span className="code-text" data-long={code.length > 12 || undefined}>
-        <b>{code}</b>
-      </span>{' '}
-      <span className="code-icons">
-        <span className="copy-icon" aria-hidden="true">
-          <Copy size={25} />
-          <ArrowUpRight size={13} weight="bold" />
-        </span>
-        <Check size={24} weight="bold" aria-hidden="true" />
+      {uncovered && (
+        <>
+          <span className="code-text" data-long={code.length > 12 || undefined}>
+            <b>{code}</b>
+          </span>{' '}
+          <span className="code-icons">
+            <span className="copy-icon" aria-hidden="true">
+              <Copy size={25} />
+              <ArrowUpRight size={13} weight="bold" />
+            </span>
+            <Check size={24} weight="bold" aria-hidden="true" />
+          </span>
+        </>
+      )}
+      <span key="tip" className="code-tip" aria-hidden="true">
+        {heldBack ? (
+          `Copied. Press again to open ${place}`
+        ) : step === 'copied' ? (
+          opening ? (
+            `Copied. Opening ${place}…`
+          ) : (
+            'Copied'
+          )
+        ) : (
+          <>
+            <span className="tip-hover">Copy & open {place}</span>
+            <span className="tip-touch">
+              {cart.opens ? `Copies & opens ${cart.opens}` : `Copies code & opens ${cart.label}`}
+            </span>
+          </>
+        )}
       </span>
-      <span className="code-tip" aria-hidden="true">
-        {tip}
+      <span key="name" className="sr">
+        {uncovered
+          ? `${copiedLast ? 'Copied. Copy again' : 'Copy'} and open ${where} in a new tab, ${title}`
+          : `Show code for ${title}. Copies it and opens ${where} in a new tab`}
       </span>
-      <span className="sr">
-        {copiedLast ? 'Copied. Copy again' : 'Copy'} and open{' '}
-        {cart.opens ?? `${cart.label} at ${storeName}`} in a new tab, {title}
-      </span>
-      {peeling && <Lid off onPeeled={onPeeled} />}
+      {(!uncovered || peeling) && (
+        <Lid key="lid" off={uncovered} onPeeled={() => setPeeling(false)} />
+      )}
     </a>
   );
 }

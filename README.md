@@ -32,12 +32,12 @@ I prioritized these by their potential impact on trust and conversion. I left ou
 
 ## Redesigned customer journey
 
-![Cart, search, SimplyCodes, then "Copy & Open Cart", which copies the code and opens the cart in one click. The shopper pastes the code in the cart.](docs/images/redesigned-journey.png)
+![Cart, search, then SimplyCodes, where one click on "Show code" copies the code and opens the cart. The shopper pastes the code in the cart.](docs/images/redesigned-journey.png)
 
 ## Explore the prototype
 
 - [**VistaPrint**](https://simplycodes-harliekatz.netlify.app/store/vistaprint.com): each discount tier with its minimum and who qualifies. All 7 codes are sourced.
-- [**Nike**](https://simplycodes-harliekatz.netlify.app/store/nike.com): show the code, then copy it and open the bag in one click. The top pick, `FINISH`, is sourced. The other 5 codes are illustrative.
+- [**Nike**](https://simplycodes-harliekatz.netlify.app/store/nike.com): one click shows the code, copies it and opens the bag. The top pick, `FINISH`, is sourced. The other 5 codes are illustrative.
 - [**Apple**](https://simplycodes-harliekatz.netlify.app/store/apple.com): what the page does when a store has no working codes. Its other offers are sourced.
 
 These are easy to miss:
@@ -46,7 +46,7 @@ These are easy to miss:
 - [**A cart that's better off without a code**](https://simplycodes-harliekatz.netlify.app/store/vistaprint.com?sample=mug): every code would raise this total, so the page says to keep the sale price.
 - [**Eligibility filters**](https://simplycodes-harliekatz.netlify.app/store/doordash.com): on DoorDash, answer "No" to New customer, and the 40% code for new customers disappears.
 - [**A code that didn't work**](https://simplycodes-harliekatz.netlify.app/store/nike.com): copy a code, come back and answer "No". You can suggest the restriction it was missing.
-- [**A browser that blocks copying**](https://simplycodes-harliekatz.netlify.app/store/nike.com?noclip): show a code and press it. Nothing opens, and the code is selected so you can copy it yourself.
+- [**A browser that blocks copying**](https://simplycodes-harliekatz.netlify.app/store/nike.com?noclip): press "Show code". Nothing opens, and the code is selected so you can copy it yourself.
 
 **What's simulated:** 26 of the 43 codes, reviews, star ratings and nearly all usage counts. Reports on codes stay in the browser, so no team receives them. Store links are plain, not affiliate links. Whether an affiliate link can open each store's cart and still earn commission hasn't been verified.
 
@@ -247,7 +247,7 @@ It also records `copy_requested`, `copy_blocked`, `store_link`, `details_opened`
 
 - Events are kept in memory only. They aren't stored or sent, and a page reload clears them. There's no baseline or result to report.
 - They carry the name of a code or store, and never the clipboard, cart amounts, a picture or a suggested label.
-- `cart_opened` is recorded when the code is copied and the cart is about to open. Undoing a report isn't recorded.
+- `cart_opened` is recorded when the code is copied and the cart is about to open. Showing a code also copies it, so `copy_done` includes shoppers who only wanted to see one. Undoing a report isn't recorded.
 - In development, each event is printed to the console at the Verbose level, and React's Strict Mode records `view` twice.
 
 Separately, the browser keeps some things so the page is as someone left it. Codes shown and copied and filter answers last until the tab closes, and cart amounts for up to an hour. Reports on codes stay until they're undone or the browser's storage is cleared. None of it leaves the device, and pictures aren't kept.

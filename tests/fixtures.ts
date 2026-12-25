@@ -37,16 +37,8 @@ export const card = (page: Page, title: string) =>
     .getByRole('listitem')
     .filter({ has: page.getByRole('heading', { name: title, exact: true }) });
 
-export async function showCode(page: Page, title: string) {
-  await card(page, title)
-    .getByRole('button', { name: /^Show code/ })
-    .click();
-  const link = card(page, title).getByRole('link');
-  await expect(link).toBeFocused();
-  // Presses closer together than this count as a double click, which never opens a store.
-  await page.waitForTimeout(550);
-  return link;
-}
+/** The button that shows a code, copies it and opens the store. It's one link, before and after it's pressed. */
+export const codeButton = (page: Page, title: string) => card(page, title).locator('.act');
 
 /** What was really copied, read by pasting it. */
 export async function pasted(page: Page) {
