@@ -12,15 +12,17 @@ A shopper reaches checkout, sees "Do you have a promo code?" and leaves to searc
 
 [![The redesigned VistaPrint page on desktop and phone](docs/images/preview.png)](https://simplycodes-harliekatz.netlify.app/store/vistaprint.com)
 
-This is an independent design prototype. It isn't an official SimplyCodes product, and some of its codes and results are [examples](#data-sources-and-prototype-limitations).
+This is an independent design prototype. It isn't an official SimplyCodes product, and some of its codes and results are [illustrative](#data-sources-and-prototype-limitations).
 
 ## Explore the prototype
 
-| Page                                                                              | What it demonstrates                                                                   |
-| --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| [**VistaPrint**](https://simplycodes-harliekatz.netlify.app/store/vistaprint.com) | Each discount tier with its minimum and who qualifies, stated before the code is shown |
-| [**Nike**](https://simplycodes-harliekatz.netlify.app/store/nike.com)             | Redemption: show the code, then one press copies it and opens Nike's bag               |
-| [**Apple**](https://simplycodes-harliekatz.netlify.app/store/apple.com)           | A store with no working codes: the page says so and offers other ways to save          |
+| Page                                                                              | What it demonstrates                                                                   | Where its offers come from                                             |
+| --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| [**VistaPrint**](https://simplycodes-harliekatz.netlify.app/store/vistaprint.com) | Each discount tier with its minimum and who qualifies, stated before the code is shown | All 7 codes are sourced                                                |
+| [**Nike**](https://simplycodes-harliekatz.netlify.app/store/nike.com)             | Redemption: show the code, then one press copies it and opens Nike's bag               | The top pick, `FINISH`, is sourced. The other 5 codes are illustrative |
+| [**Apple**](https://simplycodes-harliekatz.netlify.app/store/apple.com)           | A store with no working codes: the page says so and offers other ways to save          | It has no codes. Its other offers are sourced                          |
+
+Reviews, star ratings and nearly all usage counts are illustrative. [Data sources](#data-sources-and-prototype-limitations) lists every illustrative code.
 
 **Scenarios you might otherwise miss**
 
@@ -34,13 +36,13 @@ This is an independent design prototype. It isn't an official SimplyCodes produc
 
 ## Supporting research
 
-| Document                                                                          | What it covers                                                                                                                           |
-| --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| [**Current vs. Redesigned Customer Journey**](docs/customer-journey.pdf)          | Seven steps from search to checkout, side by side                                                                                        |
-| [**Competitive Analysis**](docs/competitive-analysis.pdf)                         | SimplyCodes compared with five other coupon sites                                                                                        |
-| [**Usability Study**](https://short-shopping-study.netlify.app/?practice)         | A practice version of my study. Participants make simulated purchases with the current site and both redesigns, in counterbalanced order |
-| [**Measurement Dashboard**](https://simplycodes-harliekatz-dashboard.netlify.app) | How I would compare the three versions in a live experiment, shown with sample data                                                      |
-| **Research Results**                                                              | Not available yet, because no one has taken part. They'll appear in the dashboard's User study tab                                       |
+| Document                                                                          | What it covers                                                                                                                                                                                                                                                                    |
+| --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [**Current vs. Redesigned Customer Journey**](docs/customer-journey.pdf)          | Seven steps from search to checkout, side by side                                                                                                                                                                                                                                 |
+| [**Competitive Analysis**](docs/competitive-analysis.pdf)                         | SimplyCodes compared with five other coupon sites                                                                                                                                                                                                                                 |
+| [**Usability Study**](https://short-shopping-study.netlify.app/?practice)         | A practice version. Participants make simulated purchases with a rebuild of the current page and both redesigns, in counterbalanced order. It measures whether they choose the right code first, and can't show conversion or revenue. [Study plan](docs/usability-study-plan.md) |
+| [**Measurement Dashboard**](https://simplycodes-harliekatz-dashboard.netlify.app) | How I would compare the three versions in a live experiment, shown with sample data                                                                                                                                                                                               |
+| **Research Results**                                                              | Not available yet, because no one has taken part. They'll appear in the dashboard's User study tab                                                                                                                                                                                |
 
 ## Product decisions
 
@@ -54,7 +56,7 @@ The [memo](docs/executive-memo.pdf) explains the reasoning, metrics and launch c
 
 | Implemented                                            | Simulated                                                                | Proposed for production                            |
 | ------------------------------------------------------ | ------------------------------------------------------------------------ | -------------------------------------------------- |
-| Search, eligibility filters and direct links to stores | 26 of the 43 codes, plus reviews and usage counts                        | Live offer data with full terms                    |
+| Search, eligibility filters and direct links to stores | 26 of the 43 codes, plus reviews, ratings and usage counts               | Live offer data with full terms                    |
 | Copying a code and opening the store's cart            | Reports on codes stay in the browser. No team receives them              | A server for reports, with a review step           |
 | Reading a cart from a picture and ranking codes for it | The checkout on the homepage's phone, and the receipts on the About page | Cart reading tested on many more stores            |
 | Recording events in memory                             | Every number in the dashboard                                            | Analytics, and orders matched to the version seen  |
@@ -74,7 +76,7 @@ React 19, TypeScript and Vite. Tests use Vitest, Playwright and axe.
 - **Routing:** about 60 lines in [`src/lib/router.tsx`](src/lib/router.tsx), so there's no router dependency.
 - **Hosting:** a folder of static files on Netlify. [`netlify.toml`](netlify.toml) sends every address that isn't a file to the app, which direct links need. [`vercel.json`](vercel.json) has the same rules for Vercel.
 
-There's no backend, account, API key or environment variable. The prototype asks search engines not to index it.
+There's no backend, account, API key or environment variable, and no AI model: carts are read with text recognition and matched with written rules. The prototype asks search engines not to index it.
 
 </details>
 
@@ -158,7 +160,7 @@ Everything comes from files in [`src/data`](src/data). Nothing updates on its ow
 
 **Codes by store**
 
-| Store                                                                         | Codes | Made up for the prototype                                   |
+| Store                                                                         | Codes | Illustrative                                                |
 | ----------------------------------------------------------------------------- | ----- | ----------------------------------------------------------- |
 | [VistaPrint](https://simplycodes-harliekatz.netlify.app/store/vistaprint.com) | 7     | None                                                        |
 | [Nike](https://simplycodes-harliekatz.netlify.app/store/nike.com)             | 6     | 5: `CREW20`, `MILES25`, `STARTER15`, `FLEECE20`, `LITTLE10` |
@@ -168,15 +170,15 @@ Everything comes from files in [`src/data`](src/data). Nothing updates on its ow
 | [Crocs](https://simplycodes-harliekatz.netlify.app/store/crocs.com)           | 7     | 4: `CLUB10`, `NEWSTEP15`, `CHARM5`, `TINY15`                |
 | [adidas](https://simplycodes-harliekatz.netlify.app/store/adidas.com)         | 11    | All 11                                                      |
 
-Made-up codes won't work at the stores, and "Verified" beside one is part of the example. About 700 more stores can be found by search and category, without their codes.
+Illustrative codes are made up. They won't work at the stores, and "Verified" beside one is part of the example. In [`offers.json`](src/data/offers.json), each is marked `"example": true`. About 700 more stores can be found by search and category, without their codes.
 
-**Other example data**
+**Other illustrative data**
 
 - How often codes have been used, on every store page. Two of DoorDash's counts, for `HAIR10` and `YOURDP30`, came from SimplyCodes.
 - Some conditions on real codes. `COZY20` is shown as full-price styles only, and SimplyCodes lists it as storewide. Gift cards being excluded at Crocs is also an example.
 - Reviews and star ratings on store pages, and receipts and report counts on the About page.
 
-**Real data**
+**Sourced data**
 
 | Data                                                              | Source                                                                               |
 | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
@@ -229,9 +231,7 @@ Separately, the browser keeps some things so the page is as someone left it. Cod
 
 <br>
 
-I built this with [Claude Code](https://claude.com/claude-code). I set the direction and made the product and design decisions. Claude wrote the code and tests with me, and helped with the research and documentation. Its commits list it as a co-author.
-
-The prototype itself doesn't use an AI model. Carts are read with text recognition and matched with written rules, so the same cart always gets the same answer.
+I led the research, product strategy, design decisions and evaluation. I used [Claude Code](https://claude.com/product/claude-code) to implement the prototype, develop automated tests and support iterative design and documentation.
 
 </details>
 
