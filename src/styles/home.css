@@ -19,22 +19,22 @@
     padding-bottom: clamp(56px, 11vh, 120px);
   }
 }
-/* One line each and quieter than the stores above: the logo, how much, and an arrow. */
+/* One line each: a logo as big as the stores' above, how much, and an arrow. */
 .featured h2 {
-  font-size: 1.375rem;
-  letter-spacing: -0.02em;
+  font-size: 1.625rem;
+  letter-spacing: -0.025em;
 }
 .featured ul {
   display: grid;
-  gap: 10px;
-  margin-top: 14px;
+  gap: 12px;
+  margin-top: 16px;
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .featured-link {
   display: grid;
-  grid-template: 62px / minmax(0, 1fr) auto auto;
+  grid-template: 80px / minmax(0, 1fr) auto auto;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   padding: 0 18px;
   border-radius: var(--R);
   text-decoration: none;
@@ -48,14 +48,15 @@
   justify-self: start;
   width: auto;
   height: auto;
-  max-width: 96px;
-  max-height: 28px;
+  max-width: 132px;
+  max-height: 56px;
 }
 .featured-link b {
-  font-size: 1.0625rem;
-  font-weight: 650;
-  letter-spacing: -0.01em;
+  font-size: 1.5rem;
+  font-weight: 750;
+  letter-spacing: -0.025em;
   line-height: 1.1;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 .featured-link > svg {
@@ -78,38 +79,37 @@
 .featured-link:active {
   transform: scale(0.99);
 }
-/* On phones two fit beside each other without the arrow. */
-@media (max-width: 767px) {
-  .featured h2 {
-    font-size: 1.25rem;
-  }
+@media (max-width: 1199px) {
   .featured ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-    margin-top: 12px;
-  }
-  .featured-link {
-    grid-template: 54px / minmax(0, 1fr) auto;
-    gap: 8px;
-    padding: 0 12px;
-  }
-  .featured-link .logo {
-    max-width: 66px;
-    max-height: 24px;
-  }
-  .featured-link b {
-    font-size: 0.9375rem;
-  }
-  .featured-link > svg {
-    display: none;
   }
 }
-@media (max-width: 359px) {
+/* One outlined list on phones. */
+@media (max-width: 767px) {
+  .featured h2 {
+    font-size: 1.375rem;
+  }
   .featured ul {
     grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin-top: 12px;
+    border-radius: var(--R);
+    box-shadow: inset 0 0 0 1px var(--rim);
+  }
+  .featured li + li {
+    border-top: 1px solid var(--rim);
+  }
+  .featured-link {
+    grid-template-rows: 60px;
+    padding: 0 16px;
+    box-shadow: none;
   }
   .featured-link .logo {
-    max-width: 96px;
+    max-width: 86px;
+    max-height: 42px;
+  }
+  .featured-link b {
+    font-size: 1.3125rem;
   }
 }
 .near .tiles.six {
