@@ -75,7 +75,7 @@ export function giveFeedback(code: string, feedback: Feedback | null) {
   announcement = describe(feedback);
   save();
   notify();
-  if (feedback && !feedback.worked && !earlier) track('code_failed', code);
+  if (feedback && !earlier) track(feedback.worked ? 'code_worked' : 'code_failed', code);
 }
 
 export const useFeedback = (code: string): Feedback | undefined =>

@@ -12,6 +12,7 @@ export type EventName =
   | 'cart_opened'
   | 'store_link'
   | 'details_opened'
+  | 'code_worked'
   | 'code_failed'
   | 'cart_compared';
 
