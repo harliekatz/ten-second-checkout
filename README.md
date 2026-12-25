@@ -1,101 +1,89 @@
-# SimplyCodes — The Ten-Second Checkout Moment
+# SimplyCodes: The Ten-Second Checkout Moment
 
-An interactive prototype for one moment: someone is at a store's checkout, sees the promo code box, and leaves to look for a code. They want to know how much it saves, whether it applies to their order, why they should trust it and how to use it, and they have about ten seconds.
+**Harlie Katz**, December 2026
 
-**Live prototype:** https://simplycodes-harliekatz.netlify.app
+A shopper reaches checkout, sees "Do you have a promo code?" and leaves to search for one. They have about ten seconds to work out which code is worth using, whether it applies to their order and how to get back to their cart.
 
-This is an independent design prototype. It isn't an official SimplyCodes product, and it hasn't been deployed to SimplyCodes' production site.
+**Objective:** increase conversion and shopper trust by reducing the uncertainty and effort between search and checkout.
 
-## Key decisions
+| [**Live prototype**](https://simplycodes-harliekatz.netlify.app) | [**Executive memo**](docs/executive-memo.pdf) | [**Measurement dashboard**](https://simplycodes-harliekatz-dashboard.netlify.app) | [**Supporting research**](#supporting-research) |
+| :--------------------------------------------------------------: | :-------------------------------------------: | :-------------------------------------------------------------------------------: | :---------------------------------------------: |
+|                Interactive, on desktop and phone                 |             Two pages, start here             |                             Sample data, not results                              |         Journey, competitors and study          |
 
-- **The deciding details come first.** Each code leads with what it takes off, what it works on and when someone last confirmed it. Only two things are set in yellow, a minimum order and who can use the code, because those most often rule someone out. The rest is under "See details".
-- **One press to redeem.** "Show code" uncovers the code. The next press copies it and opens the store's cart in a new tab. If the browser refuses to copy, nothing opens, and the code is selected with a link to the cart beside it.
-- **One meaning of "Verified".** A shopper or community member confirmed that it worked on that day. A code someone tried without saying how it went says "Last used" instead, and is listed below the verified ones.
-- **A cart is optional.** The page works without one. Filters hide what can't apply to an order. Uploading a cart goes further: it orders the codes for that cart and estimates the savings.
-- **Sometimes the best code is none.** VistaPrint applies codes to the full price and drops any sale discount, so a working code can raise the total. The page says to keep the sale price.
-- **No codes is an answer too.** Apple's page says it has none, then shows other ways to save.
-- **Shoppers can correct the page.** After copying a code, someone can say whether it worked and suggest a label it was missing. A person would review suggestions before anything changes.
+[![The redesigned VistaPrint page on desktop and phone](docs/images/preview.png)](https://simplycodes-harliekatz.netlify.app/store/vistaprint.com)
 
-## What's in it
+This is an independent design prototype. It isn't an official SimplyCodes product, and some of its codes and results are [examples](#data-sources-and-prototype-limitations).
 
-| Page                                                                 | Address                                             |
-| -------------------------------------------------------------------- | --------------------------------------------------- |
-| Homepage: search, cart upload, stores by category, featured codes    | `/`                                                 |
-| How codes are verified, what each label means, and how money is made | `/about`                                            |
-| Store list, filtered by category                                     | `/stores`, `/stores?kind=Beauty`                    |
-| Store pages                                                          | `/store/vistaprint.com` and the others listed below |
-| A store whose codes aren't in the prototype                          | `/store/temu.com`, or any other in the list         |
-| A cart whose store couldn't be read from its picture                 | `/cart`                                             |
+## Explore the prototype
 
-Some states are hard to reach by hand. These addresses open them:
+| Page                                                                              | What it demonstrates                                                                   |
+| --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| [**VistaPrint**](https://simplycodes-harliekatz.netlify.app/store/vistaprint.com) | Each discount tier with its minimum and who qualifies, stated before the code is shown |
+| [**Nike**](https://simplycodes-harliekatz.netlify.app/store/nike.com)             | Redemption: show the code, then one press copies it and opens Nike's bag               |
+| [**Apple**](https://simplycodes-harliekatz.netlify.app/store/apple.com)           | A store with no working codes: the page says so and offers other ways to save          |
 
-| Address                             | Shows                                                         |
-| ----------------------------------- | ------------------------------------------------------------- |
-| `/store/vistaprint.com?sample=both` | A cart where a code beats the sale price                      |
-| `/store/vistaprint.com?sample=mug`  | A cart where every code costs more                            |
-| `/store/nike.com?noclip`            | A browser that refuses to copy                                |
-| `/?motion=off`                      | No animation, the same as the device's reduced motion setting |
+**Scenarios you might otherwise miss**
 
-### Stores
+| Try this                                                                                                 | What happens                                                                                        |
+| -------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| [Personalize with a cart](https://simplycodes-harliekatz.netlify.app/store/vistaprint.com?sample=both)   | A sample cart is read from its picture in a few seconds, and the codes are ranked by what they save |
+| [A cart where no code helps](https://simplycodes-harliekatz.netlify.app/store/vistaprint.com?sample=mug) | Every code would raise the total, so the page says to keep the sale price                           |
+| [Filter by eligibility](https://simplycodes-harliekatz.netlify.app/store/doordash.com)                   | Under **New customer**, choose **No**. The 40% code for new customers disappears                    |
+| [Report a code that didn't work](https://simplycodes-harliekatz.netlify.app/store/nike.com)              | Copy a code, come back, answer **No** and suggest the label it was missing                          |
+| [The browser blocks the copy](https://simplycodes-harliekatz.netlify.app/store/nike.com?noclip)          | Show a code and press it. Nothing opens, and the code is selected to copy by hand                   |
 
-| Store      | Address                 | Codes | Made up for the prototype |
-| ---------- | ----------------------- | ----- | ------------------------- |
-| VistaPrint | `/store/vistaprint.com` | 7     | None                      |
-| adidas     | `/store/adidas.com`     | 11    | All 11                    |
-| DoorDash   | `/store/doordash.com`   | 6     | 3                         |
-| Sephora    | `/store/sephora.com`    | 6     | 3                         |
-| Crocs      | `/store/crocs.com`      | 7     | 4                         |
-| Nike       | `/store/nike.com`       | 6     | 5                         |
-| Apple      | `/store/apple.com`      | 0     | None                      |
+## Supporting research
 
-About 700 more stores can be found by search and category, without their codes.
+| Document                                                                          | What it covers                                                                                                                           |
+| --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| [**Current vs. Redesigned Customer Journey**](docs/customer-journey.pdf)          | Seven steps from search to checkout, side by side                                                                                        |
+| [**Competitive Analysis**](docs/competitive-analysis.pdf)                         | SimplyCodes compared with five other coupon sites                                                                                        |
+| [**Usability Study**](https://short-shopping-study.netlify.app/?practice)         | A practice version of my study. Participants make simulated purchases with the current site and both redesigns, in counterbalanced order |
+| [**Measurement Dashboard**](https://simplycodes-harliekatz-dashboard.netlify.app) | How I would compare the three versions in a live experiment, shown with sample data                                                      |
+| **Research Results**                                                              | Not available yet, because no one has taken part. They'll appear in the dashboard's User study tab                                       |
 
-## What works and what's simulated
+## Product decisions
 
-**Works:**
+1. **Transparency and eligibility.** Minimums and who qualifies appear beside the discount. Shoppers can filter by their order, add their cart or flag a restriction that's missing.
+2. **Information hierarchy and clarity.** The page is organized around choosing and redeeming a code. Everything else is under "See details" or further down.
+3. **Checkout continuity and redemption.** One press copies the code and opens the cart, so shoppers return directly to checkout.
 
-- Search, including pasted product links and small typos.
-- Showing and copying a code, and opening the store. DoorDash has no address for its cart, so its homepage opens.
-- Filters by cart total, membership and new customers.
-- Uploading a cart, by sharing its tab, choosing a screenshot or pasting one. The text is read in the browser with [Tesseract](https://github.com/naptha/tesseract.js), and the picture is never sent anywhere. If something is missing or the numbers don't add up, the page asks. Its files, about 7 MB, load the first time someone adds a picture.
-- Everything by keyboard.
+The [memo](docs/executive-memo.pdf) explains the reasoning, metrics and launch criteria.
 
-**Simulated:**
+## What's real, simulated and proposed
 
-- **Reports on whether a code worked.** There's no server, so an answer or a suggested label stays in the browser. "Sent for review" is what the page would say.
-- **The checkout on the homepage's phone.** The store, code and amounts are made up.
-- **The receipts on the About page.** They're examples and don't update.
+| Implemented                                            | Simulated                                                                | Proposed for production                            |
+| ------------------------------------------------------ | ------------------------------------------------------------------------ | -------------------------------------------------- |
+| Search, eligibility filters and direct links to stores | 26 of the 43 codes, plus reviews and usage counts                        | Live offer data with full terms                    |
+| Copying a code and opening the store's cart            | Reports on codes stay in the browser. No team receives them              | A server for reports, with a review step           |
+| Reading a cart from a picture and ranking codes for it | The checkout on the homepage's phone, and the receipts on the About page | Cart reading tested on many more stores            |
+| Recording events in memory                             | Every number in the dashboard                                            | Analytics, and orders matched to the version seen  |
+|                                                        |                                                                          | Affiliate links that open the cart and keep credit |
 
-"Add to Chrome" is a link to the real SimplyCodes extension in the Chrome Web Store, which isn't part of this project.
+## Technical documentation
 
-## Data
+<details>
+<summary><strong>Technology stack</strong></summary>
 
-Everything comes from files in `src/data`. Nothing updates on its own, and nothing loads from another site.
+<br>
 
-**Much of it is example data, and most pages don't say so.** The pages are written as they would be in production, so this section is the record of what's real.
+React 19, TypeScript and Vite. Tests use Vitest, Playwright and axe.
 
-| Example data                                        | Where                                                                                                                                                                                                                                                                                                 |
-| --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 26 of the 43 codes, with everything said about them | adidas: all 11. Nike: `CREW20`, `MILES25`, `STARTER15`, `FLEECE20`, `LITTLE10`. Crocs: `CLUB10`, `NEWSTEP15`, `CHARM5`, `TINY15`. DoorDash: `MIDDAY7`, `PANTRY20`, `PASS15`. Sephora: `GLOW15`, `MINI5`, `HELLOBI10`. They won't work at the stores, and "Verified" beside one is part of the example |
-| How often codes have been used                      | Every store page. Two of DoorDash's counts, for `HAIR10` and `YOURDP30`, came from SimplyCodes                                                                                                                                                                                                        |
-| Some conditions on real codes                       | `COZY20` is shown as full-price styles only, and SimplyCodes lists it as storewide. Gift cards being excluded at Crocs is also an example                                                                                                                                                             |
-| Reviews and star ratings                            | Every store page. The reviews section says they're examples                                                                                                                                                                                                                                           |
-| Receipts and report counts                          | The About page                                                                                                                                                                                                                                                                                        |
+- **Cart reading:** [Tesseract](https://github.com/naptha/tesseract.js) reads the picture in the browser, and the picture is never sent anywhere. Its files, about 7 MB, load the first time someone adds a picture.
+- **Homepage phone:** three.js, drawn in a worker. A still picture shows first, and stays if motion is reduced.
+- **Routing:** about 60 lines in [`src/lib/router.tsx`](src/lib/router.tsx), so there's no router dependency.
+- **Hosting:** a folder of static files on Netlify. [`netlify.toml`](netlify.toml) sends every address that isn't a file to the app, which direct links need. [`vercel.json`](vercel.json) has the same rules for Vercel.
 
-| Real data                                                         | Source                                                                               |
-| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| The other 17 codes, with their amounts, minimums and dates        | Public pages on simplycodes.com and the stores' own sites, read December 21–24, 2026 |
-| Amounts for VistaPrint's `AFFBMSM` and `SAVEBIG`                  | Other public coupon sites. VistaPrint doesn't publish them                           |
-| VistaPrint's rules on sale prices, multiple products and delivery | vistaprint.com/offers                                                                |
-| Best deals                                                        | Each store's own site. The prices and terms may have changed since                   |
-| Store names, categories and other stores' code counts             | simplycodes.com                                                                      |
-| Tests, receipts and stores tracked, on the homepage and `/about`  | Published by SimplyCodes about itself                                                |
+There's no backend, account, API key or environment variable. The prototype asks search engines not to index it.
 
-**None of this should be read as a store's actual terms.** Where a condition isn't published, the page says "not listed" or "may". Real codes stay on the page after they expire, and some end in December 2026.
+</details>
 
-## Getting started
+<details>
+<summary><strong>Installation and local development</strong></summary>
 
-Needs Node 22.12 or later. There's no backend, account, API key or environment variable.
+<br>
+
+Needs Node 22.12 or later.
 
 ```bash
 npm install
@@ -115,15 +103,12 @@ Then open the address it prints.
 
 The end-to-end tests need a browser once: `npx playwright install chromium`.
 
-## Testing
+</details>
 
-Unit tests cover the logic where a mistake would mislead someone: which code suits a cart, reading totals out of a picture, filters, store search, and whether the offer data agrees with itself.
+<details>
+<summary><strong>Project structure</strong></summary>
 
-End-to-end tests open every kind of page directly at widths from 320 to 1440 pixels, redeem codes, upload carts, report on codes and run automated accessibility checks. They replace the stores with a blank page, so they never touch a real site. Any console error or other outside request fails them.
-
-Copying a code was tried once on an iPhone. Nothing else has been tested on a physical phone, and the site hasn't been tested in desktop browsers other than Chromium or by people who use screen readers. Sharing a tab was checked once in Chromium, with the tab chosen automatically, and isn't in the automated tests. Reading carts was tested on a small set of pictures, so there's no accuracy figure to give.
-
-## Project structure
+<br>
 
 ```text
 src/
@@ -136,50 +121,128 @@ src/
   data/         Offers, stores and categories
   styles/       Design tokens, then a file for each part of the site
 tests/          End-to-end tests
-public/         Logos and pictures
+docs/           The memo, research documents and preview
+public/         Logos and pictures the website uses
 ```
 
-Built with React, TypeScript, Vite, three.js and Tesseract. Routing is about 60 lines in `src/lib/router.tsx`, so there's no router dependency. Three.js and Tesseract run in workers, and each loads only when it's needed.
+</details>
 
-## Measurement
+<details>
+<summary><strong>Testing and accessibility</strong></summary>
 
-The proposed primary metric is the **successful checkout rate**: the percentage of search visitors to store pages with a verified code who complete a purchase. Measuring it depends on attributing each order to the version of the page the shopper saw, using an ID in the affiliate link. The prototype can't measure it, and there's no baseline or result to report.
+<br>
 
-Supporting metrics are time to cart, repeat copying, reported success and reporting rate. `src/lib/events.ts` records what the page itself can contribute, in memory only. Events aren't stored or sent, and a page reload clears them.
+**Unit tests** cover the logic where a mistake would mislead someone: which code suits a cart, reading totals out of a picture, filters, store search, recording reports, and whether the offer data agrees with itself.
 
-| Event                                         | Recorded when                                                  |
-| --------------------------------------------- | -------------------------------------------------------------- |
-| `view`                                        | A store page opens                                             |
-| `copy_requested`, `copy_done`, `copy_blocked` | A shown code is pressed, and what the browser did              |
-| `cart_opened`, `store_link`                   | A code leads to the store, and any link to a store is followed |
-| `code_failed`                                 | Someone says a code didn't work                                |
-| `details_opened`                              | "See details" is opened                                        |
-| `cart_compared`                               | A cart is matched with the codes                               |
-| `store_searched`                              | A store is chosen from search                                  |
+**End-to-end tests** open every kind of page directly at widths from 320 to 1440 pixels, redeem codes, upload carts and report on codes. They replace the stores with a blank page, so they never touch a real site. Any console error or other outside request fails them.
 
-Events carry the name of a code or store, and never the clipboard, cart amounts, a picture or a suggested label. In development, each event is printed to the console at the Verbose level, and React's Strict Mode records `view` twice.
+**Accessibility:** the end-to-end tests include automated checks with axe. Everything can be done by keyboard, and animation follows the device's reduced motion setting.
+
+**Not tested**
+
+- Copying a code was tried once on an iPhone. Nothing else has been tested on a physical phone.
+- Desktop browsers other than Chromium, and use by people who rely on screen readers.
+- Sharing a tab was checked once in Chromium, with the tab chosen automatically, and isn't in the automated tests.
+- Reading carts was tested on a small set of pictures, so there's no accuracy figure to give.
+
+</details>
+
+<a id="data-sources-and-prototype-limitations"></a>
+
+<details>
+<summary><strong>Data sources and prototype limitations</strong></summary>
+
+<br>
+
+Everything comes from files in [`src/data`](src/data). Nothing updates on its own, and nothing loads from another site. The pages are written as they would be in production, and most don't say what's an example, so this section is the record.
+
+**Codes by store**
+
+| Store                                                                         | Codes | Made up for the prototype                                   |
+| ----------------------------------------------------------------------------- | ----- | ----------------------------------------------------------- |
+| [VistaPrint](https://simplycodes-harliekatz.netlify.app/store/vistaprint.com) | 7     | None                                                        |
+| [Nike](https://simplycodes-harliekatz.netlify.app/store/nike.com)             | 6     | 5: `CREW20`, `MILES25`, `STARTER15`, `FLEECE20`, `LITTLE10` |
+| [Apple](https://simplycodes-harliekatz.netlify.app/store/apple.com)           | 0     | None                                                        |
+| [DoorDash](https://simplycodes-harliekatz.netlify.app/store/doordash.com)     | 6     | 3: `MIDDAY7`, `PANTRY20`, `PASS15`                          |
+| [Sephora](https://simplycodes-harliekatz.netlify.app/store/sephora.com)       | 6     | 3: `GLOW15`, `MINI5`, `HELLOBI10`                           |
+| [Crocs](https://simplycodes-harliekatz.netlify.app/store/crocs.com)           | 7     | 4: `CLUB10`, `NEWSTEP15`, `CHARM5`, `TINY15`                |
+| [adidas](https://simplycodes-harliekatz.netlify.app/store/adidas.com)         | 11    | All 11                                                      |
+
+Made-up codes won't work at the stores, and "Verified" beside one is part of the example. About 700 more stores can be found by search and category, without their codes.
+
+**Other example data**
+
+- How often codes have been used, on every store page. Two of DoorDash's counts, for `HAIR10` and `YOURDP30`, came from SimplyCodes.
+- Some conditions on real codes. `COZY20` is shown as full-price styles only, and SimplyCodes lists it as storewide. Gift cards being excluded at Crocs is also an example.
+- Reviews and star ratings on store pages, and receipts and report counts on the About page.
+
+**Real data**
+
+| Data                                                              | Source                                                                               |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| The other 17 codes, with their amounts, minimums and dates        | Public pages on simplycodes.com and the stores' own sites, read December 21–24, 2026 |
+| Amounts for VistaPrint's `AFFBMSM` and `SAVEBIG`                  | Other public coupon sites. VistaPrint doesn't publish them                           |
+| VistaPrint's rules on sale prices, multiple products and delivery | vistaprint.com/offers                                                                |
+| Best deals                                                        | Each store's own site. The prices and terms may have changed since                   |
+| Store names, categories and other stores' code counts             | simplycodes.com                                                                      |
+| Tests, receipts and stores tracked, on the homepage and `/about`  | Published by SimplyCodes about itself                                                |
+
+**Limitations**
+
+- None of this should be read as a store's actual terms. Where a condition isn't published, the page says "not listed" or "may". Real codes stay on the page after they expire, and some end in December 2026.
+- Store links are plain and earn nothing. Whether an affiliate link can open each store's cart directly, and keep credit through checkout, hasn't been verified.
+- DoorDash has no address for its cart, so its homepage opens. Other cart addresses haven't been checked for each region, or on phones where a store's app opens instead.
+- "Add to Chrome" links to the real SimplyCodes extension, which isn't part of this project.
+- Store logos and names would need permission.
+
+</details>
+
+<details>
+<summary><strong>Measurement and instrumentation</strong></summary>
+
+<br>
+
+The metrics are the memo's. [`src/lib/events.ts`](src/lib/events.ts) records what the page itself can contribute.
+
+| Metric in the memo                     | Recorded in the prototype           | Still needed in production                                            |
+| -------------------------------------- | ----------------------------------- | --------------------------------------------------------------------- |
+| **Successful checkout rate** (primary) | Nothing. A page can't see the order | Orders matched to the version seen, using an ID in the affiliate link |
+| Time to cart                           | `view`, then `cart_opened`          | Stored events, and which visits came from search                      |
+| Repeat copying                         | `copy_done`, with the code's name   | Stored events for each shopper                                        |
+| Reported success (guardrail)           | `code_worked` and `code_failed`     | A server for reports                                                  |
+| Reporting rate                         | Those two, against `copy_done`      | A server for reports                                                  |
+| Commission per visitor (guardrail)     | Nothing                             | The affiliate networks' order reports                                 |
+
+It also records `copy_requested`, `copy_blocked`, `store_link`, `details_opened`, `cart_compared` and `store_searched`.
+
+- Events are kept in memory only. They aren't stored or sent, and a page reload clears them. There's no baseline or result to report.
+- They carry the name of a code or store, and never the clipboard, cart amounts, a picture or a suggested label.
+- `cart_opened` is recorded when the code is copied and the cart is about to open. Undoing a report isn't recorded.
+- In development, each event is printed to the console at the Verbose level, and React's Strict Mode records `view` twice.
 
 Separately, the browser keeps some things so the page is as someone left it. Codes shown and copied and filter answers last until the tab closes, and cart amounts for up to an hour. Reports on codes stay until they're undone or the browser's storage is cleared. None of it leaves the device, and pictures aren't kept.
 
-## Before production
+</details>
 
-- **Live offer data**, with full terms from each store and results that update.
-- **A server for reports**, with a review step before a suggested label is shown.
-- **Analytics** behind `track()`, with consent, and a way to tell which visits come from search.
-- **Affiliate links.** Store links here are plain and earn nothing. Whether an affiliate link can open each store's cart directly, and keep credit through checkout, hasn't been verified for each store. Private browsing, tracker blockers and checkouts on another domain are known risks.
-- **Cart reading** tested on many more carts, layouts and devices, with a privacy review.
-- **Cart addresses** checked for each store and region, and on phones where a store's app opens instead.
-- **Permission** for store logos and names.
+<details>
+<summary><strong>AI-assisted development</strong></summary>
 
-## Deployment
+<br>
 
-The build is a folder of static files, hosted on Netlify. `netlify.toml` sends every address that isn't a file to the app, which direct links such as `/store/nike.com` need. `vercel.json` has the same rules for Vercel.
+I built this with [Claude Code](https://claude.com/claude-code). I set the direction and made the product and design decisions. Claude wrote the code and tests with me, and helped with the research and documentation. Its commits list it as a co-author.
 
-The prototype asks search engines not to index it.
+The prototype itself doesn't use an AI model. Carts are read with text recognition and matched with written rules, so the same cart always gets the same answer.
 
-## Attribution
+</details>
+
+<details>
+<summary><strong>Attribution</strong></summary>
+
+<br>
 
 - The SimplyCodes name, wordmark and published figures belong to SimplyCodes.
-- Store names and logos belong to their owners and are used only to identify the stores. The logo files came from simplycodes.com.
-- The Chrome logo belongs to Google.
+- Store names and logos belong to their owners and are used only to identify the stores. The logo files came from simplycodes.com. The Chrome logo belongs to Google.
+- Screenshots in the memo and research documents belong to the companies shown, and are included for analysis.
 - [Figtree](https://fonts.google.com/specimen/Figtree) is licensed under the SIL Open Font License. [Phosphor Icons](https://phosphoricons.com), [React](https://react.dev), [three.js](https://threejs.org) and Tesseract's English [language data](https://github.com/naptha/tessdata) package are under the MIT License. [Tesseract.js](https://github.com/naptha/tesseract.js) is under the Apache License 2.0.
+
+</details>
