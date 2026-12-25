@@ -19,25 +19,22 @@
     padding-bottom: clamp(56px, 11vh, 120px);
   }
 }
-/* One line each: a logo as big as the stores' above, how much, and an arrow. */
-.featured h2 {
-  font-size: 1.625rem;
-  letter-spacing: -0.025em;
-}
+/* One line each: a logo as big as the stores' above, how much, and an arrow. The logos line up on the left and the amounts end at the arrows. */
 .featured ul {
   display: grid;
   gap: 12px;
-  margin-top: 16px;
+  margin-top: 22px;
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .featured-link {
   display: grid;
-  grid-template: 80px / minmax(0, 1fr) auto auto;
+  grid-template: 92px / minmax(0, 1fr) auto auto;
   align-items: center;
-  gap: 10px;
-  padding: 0 18px;
+  gap: 12px;
+  padding: 0 20px;
   border-radius: var(--R);
   text-decoration: none;
+  background: var(--card);
   box-shadow: inset 0 0 0 1px var(--rim);
   transition:
     background 160ms,
@@ -52,9 +49,9 @@
   max-height: 56px;
 }
 .featured-link b {
-  font-size: 1.5rem;
-  font-weight: 750;
-  letter-spacing: -0.025em;
+  font-size: 1.75rem;
+  font-weight: 650;
+  letter-spacing: -0.03em;
   line-height: 1.1;
   text-transform: uppercase;
   white-space: nowrap;
@@ -62,13 +59,14 @@
 .featured-link > svg {
   width: 16px;
   height: 16px;
+  margin-left: 12px;
   color: var(--dim);
   transition: transform 240ms var(--out);
 }
 @media (hover: hover) {
   .featured-link:hover {
     background: var(--card);
-    box-shadow: var(--glow);
+    box-shadow: var(--glow-tile);
     transform: scale(1.012);
   }
   .featured-link:hover > svg {
@@ -79,29 +77,43 @@
 .featured-link:active {
   transform: scale(0.99);
 }
-@media (max-width: 1199px) {
+@media (min-width: 1280px) and (max-width: 1327px) {
+  .featured-link b {
+    font-size: 1.625rem;
+  }
+}
+@media (max-width: 1279px) {
   .featured ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-/* One outlined list on phones. */
-@media (max-width: 767px) {
-  .featured h2 {
-    font-size: 1.375rem;
+@media (max-width: 859px) {
+  .featured-link {
+    padding: 0 16px;
   }
+  .featured-link b {
+    font-size: 1.4375rem;
+  }
+  .featured-link > svg {
+    margin-left: 8px;
+  }
+}
+/* One list on phones. */
+@media (max-width: 767px) {
   .featured ul {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
-    margin-top: 12px;
+    margin-top: 16px;
     border-radius: var(--R);
+    background: var(--card);
     box-shadow: inset 0 0 0 1px var(--rim);
   }
   .featured li + li {
     border-top: 1px solid var(--rim);
   }
   .featured-link {
-    grid-template-rows: 60px;
-    padding: 0 16px;
+    grid-template-rows: 64px;
+    background: none;
     box-shadow: none;
   }
   .featured-link .logo {
@@ -109,7 +121,12 @@
     max-height: 42px;
   }
   .featured-link b {
-    font-size: 1.3125rem;
+    font-size: 1.5625rem;
+  }
+}
+@media (max-width: 359px) {
+  .featured-link b {
+    font-size: 1.375rem;
   }
 }
 .near .tiles.six {
