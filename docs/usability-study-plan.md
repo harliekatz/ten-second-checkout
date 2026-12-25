@@ -1,6 +1,6 @@
 # Usability study plan
 
-**Status, December 25, 2026:** designed and built. No one has taken part, so there are no results.
+**Status:** in progress. The study opened December 25, 2026.
 
 ## Question
 
