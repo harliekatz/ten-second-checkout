@@ -125,3 +125,30 @@ test('the phone on the homepage runs with animation on', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('[data-phone]')).toHaveAttribute('data-live', '');
 });
+
+test('the arrow beside Categories opens the list for a finger, and goes to the stores for a mouse', async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto('/about');
+  const arrow = page.getByRole('button', { name: 'List categories' });
+  const list = page.locator('.cats-menu');
+  if (!isMobile) {
+    await arrow.click();
+    await expect(page).toHaveURL('/stores');
+    return;
+  }
+  await arrow.tap();
+  await expect(list).toBeVisible();
+  await arrow.tap();
+  await expect(list).toBeHidden();
+  // Safari can report the click after a tap as a mouse's.
+  await arrow.evaluate((button) => {
+    button.dispatchEvent(new PointerEvent('pointerdown', { pointerType: 'touch', bubbles: true }));
+    button.dispatchEvent(
+      new PointerEvent('click', { pointerType: 'mouse', detail: 1, bubbles: true }),
+    );
+  });
+  await expect(list).toBeVisible();
+  await expect(page).toHaveURL('/about');
+});

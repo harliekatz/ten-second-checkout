@@ -13,6 +13,8 @@ export function CategoryMenu() {
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const arrow = useRef<HTMLButtonElement>(null);
+  /** How the press on the arrow began. */
+  const pressedWith = useRef('');
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const setNow = (next: boolean) => {
     clearTimeout(timer.current);
@@ -65,9 +67,12 @@ export function CategoryMenu() {
         aria-expanded={open}
         aria-controls={id}
         onPointerEnter={openOnHover}
+        onPointerDown={(e) => {
+          pressedWith.current = e.pointerType;
+        }}
         onClick={(e) => {
-          // A mouse has already opened the list by the time it's here, so its press goes where the word does.
-          const withMouse = (e.nativeEvent as globalThis.PointerEvent).pointerType === 'mouse';
+          // A mouse has already opened the list by the time it's here, so its press goes where the word does. Safari can report the click after a tap as a mouse's, so this goes by how the press began. A keyboard's click has no detail.
+          const withMouse = e.detail > 0 && pressedWith.current === 'mouse';
           setNow(!withMouse && !open);
           if (withMouse) navigate(routes.stores());
         }}

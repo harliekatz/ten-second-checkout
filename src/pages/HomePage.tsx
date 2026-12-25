@@ -143,7 +143,7 @@ const FeaturedCodes = () => (
           >
             <StoreLogo name="" domain={domain} scale={0.8} eager />
             <b>{amount}</b>
-            <ArrowRight size={22} weight="bold" aria-hidden="true" />
+            <ArrowRight size={16} weight="bold" aria-hidden="true" />
           </Link>
         </li>
       ))}
