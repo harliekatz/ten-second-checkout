@@ -1,0 +1,22 @@
+# The same rules as vercel.json, for hosting on Netlify.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Every address that isn't a file goes to the app.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

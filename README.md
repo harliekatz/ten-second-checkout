@@ -2,7 +2,7 @@
 
 An interactive prototype for one moment: someone is at a store's checkout, sees the promo code box, and leaves to look for a code. They want to know how much it saves, whether it applies to their order, why they should trust it and how to use it, and they have about ten seconds.
 
-**Live prototype:** `[LIVE URL: add after deployment]`
+**Live prototype:** https://ten-second-checkout.netlify.app
 
 This is an independent design prototype. It isn't an official SimplyCodes product, and it hasn't been deployed to SimplyCodes' production site.
 
@@ -173,7 +173,7 @@ Separately, the browser keeps some things so the page is as someone left it. Cod
 
 ## Deployment
 
-The build is a folder of static files. `vercel.json` sends every address that isn't a file to the app, which direct links such as `/store/nike.com` need. Any static host with the same rule works.
+The build is a folder of static files, hosted on Netlify. `netlify.toml` sends every address that isn't a file to the app, which direct links such as `/store/nike.com` need. `vercel.json` has the same rules for Vercel.
 
 The prototype asks search engines not to index it.
 

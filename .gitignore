@@ -7,3 +7,4 @@ playwright-report/
 *.local
 *.log
 .DS_Store
+.netlify/
