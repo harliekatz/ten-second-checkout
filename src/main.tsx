@@ -2,7 +2,13 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@/styles/tokens.css';
 import '@/styles/site.css';
+import '@/styles/unlisted.css';
+import '@/styles/header.css';
+import '@/styles/cart.css';
+import '@/styles/home.css';
+import '@/styles/about.css';
 import '@/styles/store.css';
+import '@/styles/hover.css';
 import { setUpMotion } from '@/lib/motion';
 import { App } from './App';
 

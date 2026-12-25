@@ -1,11 +1,9 @@
+import { AxeBuilder } from '@axe-core/playwright';
 import { test as base, expect, type Page } from '@playwright/test';
-
-const PHOTO = 'https://static.nike.com/';
-const EMPTY_PICTURE = '<svg xmlns="http://www.w3.org/2000/svg" width="592" height="592"/>';
 
 /**
  * Every test fails on a console error, an uncaught error or a request to another site.
- * Stores are replaced with a blank page and Nike's photo with an empty picture, so nothing here touches a real site.
+ * Stores are replaced with a blank page, so nothing here touches a real one.
  */
 export const test = base.extend<{ stores: { visited: string[] } }>({
   stores: [
@@ -20,8 +18,6 @@ export const test = base.extend<{ stores: { visited: string[] } }>({
         (url) => url.protocol.startsWith('http') && url.origin !== baseURL,
         (route) => {
           const request = route.request();
-          if (request.url().startsWith(PHOTO) && new URL(page.url()).pathname === '/store/nike.com')
-            return route.fulfill({ contentType: 'image/svg+xml', body: EMPTY_PICTURE });
           if (!request.isNavigationRequest()) problems.push(`Requested ${request.url()}`);
           visited.push(request.url());
           return route.fulfill({ contentType: 'text/html', body: '<title>The store</title>' });
@@ -34,8 +30,23 @@ export const test = base.extend<{ stores: { visited: string[] } }>({
   ],
 });
 
-export const redeemButton = (page: Page, code: string) =>
-  page.locator('#codes').getByRole('link', { name: new RegExp(`^${code}`) });
+/** The card for one code, found by what it takes off, because the code itself is covered. */
+export const card = (page: Page, title: string) =>
+  page
+    .locator('#codes')
+    .getByRole('listitem')
+    .filter({ has: page.getByRole('heading', { name: title, exact: true }) });
+
+export async function showCode(page: Page, title: string) {
+  await card(page, title)
+    .getByRole('button', { name: /^Show code/ })
+    .click();
+  const link = card(page, title).getByRole('link');
+  await expect(link).toBeFocused();
+  // Presses closer together than this count as a double click, which never opens a store.
+  await page.waitForTimeout(550);
+  return link;
+}
 
 /** What was really copied, read by pasting it. */
 export async function pasted(page: Page) {
@@ -45,6 +56,11 @@ export async function pasted(page: Page) {
   const text = await search.inputValue();
   await search.fill('');
   return text;
+}
+
+export async function expectAccessible(page: Page) {
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  expect(violations.map((v) => `${v.id}: ${v.nodes[0].target}`)).toEqual([]);
 }
 
 export { expect };

@@ -1,0 +1,72 @@
+@media (hover: hover) {
+  :root {
+    --lit: 0 0 14px 0 rgb(3 255 136 / 0.18);
+    --ring: #05c56c;
+    --glow: 0 0 0 1px #05c56c, 0 0 18px 0 rgb(3 255 136 / 0.2);
+  }
+  :root .btn.line:hover {
+    background: none;
+    box-shadow:
+      inset 0 0 0 1px var(--ring),
+      var(--lit);
+  }
+  :root .cart-button:hover {
+    background: none;
+    box-shadow:
+      inset 0 0 0 1px var(--ring),
+      var(--lit);
+  }
+  :root .chips button:not(.t):hover {
+    box-shadow:
+      inset 0 0 0 1px var(--ring),
+      var(--lit);
+  }
+  :root .deals a:hover {
+    border-color: var(--ring);
+    box-shadow: var(--lit);
+  }
+  :root .deals a:hover svg {
+    color: var(--accent);
+  }
+  :root .show-code:hover {
+    box-shadow: var(--glow);
+  }
+  :root .code-link:hover {
+    box-shadow: var(--lit);
+  }
+  :root .code-link:hover::after {
+    border-color: var(--ring);
+  }
+  :root .code-card:hover {
+    border-color: var(--ring);
+    box-shadow: var(--lit);
+  }
+  :root .code-card[data-opens]:hover [data-see] {
+    color: var(--text);
+  }
+  :root a:hover {
+    text-decoration-color: var(--accent);
+  }
+  :root .t:hover {
+    text-decoration-color: var(--accent);
+  }
+  :root .card-foot [data-see]:hover > span:first-child {
+    text-decoration-color: var(--accent);
+  }
+  :root .card-foot [data-see]:hover svg {
+    color: var(--accent);
+  }
+  :root .rating:hover u {
+    text-decoration-color: var(--accent);
+  }
+  :root .bar .cats > button:hover {
+    text-decoration-color: var(--accent);
+  }
+  :root .jump-links a::after {
+    background: var(--accent);
+    box-shadow: 0 0 10px 0 rgb(3 255 136 / 0.35);
+  }
+  :root .about-nav a:hover {
+    border-color: var(--accent);
+  }
+}

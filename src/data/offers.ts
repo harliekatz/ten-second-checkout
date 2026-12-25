@@ -1,162 +1,100 @@
-/**
- * Every code, sale and condition the pages show, read from offers.json.
- * The file is a snapshot, and nothing updates on its own. Results, their times and some conditions are examples. The README says which.
- */
+/** The stores with a page of codes, and what each page says. The content is in offers.json. Only the parts that decide something are here. */
+import type { Cents } from '@/lib/money';
 import raw from './offers.json';
 
-export interface Cart {
-  /** The store's own word for it: bag, basket or cart. */
+export interface CartLink {
+  /** What the store calls it: cart, bag or basket. */
   label: string;
   url: string;
+  /** For a store whose cart has no address of its own. */
+  opens?: string;
 }
 
-/** Whose word it is that a code worked. */
-export type ProofSource = 'test' | 'user' | 'shopper';
-
-export interface Proof {
-  by: ProofSource;
-  /** The date on record. */
-  on: string;
-  /** An example time, for the codes the homepage features. It isn't worked out from the date. */
-  ago?: string;
-}
-
-/** How strong the evidence is that a code works now: recent successes, mixed results, or nothing recent. */
-export interface Trust {
-  level: 'good' | 'mixed' | 'none';
-  text: string;
-}
-
-export interface Result {
-  worked: boolean;
-  /** What was in the cart. */
-  cart: string;
-  /** What happened to the total. */
-  outcome: string;
-  by: 'Checkout test' | 'Shopper';
-  when: string;
-}
-
-/** One style from the store's own sale page, with the label that says a code covers it. */
-export interface LabeledExample {
-  name: string;
-  kind: string;
-  price: string;
-  label: string;
-  /** On the store's site. */
-  photo: string;
+/** What an order or a shopper needs. The filters ask about these. */
+export interface Needs {
+  minimum?: Cents;
+  member?: boolean;
+  newCustomer?: boolean;
 }
 
 export interface Code {
-  /** What the event log calls it. */
-  id: string;
   code: string;
-  /** The offer in a phrase, for short lists and screen readers. */
+  /** Made up for this prototype. */
+  example?: boolean;
+  title: string;
+  /** "20% off", "Up to $55 off" or "Free shipping". */
   amount: string;
-  scope: string;
-  /** The order minimum, like "$75". */
-  minimum?: string;
-  proof?: Proof;
-  uses?: string;
-  /** The amount, set large on its coupon. */
-  headline: string;
-  /** The one condition that decides whether it applies. */
-  condition: string;
-  /** Each amount and what earns it, where the discount comes in steps. */
-  steps?: [amount: string, condition: string][];
-  /** Only what could rule someone out: who it's for, what it leaves out, and an end that's close. */
-  facts?: { kind: 'who' | 'not' | 'ends'; text: string }[];
-  trust: Trust;
-  /** "Not published" is always one of them, so a gap never reads as a yes. */
-  terms: [term: string, answer: string][];
-  results: Result[];
-  ifRefused: string;
-  /** Where the terms came from. */
-  source?: { label: string; url?: string };
-  tryNext?: { id: string; code: string };
-  /** For a code that only covers styles with a label on the store's own pages. */
-  label?: { stylesUrl: string; example: LabeledExample };
+  /** The same as a range, like "15-25% off", where "up to" leaves something out. For the homepage, which has no title beside it. */
+  range?: string;
+  /** An example at every store. The codes are in this order. */
+  timesUsed: number;
+  /** verified: a shopper or community member said it worked. used: someone tried it, result unknown. listed: neither. */
+  status: 'verified' | 'used' | 'listed';
+  /** The day that happened, or for a listed code the day it was seen on the store's page. */
+  on?: string;
+  /** The conditions shown on the card. */
+  limits?: string[];
+  needs?: Needs;
+  ends?: string;
+  /** What "See details" adds. */
+  details: [term: string, text: string][];
 }
 
-/** A code with an amount but few published terms. */
-export interface MinorCode {
-  id: string;
-  code: string;
-  amount: string;
-  tags?: string[];
-  note?: string;
-  /** "Last used" isn't a success, because a use can save nothing. */
-  lastUsed: string;
-  notWorking?: boolean;
-}
-
-/** Something the store takes off without a code. */
-export interface Sale {
-  amount: string;
-  scope?: string;
-  tags: string[];
-  url: string;
+export interface Deal {
+  saves: string;
   action: string;
+  who?: string;
+  url: string;
 }
 
-export interface StoreOffers {
+export interface Review {
+  stars: number;
+  text: string;
+  author: string;
+  on: string;
+}
+
+export interface Store {
   name: string;
-  cart?: Cart;
+  cart?: CartLink;
   codes: Code[];
-  moreCodes: MinorCode[];
-  sales: Sale[];
-  questions?: { question: string; answer: string }[];
-  /** For a store without codes, how the ones people send in did. */
-  tried?: Result[];
+  /** What's true of the whole store. */
+  terms: string[];
+  /** Savings that don't need a code. */
+  deals: Deal[];
+  /** Examples, and the page says so. */
+  reviews: Review[];
 }
 
-/** One code in a list that mixes stores. */
-export interface FeaturedCode {
-  id: string;
-  domain: string;
-  store: string;
-  cart: Cart;
-  code: string;
-  amount: string;
-  scope: string;
-  tags: string[];
-  uses: string;
-  confirmed: string;
-  confirmedBy: ProofSource;
+/** Made without a prototype, so an address like /store/constructor finds nothing. */
+export const STORES: Record<string, Store | undefined> = Object.assign(
+  Object.create(null),
+  raw.stores,
+);
+/** The day everything on these pages is true of. */
+export const AS_OF = raw.asOf;
+const AS_OF_YEAR = AS_OF.slice(-4);
+
+export const isVerified = (code: Code) => code.status === 'verified';
+
+/** Verified codes first. Within each group the most used comes first, as in offers.json. */
+export const verifiedFirst = (codes: Code[]) => [
+  ...codes.filter(isVerified),
+  ...codes.filter((code) => !isVerified(code)),
+];
+
+/** A discount that grows with the order, like "$15 off $100, $30 off $150". */
+export const hasSteps = ({ title }: Code) => (title.match(/ off /g) ?? []).length > 1;
+
+const startOfDay = (date: Date) => new Date(date.getFullYear(), date.getMonth(), date.getDate());
+
+/** Whether a code's last day has passed. */
+export function hasEnded({ ends }: Code, now = new Date()) {
+  if (!ends) return false;
+  const lastDay = new Date(/\d{4}/.test(ends) ? ends : `${ends}, ${AS_OF_YEAR}`);
+  return lastDay < startOfDay(now);
 }
 
-export const STORES = raw.stores as unknown as Record<string, StoreOffers | undefined>;
-/** Whether any of its codes are in this prototype. */
-export const hasCodes = (domain: string) =>
-  Object.hasOwn(STORES, domain) && STORES[domain]!.codes.length > 0;
-export const READ_ON = raw.readOn;
-
-export const FEATURED_CODES: FeaturedCode[] = raw.featured.map(({ store: domain, code, tags }) => {
-  const store = STORES[domain];
-  const found = store?.codes.find((c) => c.code === code);
-  if (!store?.cart || !found?.proof)
-    throw new Error(`Featured code ${code} is missing from ${domain}`);
-  return {
-    id: found.id,
-    domain,
-    store: store.name,
-    cart: store.cart,
-    code,
-    amount: found.amount,
-    scope: found.scope,
-    tags,
-    uses: found.uses ?? '',
-    confirmed: found.proof.ago ?? found.proof.on,
-    confirmedBy: found.proof.by,
-  };
-});
-
-export const PROOF_LABEL: Record<ProofSource, string> = {
-  test: 'Checkout tested',
-  user: 'Community verified',
-  shopper: 'Shopper reported success',
-};
-
-/** Conditions that can rule someone out are set apart from the ones that only inform. */
-export const isRestriction = (tag: string) =>
-  /only|\+ |first$|^Select |^Excludes|student|military|members/i.test(tag);
+/** 6.1K, or 860. */
+export const formatCount = (count: number) =>
+  count < 1000 ? `${count}` : `${(count / 1000).toFixed(1)}K`;

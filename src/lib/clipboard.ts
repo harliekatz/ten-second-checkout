@@ -25,9 +25,3 @@ export function copyNow(text: string): boolean {
   focused?.focus({ preventScroll: true });
   return copied;
 }
-
-/** For a button that copies and stays on the page. */
-export const copy = (text: string): Promise<void> =>
-  !reviewStates.copyBlocked() && navigator.clipboard
-    ? navigator.clipboard.writeText(text)
-    : Promise.reject(new Error('Clipboard unavailable'));

@@ -3,17 +3,27 @@ import { motionAllowed } from './motion';
 /** Moves the keyboard and screen reader to a section's heading. */
 export function focusHeading(id: string) {
   const section = document.getElementById(id);
-  const target = section?.querySelector<HTMLElement>('h1, h2') ?? section;
+  // On a store's page, the column with its own headings comes before the title.
+  const target =
+    section?.querySelector<HTMLElement>('h1') ??
+    section?.querySelector<HTMLElement>('h2') ??
+    section;
   if (!target) return;
   target.tabIndex = -1;
   target.focus({ preventScroll: true });
 }
 
-/** Shows another code on the same store page, with the keyboard on its button. */
-export function goToOffer(id: string) {
-  const offer = document.getElementById(`offer-${id}`);
-  offer?.scrollIntoView({ block: 'center', behavior: motionAllowed() ? 'smooth' : 'auto' });
-  offer?.querySelector<HTMLElement>('.act')?.focus({ preventScroll: true });
+/** How much of the window the header covers. */
+export const headerHeight = () =>
+  document.querySelector('.bar')?.getBoundingClientRect().height ?? 0;
+/** Room left between the header and what's under it, as in header.css. */
+const HEADER_GAP = 24;
+
+/** Brings a part of the page into view, only if it isn't where someone is already looking. */
+export function revealIfAway(element: HTMLElement | null, block: ScrollLogicalPosition) {
+  if (!element) return;
+  const { top } = element.getBoundingClientRect();
+  if (top < headerHeight() || top > innerHeight * 0.6) element.scrollIntoView({ block });
 }
 
 const GLIDE_MS = 850;
@@ -25,7 +35,7 @@ export function glideTo(target: HTMLElement) {
   // Measured again on every frame, because the page can grow on the way.
   const destination = () =>
     Math.min(
-      target.getBoundingClientRect().top + scrollY,
+      target.getBoundingClientRect().top + scrollY - headerHeight() - HEADER_GAP,
       document.documentElement.scrollHeight - innerHeight,
     );
   let last = 0;
@@ -48,4 +58,13 @@ export function glideTo(target: HTMLElement) {
     else stop();
   };
   requestAnimationFrame(step);
+}
+
+/** A link to a part of this page: travels there and takes the keyboard along. */
+export function goToSection(id: string) {
+  const section = document.getElementById(id);
+  if (!section) return;
+  focusHeading(id);
+  if (motionAllowed()) glideTo(section);
+  else section.scrollIntoView();
 }

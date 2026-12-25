@@ -1,5 +1,5 @@
 /** The store list and its search. The best-known stores load with the page, the other 670 or so when someone goes looking. */
-import { STORES, hasCodes } from './offers';
+import { STORES } from './offers';
 
 export interface StoreEntry {
   name: string;
@@ -15,7 +15,7 @@ const entry = (name: string, domain: string, count: number, category: string): S
   category,
 });
 
-/** In the order the homepage shows them. Counts are SimplyCodes' own, Dec 22, 2026. */
+/** Loaded with the page. Counts are SimplyCodes' own, Dec 22, 2026. */
 export const TOP_STORES: StoreEntry[] = [
   entry('Nike', 'nike.com', 1, 'Apparel'),
   entry('VistaPrint', 'vistaprint.com', 19, 'Business'),
@@ -44,32 +44,41 @@ export const TOP_STORES: StoreEntry[] = [
   entry('Spirit Halloween', 'spirithalloween.com', 6, 'Apparel'),
 ];
 
-/** The homepage's twelve, in an order where no two neighbours are the same colour. Staples and Walgreens are both red. */
-export const POPULAR_STORES = [
-  'nike.com',
-  'staples.com',
-  'sephora.com',
-  'temu.com',
+const pick = (...domains: string[]) =>
+  domains.map((domain) => TOP_STORES.find((store) => store.domain === domain)!);
+
+/** The stores with a page of codes here, in the order every list shows them. */
+export const MAIN_STORES = pick(
   'vistaprint.com',
-  'crocs.com',
-  'walgreens.com',
-  'us.shein.com',
-  'homedepot.com',
   'adidas.com',
-  'instacart.com',
   'doordash.com',
-].map((d) => TOP_STORES.find((s) => s.domain === d)!);
+  'sephora.com',
+  'crocs.com',
+  'nike.com',
+);
+/** The homepage's twelve, in an order where no two neighbours are the same colour. */
+export const POPULAR_STORES = [
+  ...MAIN_STORES,
+  ...pick(
+    'temu.com',
+    'walgreens.com',
+    'us.shein.com',
+    'staples.com',
+    'instacart.com',
+    'homedepot.com',
+  ),
+];
+/** The well-known stores, before the rest of a list. */
+const LEADING_STORES = [
+  ...POPULAR_STORES,
+  ...TOP_STORES.filter((store) => !POPULAR_STORES.includes(store)),
+];
 
 /** SimplyCodes keeps a page for Apple and says it has no codes, so it can be found but isn't in the list of stores with verified ones. */
 const WITHOUT_CODES: StoreEntry[] = [entry('Apple', 'apple.com', 0, 'Electronics')];
 
 /** Between equal matches, the stores with a full record come first. */
 const PRIORITY = new Set(['nike.com', 'vistaprint.com']);
-
-/** The four stores whose codes are in this prototype. */
-export const storesWithCodes = ['nike.com', 'vistaprint.com', 'sephora.com', 'crocs.com'].map(
-  (domain) => TOP_STORES.find((s) => s.domain === domain)!,
-);
 
 let all: StoreEntry[] | null = null;
 let loading: Promise<StoreEntry[]> | null = null;
@@ -94,19 +103,18 @@ export const loadStores = () =>
     },
     () => {
       loading = null;
-      return loadedStores();
+      return knownStores();
     },
   ));
-export const loadedStores = () => all ?? [...TOP_STORES, ...WITHOUT_CODES];
+export const knownStores = () => all ?? [...TOP_STORES, ...WITHOUT_CODES];
 
 /** The number beside a store's name is the number of codes on its page. For the other stores it's SimplyCodes' own count. */
-export const countAt = ({ domain, count }: StoreEntry) =>
-  hasCodes(domain) ? STORES[domain]!.codes.length + STORES[domain]!.moreCodes.length : count;
+export const countAt = ({ domain, count }: StoreEntry) => STORES[domain]?.codes.length || count;
 export const countCodes = (n: number) => `${n} ${n === 1 ? 'code' : 'codes'}`;
 
 /** Well-known names first, then whoever has the most codes. */
 export const knownStoresFirst = (list: StoreEntry[]) => {
-  const rank = new Map(TOP_STORES.map((s, i) => [s.domain, i]));
+  const rank = new Map(LEADING_STORES.map((s, i) => [s.domain, i]));
   return [...list].sort(
     (a, b) => (rank.get(a.domain) ?? 99) - (rank.get(b.domain) ?? 99) || b.count - a.count,
   );
@@ -183,7 +191,7 @@ function findByName(query: string, list: StoreEntry[]) {
 }
 
 /** Finds a store by name, by a pasted link, or from something like "nike promo code". */
-export function findStores(query: string, limit = 6, list = loadedStores()): StoreEntry[] {
+export function findStores(query: string, limit = 6, list = knownStores()): StoreEntry[] {
   const domain = domainIn(query);
   if (domain) return findByDomain(domain, list).slice(0, limit);
   const hits = findByName(query, list);

@@ -1,7 +1,5 @@
 import { useEffect, useId, useState } from 'react';
-import type { Cents } from '@/cart/compareCodes';
-
-export const INVALID_AMOUNT = 'Enter an amount, like 42.50.';
+import type { Cents } from '@/lib/money';
 
 const MAX: Cents = 99_999_00;
 

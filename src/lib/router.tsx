@@ -1,10 +1,10 @@
-/** Four routes don't need a library. */
+/** Five routes don't need a library. */
 import { useSyncExternalStore, type AnchorHTMLAttributes, type MouseEvent } from 'react';
 
 export const routes = {
   home: '/',
   cart: '/cart',
-  verify: '/#verify',
+  about: '/about',
   stores: (category?: string) =>
     `/stores${category ? `?kind=${encodeURIComponent(category)}` : ''}`,
   store: (domain: string) => `/store/${domain}`,

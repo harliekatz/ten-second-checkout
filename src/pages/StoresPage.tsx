@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Footer, Header } from '@/components/Layout';
 import { StoreTile } from '@/components/StoreTile';
 import { CATEGORIES, categoryName } from '@/data/categories';
-import { knownStoresFirst, loadStores, loadedStores } from '@/data/stores';
+import { knownStoresFirst, loadStores, knownStores } from '@/data/stores';
 import { Link, navigate, routes, useQuery } from '@/lib/router';
 
 const PAGE_SIZE = 48;
@@ -13,7 +13,7 @@ const rememberedCount = (): number => history.state?.shown ?? PAGE_SIZE;
 export function StoresPage() {
   const requested = useQuery('kind') ?? '';
   const category = CATEGORIES.some(([id]) => id === requested) ? requested : '';
-  const [all, setAll] = useState(loadedStores);
+  const [all, setAll] = useState(knownStores);
   const [shown, setShown] = useState(rememberedCount);
   useEffect(() => {
     void loadStores().then(setAll);
@@ -41,9 +41,6 @@ export function StoresPage() {
     <>
       <Header />
       <main id="main" className="wrap browse">
-        <h1 tabIndex={-1} aria-live="polite">
-          {category ? `${categoryName(category)} stores` : 'Stores with verified codes'}
-        </h1>
         <div className="aside">
           <nav className="side" aria-label="Categories">
             <ul>
@@ -63,6 +60,9 @@ export function StoresPage() {
             </ul>
           </nav>
           <div>
+            <h1 tabIndex={-1} aria-live="polite">
+              {category ? `${categoryName(category)} stores` : 'Stores with verified codes'}
+            </h1>
             <label className="chips-sel">
               <span>Category</span>
               <select

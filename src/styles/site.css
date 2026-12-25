@@ -54,6 +54,7 @@ h3 {
   letter-spacing: -0.025em;
   line-height: 1.1;
   text-wrap: balance;
+  overflow-wrap: break-word;
 }
 p,
 li,
@@ -81,9 +82,6 @@ button {
 summary {
   cursor: pointer;
   list-style: none;
-}
-summary::-webkit-details-marker {
-  display: none;
 }
 :focus {
   outline: none;
@@ -270,22 +268,6 @@ summary::-webkit-details-marker {
 .chrome {
   position: relative;
 }
-.chrome > p {
-  position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
-  width: max-content;
-  padding: 12px 16px;
-  border-radius: var(--r);
-  font-size: 0.9375rem;
-  background: var(--raise);
-  box-shadow:
-    0 0 0 1px var(--line),
-    var(--lift);
-}
-.chrome > p[hidden] {
-  display: none;
-}
 .cats {
   position: relative;
 }
@@ -321,8 +303,7 @@ summary::-webkit-details-marker {
 .cats-menu a svg {
   color: var(--accent);
 }
-.cats-menu a:hover,
-.cats-menu a[aria-current] {
+.cats-menu a:hover {
   background: var(--tint);
 }
 .foot {
@@ -488,345 +469,6 @@ summary::-webkit-details-marker {
   display: none;
 }
 
-/* ---------- the coupon ---------- */
-.cpns {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 14px;
-}
-.cpn {
-  position: relative;
-  border: 1px solid var(--rim);
-  border-radius: var(--R);
-  background: var(--card) var(--stock) 0 0 / 420px;
-  background-blend-mode: multiply;
-  box-shadow: var(--rest);
-}
-.cpn-in {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 420px;
-  align-items: center;
-  min-height: 136px;
-}
-.cpn-in > * {
-  padding: 18px 26px;
-}
-/* Three sources, three marks. Green belongs to a check, and a shopper's report stays neutral. */
-[data-by='shopper'] svg {
-  color: var(--text);
-}
-/* The part you take with you starts at a fine perforation, with one small nick where a cutter would start. */
-.take {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-content: center;
-  gap: 8px;
-}
-.take:has(.cart) {
-  grid-template-columns: minmax(0, 1fr) auto;
-}
-.cpn .take {
-  position: relative;
-  align-self: stretch;
-}
-/* The code is the button, with what it does written small inside it. Copying makes the box shorter to let the way to the cart in, and the code itself stays where it was. */
-.code {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  width: 100%;
-  min-width: 0;
-  min-height: 56px;
-  padding: 0 16px;
-  border: 1.5px dashed var(--code-edge);
-  border-radius: var(--r);
-  text-align: left;
-  white-space: nowrap;
-  background: var(--tint);
-  transition:
-    border-color 160ms,
-    box-shadow 200ms,
-    transform 200ms var(--out);
-}
-.code b {
-  font-size: 1.125rem;
-  font-weight: 750;
-  letter-spacing: 0.02em;
-}
-.code small {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--accent);
-}
-/* Side by side when both fit, and the cart goes under the code when they don't, whatever the code's length or the screen's width. */
-.cpn .take[data-copy='blocked'] .code {
-  flex-wrap: wrap;
-  row-gap: 0;
-  padding-block: 6px;
-}
-.take[data-copy='copied'] .code {
-  border-style: solid;
-  border-color: var(--accent);
-}
-.take[data-copy='blocked'] .code {
-  border-color: var(--edge);
-  background: none;
-}
-.take[data-copy='blocked'] .code b {
-  user-select: all;
-  -webkit-user-select: all;
-}
-.take[data-copy='blocked'] small {
-  color: var(--warn);
-}
-.cart {
-  min-height: 56px;
-  padding-inline: 16px;
-}
-.cart i {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-@media (hover: hover) {
-  .code.act:hover {
-    border-color: var(--accent);
-    box-shadow: var(--glow);
-    transform: scale(1.012);
-  }
-}
-.code.act:active {
-  transform: scale(0.985);
-}
-li[data-out] .cpn {
-  opacity: 1;
-}
-/* A code the store turned down stops asking to be pressed. What to do next is right under it. */
-li[data-out] .take .code {
-  border-color: var(--edge);
-  background: none;
-}
-li[data-out] .take .cart {
-  display: none;
-}
-li[data-out] .take {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-/* What an order needs, a few words each. The ones that can rule someone out are brighter and outlined; the rest only inform. */
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.tags li {
-  padding: 3px 9px 4px;
-  border-radius: 7px;
-  font-size: 0.875rem;
-  font-weight: 550;
-  line-height: 1.3;
-  color: var(--dim);
-  background: var(--raise);
-  box-shadow: inset 0 0 0 1px var(--line);
-}
-.tags li[data-rule] {
-  font-weight: 650;
-  color: var(--text);
-  background: var(--chip);
-  box-shadow: inset 0 0 0 1px var(--edge);
-}
-
-/* A thin coupon. The button that copies is stretched over all of it, so its own box never moves or grows. Links sit above that. */
-.strips {
-  --stub: 194px;
-  display: grid;
-  grid-auto-rows: 1fr;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 22px;
-}
-.strip {
-  position: relative;
-  display: grid;
-  grid-template-columns: 104px minmax(0, 1fr) var(--stub);
-  align-items: center;
-  height: 100%;
-  min-height: 84px;
-  border: 1px solid var(--rim);
-  border-radius: var(--R);
-  background: var(--card) var(--stock) 0 0 / 420px;
-  background-blend-mode: multiply;
-  transition:
-    box-shadow 200ms,
-    transform 240ms var(--out);
-}
-.strip::before {
-  content: '';
-  position: absolute;
-  inset: 9px calc(var(--stub) - 1.5px) 9px auto;
-  width: 3px;
-  background: radial-gradient(circle at 50% 50%, var(--perf) 1.4px, #0000 1.7px) 0 0 / 3px 8px
-    repeat-y;
-}
-.strip::after {
-  content: '';
-  position: absolute;
-  right: calc(var(--stub) - 7px);
-  top: -8px;
-  width: 14px;
-  height: calc(100% + 16px);
-  pointer-events: none;
-  background:
-    radial-gradient(circle 7px at 50% 7px, var(--bg) 6px, var(--rim) 6.2px 6.9px, #0000 7.2px) 0 0 /
-      14px 14px no-repeat,
-    radial-gradient(circle 7px at 50% 7px, var(--bg) 6px, var(--rim) 6.2px 6.9px, #0000 7.2px) 0
-      100% / 14px 14px no-repeat;
-  clip-path: inset(7px 0);
-}
-.strip-logo {
-  padding-left: 18px;
-}
-.strip-logo a {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  align-items: center;
-  justify-items: start;
-  width: fit-content;
-  min-height: 44px;
-}
-.strip-logo .logo {
-  width: auto;
-  height: auto;
-  max-width: 78px;
-  max-height: 32px;
-}
-.strip-off {
-  min-width: 0;
-  padding: 10px 10px 11px 6px;
-}
-.strip-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 5px 9px;
-}
-.strip h3 {
-  font-size: 1.3125rem;
-  font-weight: 800;
-  letter-spacing: -0.035em;
-}
-.strip .tags li {
-  padding: 2px 8px 3px;
-  font-size: 0.8125rem;
-  white-space: nowrap;
-}
-.strip-off > p {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 6px;
-  margin-top: 5px;
-  font-size: 0.875rem;
-  line-height: 1.4;
-}
-.strip-off > p > svg {
-  color: var(--accent);
-}
-.strip-off p b {
-  font-weight: 600;
-}
-.strip-off p > span {
-  color: var(--dim);
-}
-.strip-off b[data-bad] {
-  color: var(--warn);
-}
-.strip-off b + span {
-  margin-left: 5px;
-}
-.open-cart {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  margin-left: 4px;
-  font-weight: 650;
-  text-underline-offset: 0.22em;
-}
-.open-cart::after {
-  content: '';
-  position: absolute;
-  inset: -9px -6px;
-}
-.strip .code {
-  justify-self: center;
-  width: calc(100% - 32px);
-  min-height: 46px;
-  padding: 0 12px;
-  gap: 8px;
-}
-.strip .code b {
-  font-size: 0.9375rem;
-}
-.strip .code svg {
-  color: var(--accent);
-}
-.strip .act,
-.strip .act:hover,
-.strip .act:active {
-  transform: none;
-  box-shadow: none;
-}
-.strip .act::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: var(--R);
-}
-.strip[data-copy='copied'] {
-  border-color: var(--accent);
-}
-.strip[data-copy='copied'] .code {
-  border-style: solid;
-  border-color: var(--accent);
-}
-.strip[data-copy='blocked'] .code {
-  border-color: var(--edge);
-  background: none;
-}
-.strip[data-copy='blocked'] .code b {
-  user-select: all;
-  -webkit-user-select: all;
-}
-.strip .act:focus-visible {
-  outline: none;
-}
-.strip:has(.act:focus-visible) {
-  outline: 2.5px solid var(--text);
-  outline-offset: 3px;
-}
-@media (hover: hover) {
-  .strip:has(.act:hover) {
-    box-shadow: var(--glow);
-    transform: scale(1.008);
-  }
-  .strip:has(.act:hover) .code {
-    border-color: var(--accent);
-  }
-}
-.strip:has(.act:active) {
-  transform: scale(0.992);
-}
-
 /* ---------- a store ---------- */
 .store,
 .cartpage,
@@ -855,9 +497,6 @@ li[data-out] .take {
   margin-top: 5px;
   color: var(--dim);
 }
-.who > .up {
-  margin-left: auto;
-}
 .store > section {
   margin-top: clamp(44px, 5vw, 68px);
 }
@@ -866,33 +505,6 @@ li[data-out] .take {
 }
 .panel {
   scroll-margin-top: 16px;
-}
-.how {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 16px;
-}
-.cpns .how {
-  padding: 12px 26px 6px;
-}
-.how p {
-  max-width: 62ch;
-}
-.how p > svg {
-  display: inline;
-  margin-right: 6px;
-  vertical-align: -4px;
-  color: var(--accent);
-}
-.how b {
-  font-weight: 650;
-}
-.how a {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  white-space: nowrap;
 }
 .opts {
   display: flex;
@@ -915,8 +527,7 @@ li[data-out] .take {
   border-radius: var(--R);
   background: var(--card);
 }
-.near .tiles,
-.near .tiles.four {
+.near .tiles {
   margin-top: 18px;
 }
 
@@ -960,39 +571,6 @@ li[data-out] .take {
   margin-top: 8px;
   font-size: 0.875rem;
   color: var(--dim);
-}
-.check form > ul {
-  display: grid;
-  gap: 14px;
-}
-.check form li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 122px 122px 44px;
-  align-items: end;
-  gap: 12px;
-}
-.check form li > p {
-  align-self: center;
-  padding-top: 22px;
-  line-height: 1.25;
-}
-.check form li p b,
-.check form li p span {
-  display: block;
-}
-.check form li p b {
-  font-weight: 600;
-}
-.check form li p span {
-  font-size: 0.875rem;
-  color: var(--dim);
-}
-.add {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  margin-top: 4px;
 }
 .dollars label,
 .many + *,
@@ -1039,23 +617,6 @@ legend {
 }
 .dollars .err {
   margin-top: 5px;
-}
-.tot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 12px;
-  margin-top: 10px;
-  padding-top: 14px;
-  border-top: 1px solid var(--line);
-}
-.tot b {
-  font-size: 1.25rem;
-  font-weight: 750;
-}
-.tot small {
-  font-size: 0.875rem;
-  color: var(--dim);
 }
 .row {
   display: flex;
@@ -1116,78 +677,6 @@ legend {
 .pair .hint {
   margin-top: 6px;
 }
-.answer {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 392px;
-  align-items: center;
-  gap: 20px 32px;
-  margin-top: 18px;
-}
-.answer > .btn {
-  justify-self: start;
-}
-.sums {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-.sums > div {
-  padding: 14px 18px;
-  border-radius: var(--r);
-  background: var(--sunk);
-  box-shadow: inset 0 0 0 1px var(--line);
-}
-.sums dt {
-  font-size: 0.9375rem;
-  color: var(--dim);
-}
-.sums dd {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 4px;
-  font-size: 1.625rem;
-  font-weight: 750;
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
-}
-.sums > div[data-best] {
-  background: var(--tint);
-  box-shadow: inset 0 0 0 1.5px var(--accent);
-}
-.sums [data-best] dt {
-  color: var(--text);
-}
-.sums svg {
-  color: var(--accent);
-}
-.limits {
-  margin-top: 16px;
-}
-.limits summary {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  font-weight: 550;
-}
-.limits summary svg {
-  transition: transform 200ms var(--out);
-}
-.limits[open] summary svg {
-  transform: rotate(45deg);
-}
-.limits ul {
-  display: grid;
-  gap: 6px;
-  padding: 4px 0 4px 24px;
-  font-size: 0.9375rem;
-  color: var(--dim);
-  list-style: disc;
-}
-.panel > .row {
-  margin-top: 6px;
-}
 
 .up {
   display: grid;
@@ -1219,70 +708,8 @@ legend {
 .up-t:hover u {
   text-decoration-color: currentColor;
 }
-.say .up {
-  margin-top: 12px;
-}
 .up + .err {
   margin-top: 6px;
-}
-.fits {
-  display: grid;
-  gap: 10px;
-  margin-top: 18px;
-}
-.fits li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
-  align-items: center;
-  gap: 12px 24px;
-  padding: 16px 18px;
-  border-radius: var(--r);
-  background: var(--sunk);
-  box-shadow: inset 0 0 0 1px var(--line);
-}
-.fits li[data-fits] {
-  box-shadow: inset 0 0 0 1.5px var(--accent);
-}
-.fits h3 {
-  font-size: 1.1875rem;
-}
-.fits h3 span {
-  font-weight: 550;
-}
-.fits p {
-  margin-top: 4px;
-  font-size: 0.9375rem;
-  line-height: 1.35;
-}
-.fits li:not([data-fits]) {
-  grid-template-columns: minmax(0, 1fr);
-  color: var(--dim);
-}
-.fits p svg {
-  display: inline;
-  margin-right: 6px;
-  vertical-align: -3px;
-  color: var(--accent);
-}
-.check[data-alone]:has(.fits) {
-  grid-template-columns: minmax(0, 860px);
-}
-.none {
-  margin-top: 18px;
-  font-weight: 550;
-}
-.opts .btn[aria-pressed='true'] {
-  background: var(--tint);
-  box-shadow: inset 0 0 0 2px var(--accent);
-}
-.check .sub {
-  grid-template-columns: minmax(0, 260px) auto;
-  justify-content: start;
-  align-items: end;
-  gap: 12px;
-}
-.sub .btn {
-  min-height: 46px;
 }
 .tiles.which {
   grid-template-columns: repeat(4, minmax(0, 190px));
@@ -1489,108 +916,6 @@ legend {
 .popular > .btn {
   margin-top: 24px;
 }
-.proof {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
-  align-items: start;
-  gap: 32px clamp(40px, 6vw, 104px);
-}
-.proof .lead + .lead {
-  margin-top: 14px;
-}
-.fact {
-  font-size: 0.875rem;
-  line-height: 1.3;
-  color: var(--dim);
-}
-.fact b {
-  display: block;
-  font-size: 1.75rem;
-  font-weight: 750;
-  letter-spacing: -0.035em;
-  line-height: 1.05;
-  color: var(--accent);
-}
-.proof h3 {
-  font-size: 1.0625rem;
-  font-weight: 650;
-  letter-spacing: -0.01em;
-}
-.scale {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px clamp(16px, 2.6vw, 40px);
-  margin-top: 26px;
-}
-.know {
-  display: grid;
-  gap: 20px;
-  font-size: 0.9375rem;
-  line-height: 1.5;
-}
-.know > div {
-  display: grid;
-  grid-template-columns: 214px minmax(0, 1fr);
-  gap: 4px 24px;
-}
-.know dt {
-  display: flex;
-  align-items: flex-start;
-  gap: 7px;
-  font-weight: 650;
-}
-.know dt svg {
-  flex: none;
-  margin-top: 2px;
-  color: var(--accent);
-}
-.know [data-by='shopper'] svg {
-  color: var(--text);
-}
-.know dd {
-  color: var(--dim);
-}
-.know [data-first] {
-  padding-top: 22px;
-  border-top: 1px solid var(--line);
-}
-/* In the space under the numbers when there are two columns, and after everything else when there's one. */
-.proof:has(.addon) {
-  grid-template-rows: auto 1fr;
-}
-.proof .know {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-}
-.addon {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px 24px;
-  padding: 20px 20px 20px 24px;
-  border: 1px solid var(--rim);
-  border-radius: var(--R);
-  background: var(--card);
-}
-.proof .addon h3 {
-  font-size: 1.1875rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-.addon p {
-  margin-top: 3px;
-  font-size: 0.9375rem;
-  color: var(--dim);
-}
-.addon .chrome > .btn {
-  min-height: 48px;
-  padding-inline: 20px;
-}
-.addon .chrome > p {
-  color: var(--text);
-  margin: 0;
-}
 
 /* ---------- the phone ---------- */
 /* It fills the first screen and hangs in the middle of it. Everything about its size follows --tall, the phone's own height. The still is the same phone at 86% of its picture. */
@@ -1692,75 +1017,7 @@ legend {
   margin-top: 28px;
 }
 
-/* ---------- copying and going to the store in one press ---------- */
-.take[data-redeem],
-.take[data-redeem]:has(.cart),
-.cpns .cpn .take[data-redeem]:has(.cart) {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 8px;
-}
-.take[data-redeem] .code {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: center;
-  align-content: center;
-  gap: 3px;
-  min-height: 84px;
-  padding: 10px 12px 12px;
-  text-align: center;
-}
-.take[data-redeem] .code b {
-  font-size: 1.375rem;
-  font-weight: 800;
-  letter-spacing: 0;
-  line-height: 1.2;
-}
-.take[data-redeem] .code small {
-  gap: 6px;
-  font-size: 0.9375rem;
-  font-weight: 650;
-}
-.take[data-redeem] .code i,
-.take[data-redeem] .cart i {
-  position: static;
-  width: auto;
-  height: auto;
-  clip-path: none;
-  font-style: normal;
-}
-.take[data-redeem][data-copy='blocked'] .code small {
-  color: var(--warn);
-}
-.take[data-redeem] .cart {
-  min-height: 48px;
-  padding-inline: 14px;
-}
-.take[data-redeem][data-last] .code {
-  border: 1.5px solid var(--edge);
-  background: none;
-}
-a.code {
-  text-decoration: none;
-}
-
 /* ---------- how codes are verified ---------- */
-.proof {
-  position: relative;
-}
-/* The three numbers stay on one line beside the facts. */
-@media (min-width: 768px) and (max-width: 1099px) {
-  .proof .scale {
-    justify-content: space-between;
-    gap: 16px 12px;
-  }
-  .proof .scale .fact {
-    max-width: 112px;
-  }
-  .proof .scale .fact b {
-    font-size: 1.5rem;
-  }
-}
 /* The light under the phone reaches past its section, over the first codes. */
 .open .glow {
   pointer-events: none;
@@ -1768,71 +1025,15 @@ a.code {
 
 /* ---------- smaller screens ---------- */
 @media (max-width: 1199px) {
-  .strips {
-    --stub: 166px;
-  }
-  .strip .code {
-    width: calc(100% - 22px);
-    padding: 0 10px;
-  }
-  .strip .code b {
-    font-size: 0.8125rem;
-    letter-spacing: 0;
-  }
-  .strip {
-    grid-template-columns: 92px minmax(0, 1fr) var(--stub);
-  }
-  .strip-logo {
-    padding-left: 14px;
-  }
-  .strip-logo .logo {
-    max-width: 68px;
-  }
   /* One row at every size. Without room for three, it moves sideways. */
-  .cpn-in {
-    grid-template-columns: minmax(0, 1fr) 292px;
-  }
-  .cpn .code {
-    gap: 8px;
-    padding-inline: 12px;
-  }
-  .cpn .code b {
-    font-size: 1.0625rem;
-  }
-  .cpn-in > * {
-    padding-inline: 20px;
-  }
-  .cpns .cpn .take {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .tiles {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .tiles.four {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .answer {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .answer .take {
-    max-width: 440px;
-  }
   .bar:not([data-bare]) nav > a:last-child {
     display: none;
-  }
-}
-@media (max-width: 1023px) {
-  .strips {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
-  }
-}
-@media (min-width: 900px) and (max-width: 1199px) {
-  .strip-off > p > span:last-child:not(:first-child) {
-    display: none;
-  }
-  .strips h3 {
-    font-size: 1.1875rem;
   }
 }
 /* A little wider than the rest changes at, because a scrollbar can take 15 pixels of it. */
@@ -1860,9 +1061,6 @@ a.code {
   .who {
     flex-wrap: wrap;
   }
-  .who > .up {
-    margin-left: 0;
-  }
   .up .btn {
     white-space: normal;
   }
@@ -1885,25 +1083,12 @@ a.code {
   .tiles.which {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .bar[data-bare] .tools > .btn {
-    display: none;
-  }
-  .proof {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .proof .know {
-    grid-area: auto;
-  }
   .check {
     grid-template-columns: minmax(0, 1fr);
     gap: 22px;
   }
   .check figure {
     max-width: 420px;
-  }
-  .strips {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
   }
   .open[data-phone] .hero {
     grid-template-columns: minmax(0, 1fr);
@@ -2012,27 +1197,6 @@ a.code {
   .say > p {
     margin-top: 14px;
   }
-  .cpn-in {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
-    min-height: 0;
-  }
-  .cpns .cpn .take:has(.cart) {
-    grid-template-columns: minmax(min-content, 1fr) auto;
-  }
-  .code {
-    gap: 8px;
-    padding: 0 12px;
-  }
-  .code b {
-    font-size: 1.0625rem;
-  }
-  .cart {
-    padding-inline: 14px;
-  }
-  .cpns .how {
-    padding: 12px 0 6px;
-  }
   .who {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
@@ -2064,95 +1228,10 @@ a.code {
     font-size: 0.9375rem;
     line-height: 1.35;
   }
-  .who > .up {
-    display: grid;
-    grid-column: 1 / -1;
-    order: 5;
-    justify-items: stretch;
-  }
-  .who > .up .btn {
-    gap: 8px;
-    padding-inline: 8px;
-    font-size: 0.9375rem;
-    line-height: 1.25;
-    white-space: normal;
-  }
   .up-t {
     font-size: 0.9375rem;
   }
-  .fits li {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 14px;
-  }
-  .check .sub {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-  .strips {
-    --stub: 148px;
-    grid-auto-rows: auto;
-  }
-  .strips .strip {
-    grid-template-columns: auto minmax(0, 1fr) var(--stub);
-    gap: 0 12px;
-    padding: 12px 0 12px 14px;
-    column-gap: 0;
-  }
-  .strips :is(.strip-off, .strip-top) {
-    display: contents;
-  }
-  .strips .strip-logo {
-    grid-area: 1 / 1;
-    padding: 0 10px 0 0;
-  }
-  .strip-logo a {
-    min-height: 28px;
-  }
-  .strip-logo a::after {
-    content: '';
-    position: absolute;
-    inset: -12px -8px -6px -14px;
-  }
-  .strips .logo {
-    max-width: 60px;
-    max-height: 22px;
-  }
-  .strips h3 {
-    grid-area: 1 / 2;
-    font-size: 1.125rem;
-    white-space: nowrap;
-  }
-  .strips .tags {
-    grid-area: 2 / 1 / 3 / 3;
-    margin-top: 6px;
-  }
-  .strips .strip-off > p {
-    grid-area: 3 / 1 / 4 / 3;
-  }
-  .strip-off > p > span:last-child:not(:first-child) {
-    display: none;
-  }
-  .strips .strip-off > p {
-    flex-wrap: nowrap;
-    white-space: nowrap;
-    font-size: 0.8125rem;
-  }
   /* The outline and the check already say it was copied. */
-  .strips .strip-off > p > b:not([data-bad]):has(+ .open-cart) {
-    display: none;
-  }
-  .strips .open-cart {
-    margin-left: 0;
-  }
-  .strips .code {
-    grid-area: 1 / 3 / 4 / 4;
-    width: calc(100% - 20px);
-    padding: 0 8px;
-    gap: 5px;
-  }
-  .strips .code b {
-    font-size: 0.75rem;
-    letter-spacing: 0;
-  }
   .opts {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2170,27 +1249,8 @@ a.code {
     padding-right: 40px;
     font-size: 1.375rem;
   }
-  .check form li {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px;
-  }
-  .check form li > p {
-    grid-column: 1 / -1;
-    padding-top: 0;
-  }
   .pair {
     gap: 12px;
-  }
-  .sums {
-    gap: 8px;
-  }
-  .sums > div {
-    padding: 12px 14px;
-  }
-  .sums dd {
-    font-size: 1.375rem;
-  }
-  .answer .take {
-    max-width: none;
   }
   .tiles,
   .tiles.four {
@@ -2217,54 +1277,11 @@ a.code {
     text-align: center;
     overflow-wrap: anywhere;
   }
-  .know > div {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .scale {
-    justify-content: space-between;
-    gap: 16px 12px;
-  }
-  .scale .fact {
-    max-width: 96px;
-  }
-  .scale .fact b {
-    font-size: 1.5rem;
-  }
 }
 @media (max-width: 359px) {
-  .strips {
-    --stub: 132px;
-  }
-  .strips .strip {
-    grid-template-rows: auto;
-  }
-  .strips .strip-logo {
-    grid-area: 1 / 1 / 2 / 3;
-  }
-  .strips h3 {
-    grid-area: 2 / 1 / 3 / 3;
-  }
-  .strips .tags {
-    grid-area: 3 / 1 / 4 / 3;
-  }
-  .strips .strip-off > p {
-    grid-area: 4 / 1 / 5 / 3;
-  }
-  .strips .strip-off > p:has(.open-cart) {
-    white-space: normal;
-  }
-  .strips .code {
-    grid-area: 1 / 3 / 5 / 4;
-    width: calc(100% - 12px);
-    padding: 0 6px;
-    gap: 3px;
-  }
   .tiles,
   .tiles.four {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .cpns .cpn .take:has(.cart) {
-    grid-template-columns: minmax(0, 1fr) !important;
   }
 }
 /* No transition at all, not a very short one: even 1ms makes an inherited color change one level at a time, so text was black for a moment on a slow device. */

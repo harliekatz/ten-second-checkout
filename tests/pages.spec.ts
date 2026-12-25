@@ -1,37 +1,43 @@
-import { AxeBuilder } from '@axe-core/playwright';
-import { expect, redeemButton, test } from './fixtures';
+import type { Page } from '@playwright/test';
+import { expect, expectAccessible, test } from './fixtures';
 
 /** Each address is opened directly, the way a search result or a shared link would. */
 const PAGES = [
   ['/', 'Verified codes that SIMPLY work.'],
+  ['/about', 'How codes are verified'],
   ['/stores', 'Stores with verified codes'],
   ['/stores?kind=Beauty', 'Beauty stores'],
   ['/cart', 'Find codes for your cart'],
-  ['/store/nike.com', 'Nike promo codes'],
-  ['/store/vistaprint.com', 'VistaPrint promo codes'],
-  ['/store/vistaprint.com?sample=both', 'VistaPrint promo codes'],
-  ['/store/sephora.com', 'Sephora promo codes'],
-  ['/store/crocs.com', 'Crocs promo codes'],
-  ['/store/apple.com', 'Apple promo codes'],
+  ['/store/vistaprint.com', 'VistaPrint Promo Codes and Discounts'],
+  ['/store/adidas.com', 'adidas Promo Codes and Discounts'],
+  ['/store/doordash.com', 'DoorDash Promo Codes and Discounts'],
+  ['/store/sephora.com', 'Sephora Promo Codes and Discounts'],
+  ['/store/crocs.com', 'Crocs Promo Codes and Discounts'],
+  ['/store/nike.com', 'Nike Promo Codes and Discounts'],
+  ['/store/apple.com', 'Apple Promo Codes and Discounts'],
   ['/store/constructor', 'We can’t find constructor.'],
   ['/store/temu.com', 'Temu promo codes'],
   ['/store/nosuchstore.example', 'We can’t find nosuchstore.example.'],
+  ['/store/%E0%A4%A', 'We can’t find that page.'],
   ['/nothing-here', 'We can’t find that page.'],
 ];
+const spill = (page: Page) =>
+  page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 
 for (const [path, heading] of PAGES)
   test(`${path} opens directly, fits the screen and has no accessibility violations`, async ({
     page,
+    isMobile,
   }) => {
     await page.goto(path);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(heading);
-    const spill = () =>
-      page.evaluate(
-        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-      );
-    expect(await spill()).toBe(0);
-    const { violations } = await new AxeBuilder({ page }).analyze();
-    expect(violations.map((v) => `${v.id}: ${v.nodes[0].target}`)).toEqual([]);
+    expect(await spill(page)).toBe(0);
+    await expectAccessible(page);
+    // The smallest phone, a tablet on its side, and just either side of where the store page gains its column.
+    for (const width of isMobile ? [320] : [768, 1024, 1099, 1100]) {
+      await page.setViewportSize({ width, height: 800 });
+      expect([width, await spill(page)]).toEqual([width, 0]);
+    }
   });
 
 test('search opens a store with the keyboard, and a refresh stays there', async ({ page }) => {
@@ -43,7 +49,7 @@ test('search opens a store with the keyboard, and a refresh stays there', async 
   await expect(page).toHaveURL('/store/crocs.com');
   await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
   await page.reload();
-  await expect(redeemButton(page, 'COZY20')).toBeVisible();
+  await expect(page.getByRole('heading', { name: '20% off full-price styles' })).toBeVisible();
 });
 
 test('categories filter the store list, and "All stores" brings it back', async ({
@@ -70,31 +76,48 @@ test('Back finds the store list as long as it was', async ({ page }) => {
   await expect(tiles).toHaveCount(96);
 });
 
-test('"How we verify" leads to the homepage section from another page', async ({ page }) => {
+test('filters keep only the codes that could work, and Clear brings them back', async ({
+  page,
+}) => {
   await page.goto('/store/nike.com');
-  await page.getByRole('contentinfo').getByRole('link', { name: 'How we verify' }).click();
-  await expect(page.getByRole('heading', { name: 'How codes are verified' })).toBeFocused();
-  await expect(page.getByRole('heading', { name: 'How codes are verified' })).toBeInViewport();
+  const codes = page.locator('#codes').getByRole('heading', { level: 3 });
+  await expect(codes).toHaveCount(6);
+  const filters = page.getByRole('form', { name: 'Filters' });
+  await filters.getByLabel('Cart total').fill('100');
+  await expect(codes).toHaveCount(5);
+  await filters
+    .getByRole('group', { name: 'Member' })
+    .getByRole('button', { name: 'No', exact: true })
+    .click();
+  await expect(codes).toHaveCount(4);
+  await expect(filters).toContainText('4 of 6 codes shown');
+  await filters.getByRole('button', { name: 'Clear' }).click();
+  await expect(codes).toHaveCount(6);
+  await expect(filters.getByLabel('Cart total')).toBeFocused();
 });
 
-test('everything on a store page that opens has no accessibility violations', async ({ page }) => {
+test('every code on a page opens its details, with no accessibility violations', async ({
+  page,
+}) => {
   await page.goto('/store/vistaprint.com');
-  await page.getByRole('button', { name: 'Terms and recent results for AFFBMSM' }).click();
-  await page.getByRole('button', { name: 'Show 16 more codes' }).click();
-  await page.getByRole('button', { name: 'How to use a code' }).click();
-  await page.getByText('Can I use two codes?').click();
-  await expect(page.getByText('VistaPrint takes one code per order.')).toBeVisible();
-  await expect(page.getByText('Not published')).toBeVisible();
-  const { violations } = await new AxeBuilder({ page }).analyze();
-  expect(violations.map((v) => `${v.id}: ${v.nodes[0].target}`)).toEqual([]);
+  const buttons = page.getByRole('button', { name: /^See details/ });
+  const count = await buttons.count();
+  expect(count).toBe(7);
+  for (let i = 0; i < count; i++) await buttons.first().click();
+  await expect(page.getByText('Times used')).toHaveCount(count);
+  await expectAccessible(page);
 });
 
-test('a store without codes says what was tried and how else to save', async ({ page }) => {
+test('a store without codes says so, and how else to save', async ({ page }) => {
   await page.goto('/store/apple.com');
-  await expect(page.getByRole('heading', { name: 'No Apple codes right now' })).toBeVisible();
-  await page.getByRole('button', { name: 'What we tried' }).click();
-  await expect(page.getByText('AirPods Pro')).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Ways to save at Apple' })).toBeVisible();
+  await expect(page.getByText('0 verified codes as of')).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'No working Apple codes right now' }),
+  ).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Best deals' }).getByRole('link')).not.toHaveCount(
+    0,
+  );
+  await expect(page.getByRole('button', { name: /^Upload cart/ })).toBeHidden();
 });
 
 test('the phone on the homepage runs with animation on', async ({ page }) => {

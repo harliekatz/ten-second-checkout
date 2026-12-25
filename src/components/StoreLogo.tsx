@@ -10,12 +10,15 @@ export function StoreLogo({
   domain,
   scale = 1,
   eager,
+  onWhite,
 }: {
   name: string;
   domain: string;
   scale?: number;
   /** Fetched with the page, so it isn't still arriving when someone scrolls to it. */
   eager?: boolean;
+  /** The version made for a white background. */
+  onWhite?: boolean;
 }) {
   const size = SIZES[domain];
   if (domain === 'apple.com')
@@ -30,7 +33,7 @@ export function StoreLogo({
   return (
     <img
       className="logo"
-      src={`/logos/${domain}.webp`}
+      src={`/logos/${onWhite ? 'light/' : ''}${domain}.webp`}
       alt={name}
       width={Math.round(size[0] * scale)}
       height={Math.round(size[1] * scale)}

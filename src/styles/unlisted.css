@@ -1,0 +1,132 @@
+/* ---------- a store whose codes aren't here ---------- */
+[data-side].store {
+  position: relative;
+  padding-top: clamp(20px, 3vw, 40px);
+}
+.beside {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: 0 clamp(24px, 3vw, 36px);
+  align-items: start;
+}
+.beside-main {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+}
+[data-side] .who {
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+[data-side] .who:not(:has(+ .tabs)) {
+  margin-bottom: 28px;
+}
+[data-side] .who h1 {
+  font-size: clamp(2rem, 3.7vw, 3.125rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.04;
+}
+[data-side] .who p {
+  font-size: 1.0625rem;
+}
+
+/* ---------- the column ---------- */
+.rail {
+  grid-column: 1;
+  grid-row: 1;
+  border: 1px solid var(--rim);
+  border-radius: var(--R);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  background: var(--card);
+}
+.rail-logo {
+  display: grid;
+  place-items: center;
+  height: 136px;
+  padding: 24px;
+}
+.rail-logo .logo {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 80px;
+}
+.rail-logo img.logo {
+  width: 140px;
+}
+.rail-name {
+  padding: 0 20px 16px;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.rail .paid {
+  padding: 18px 20px;
+  border-top: 1px solid var(--line);
+}
+.rail .paid {
+  font-size: 0.875rem;
+  color: var(--dim);
+}
+
+@media (min-width: 900px) {
+  [data-side] .who-logo {
+    display: none;
+  }
+}
+@media (min-width: 900px) and (min-height: 700px) {
+  .rail {
+    position: sticky;
+    top: 16px;
+  }
+}
+
+/* ---------- narrower ---------- */
+@media (max-width: 1199px) {
+  .beside {
+    grid-template-columns: 204px minmax(0, 1fr);
+  }
+  .rail-logo {
+    height: 112px;
+  }
+  .rail-logo img.logo {
+    width: 120px;
+  }
+  .rail-name {
+    padding-inline: 16px;
+  }
+  .rail .paid {
+    padding-inline: 16px;
+  }
+}
+/* One column. The logo goes back beside the title. */
+@media (max-width: 899px) {
+  .beside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .beside-main {
+    grid-column: 1;
+  }
+  .rail {
+    grid-row: 2;
+    margin-top: 32px;
+  }
+  .rail-logo,
+  .rail-name {
+    display: none;
+  }
+  .rail-name + .paid {
+    border-top: 0;
+  }
+}
+@media (max-width: 767px) {
+  [data-side].store {
+    padding-top: 16px;
+  }
+  [data-side] .who h1 {
+    font-size: 1.5rem;
+    letter-spacing: -0.035em;
+  }
+}

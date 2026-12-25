@@ -1,28 +1,14 @@
-/**
- * The cart a shopper chose to show us, on its way from one page to the next.
- * It lives in memory. When someone leaves for the store, useReturn keeps the numbers in this tab for an hour, without the picture.
- * The picture is never sent anywhere, and isn't read automatically.
- */
+/** A picture of a cart, on its way from one page to the next. It's only in memory, and it's never sent anywhere. */
 import { useSyncExternalStore } from 'react';
-import type { CartTotals, Cents } from './compareCodes';
-import type { SampleCart } from './sampleCarts';
-
-/** One product in a cart. Either price can be missing while someone is fixing it. */
-export interface CartItem {
-  key: number;
-  name: string;
-  quantity?: number;
-  fullPrice?: Cents;
-  price?: Cents;
-}
 
 export interface Draft {
-  from: SampleCart | 'own' | 'typed';
+  /** Missing when they chose to type instead. */
   picture?: File;
+  /** Missing until we know whose cart it is. */
   store?: string;
-  items?: CartItem[];
-  totals?: CartTotals;
 }
+
+export const NOT_A_PICTURE = 'That file isn’t a picture. Try a PNG or JPG.';
 
 interface State {
   draft: Draft | null;
@@ -38,7 +24,6 @@ const update = (next: State) => {
   listeners.forEach((listener) => listener());
 };
 export const setDraft = (draft: Draft | null) => update({ draft, notAPicture: false });
-export const currentDraft = () => state.draft;
 export const useDraft = () =>
   useSyncExternalStore(
     (listener) => {
@@ -48,18 +33,15 @@ export const useDraft = () =>
     () => state,
   );
 
-/** A picture from anywhere, pasted or chosen. */
+/** A picture from anywhere: pasted, chosen or captured. */
 export function addPicture(file: File | undefined, store?: string) {
   if (!file) return;
   const isPicture = file.type.startsWith('image/');
   update({
-    draft: isPicture ? { from: 'own', picture: file, store } : state.draft,
+    draft: isPicture ? { picture: file, store } : state.draft,
     notAPicture: !isPicture,
   });
 }
-
-/** Tells two pictures apart. Pasted ones all have the same name. */
-export const pictureKey = (picture?: File) => picture && `${picture.name}-${picture.lastModified}`;
 
 /** Opens the file chooser. Changing your mind leaves the page as it was. */
 export function openFilePicker(store?: string) {

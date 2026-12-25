@@ -1,0 +1,327 @@
+.cats {
+  display: flex;
+  gap: min(clamp(8px, calc(15vw - 46px), 34px), clamp(16px, 2.4vw, 34px));
+}
+@media (min-width: 768px) {
+  .bar:has(.cats) > .wrap {
+    position: relative;
+  }
+  .cats {
+    position: static;
+  }
+  .cats .cats-menu {
+    top: calc(100% - 4px);
+    right: var(--gut);
+    left: auto;
+    width: min(1120px, calc(100% - 2 * var(--gut)));
+    max-height: none;
+    padding: 14px;
+  }
+  .cats .cats-menu::before {
+    content: '';
+    position: absolute;
+    inset: -14px 0 100%;
+  }
+  .cats .cats-menu ul {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 2px 4px;
+  }
+  .bar nav .cats .cats-menu a {
+    min-height: 44px;
+    white-space: nowrap;
+  }
+}
+@media (min-width: 768px) and (max-width: 1099px) {
+  .cats .cats-menu ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.bar .cats {
+  align-items: center;
+  gap: 0;
+}
+.bar .cats > button {
+  justify-content: center;
+  width: 28px;
+  margin-right: -8px;
+}
+@media (max-width: 767px) {
+  .bar .cats > button {
+    width: 32px;
+    margin-right: -10px;
+  }
+  .bar nav {
+    gap: clamp(9px, calc(15vw - 41px), 18px);
+  }
+}
+@media (hover: hover) and (min-width: 768px) {
+  .bar nav > a:hover {
+    text-decoration: none;
+  }
+  .bar :where(nav > a, .cats > a) {
+    position: relative;
+  }
+  .bar :where(nav > a, .cats > a)::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 calc((44px - var(--top) + 1px) / 2 - 1px + var(--in, 0px));
+    height: 2px;
+    background: var(--accent);
+    box-shadow: 0 0 10px 0 rgb(3 255 136 / 0.35);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 240ms var(--out);
+    pointer-events: none;
+  }
+  .bar[data-bare] {
+    --in: 1px;
+  }
+  .bar .cats > a::after {
+    right: -20px;
+  }
+  .bar nav > a:hover::after {
+    transform: none;
+  }
+  .bar .cats > a:hover::after {
+    transform: none;
+  }
+  .bar .cats:has(> button:hover) > a::after {
+    transform: none;
+  }
+  .bar .cats:has(> button[aria-expanded='true']) > a::after {
+    transform: none;
+  }
+  .bar .cats > button:hover {
+    text-decoration: none;
+  }
+  .bar .cats > a:hover {
+    text-decoration: none;
+  }
+  .bar .cats .cats-menu {
+    top: calc(100% + 9px);
+  }
+  .bar .cats .cats-menu::before {
+    inset: -28px 0 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar :where(nav > a, .cats > a)::after {
+    transition: none;
+  }
+}
+.bar {
+  position: sticky;
+  top: 0;
+}
+:root {
+  --top: 73px;
+  scroll-padding-top: calc(var(--top) + 24px);
+}
+.bar[data-bare]::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: var(--line);
+  pointer-events: none;
+}
+@supports (animation-timeline: scroll()) {
+  .bar[data-bare]::after {
+    animation: header-line 1ms linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0px 24px;
+  }
+  @keyframes header-line {
+    from {
+      opacity: 0;
+    }
+  }
+}
+@media (max-width: 767px) {
+  :root {
+    --top: 115px;
+  }
+  :root:has(.bar[data-bare]) {
+    --top: 60px;
+  }
+  .bar .hits {
+    max-height: 45svh;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  @supports (animation-timeline: scroll()) {
+    :root:has(.bar:not([data-bare])) {
+      --top: 59px;
+    }
+    .bar:not([data-bare]) {
+      height: 58px;
+      margin-bottom: 57px;
+      border: 0;
+    }
+    .bar:not([data-bare]) > .wrap {
+      min-height: 58px;
+      padding-bottom: 6px;
+      background: var(--bg);
+    }
+    .bar .find[data-small] {
+      position: absolute;
+      z-index: -1;
+      top: 58px;
+      left: 0;
+      right: 0;
+      padding: 0 var(--gut) 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+      animation: header-search 1ms linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 56px;
+    }
+    .bar .find[data-small]:focus-within {
+      animation: none;
+    }
+    .bar .hits {
+      top: calc(100% - 6px);
+      left: var(--gut);
+      right: var(--gut);
+    }
+    @keyframes header-search {
+      to {
+        transform: translateY(-56px);
+      }
+    }
+  }
+}
+@media (max-height: 480px) {
+  .bar .cats-menu {
+    max-height: calc(100dvh - 84px);
+    overflow: auto;
+  }
+}
+:root :is(.store-side, .side, .about-side) {
+  top: calc(var(--top) + var(--start));
+  max-height: calc(100dvh - var(--top) - var(--start) - 20px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+:root :is(.side, .about-nav) a:focus-visible {
+  outline-offset: -2px;
+}
+:root .store-side:has(.upload-menu) {
+  overflow: visible;
+}
+:root:has(.bar ~ :is(.browse, .about)) {
+  --start: clamp(20px, 3.4vw, 36px);
+}
+.bar ~ :is(.browse, .about) {
+  padding-top: var(--start);
+}
+@media (min-width: 1100px) {
+  :root:has(.bar ~ .codes-page) {
+    --beside: calc(var(--aside) + var(--between));
+  }
+}
+@media (min-width: 900px) {
+  :root:has(.bar ~ .browse) {
+    --beside: 244px;
+  }
+  :root:has(.bar ~ .about) {
+    --beside: calc(380px + clamp(48px, 6.4vw, 96px));
+  }
+  .bar ~ .browse .side {
+    position: sticky;
+    align-self: start;
+  }
+  .bar ~ .browse .aside {
+    margin-top: 0;
+  }
+  .bar ~ .browse h1 {
+    margin-bottom: 24px;
+  }
+  .bar ~ .browse .side a {
+    min-height: clamp(27px, calc((100dvh - var(--top) - var(--start) - 20px) / 19), 38px);
+  }
+}
+@media (min-width: 900px) and (max-width: 1099px) {
+  :root:has(.bar ~ .about) {
+    --beside: 344px;
+  }
+}
+@media (min-width: 900px) {
+  :root:has(.bar ~ :is(.browse, .about)) {
+    --foot: 13rem;
+  }
+  .bar ~ :is(.browse, .about) {
+    margin-bottom: calc(-1 * var(--foot));
+  }
+  .bar ~ :is(.browse, .about) :is(.aside > div, .about-main) {
+    padding-bottom: calc(var(--foot) + 56px);
+  }
+  .bar ~ :is(.browse, .about) ~ .foot {
+    position: relative;
+    box-sizing: border-box;
+    height: var(--foot);
+    margin-top: 0;
+    border-top: 0;
+    pointer-events: none;
+  }
+  .bar ~ :is(.browse, .about) ~ .foot > .wrap > * {
+    pointer-events: auto;
+  }
+  .bar ~ :is(.browse, .about) ~ .foot > .wrap {
+    align-content: start;
+    padding-left: calc(var(--gut) + var(--beside));
+  }
+  .bar ~ :is(.browse, .about) ~ .foot > .wrap::before {
+    content: '';
+    grid-column: 1 / -1;
+    height: 1px;
+    background: var(--line);
+  }
+}
+@media (min-width: 1100px) {
+  :root:has(.bar ~ .codes-page) {
+    --foot: 13rem;
+  }
+  .bar ~ .codes-page {
+    margin-bottom: calc(-1 * var(--foot));
+  }
+  .bar ~ .codes-page .store-main {
+    padding-bottom: calc(var(--foot) + 8px);
+  }
+  .bar ~ .codes-page ~ .foot {
+    position: relative;
+    box-sizing: border-box;
+    height: var(--foot);
+    margin-top: 0;
+    border-top: 0;
+    pointer-events: none;
+  }
+  .bar ~ .codes-page ~ .foot > .wrap > * {
+    pointer-events: auto;
+  }
+  .bar ~ .codes-page ~ .foot > .wrap {
+    align-content: start;
+    padding-left: calc(var(--gut) + var(--beside));
+  }
+  .bar ~ .codes-page ~ .foot > .wrap::before {
+    content: '';
+    grid-column: 1 / -1;
+    height: 1px;
+    background: var(--line);
+  }
+}
+@media (max-height: 719px) {
+  :root .about-side :is(.lead, .scale, .about-nav) {
+    margin-top: 14px;
+  }
+}
+:root .store-main > section {
+  scroll-margin-top: 0;
+}
+:root .about-main > section {
+  scroll-margin-top: calc(var(--start) - 24px);
+}
+:root .receipts {
+  scroll-margin-top: 0;
+}

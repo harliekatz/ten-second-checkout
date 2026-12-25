@@ -5,19 +5,19 @@ import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 
 import { navigate, routes } from '@/lib/router';
 import { track } from '@/lib/events';
 import {
-  TOP_STORES,
+  MAIN_STORES,
   countAt,
   countCodes,
   domainIn,
   findStores,
   loadStores,
-  loadedStores,
+  knownStores,
   type StoreEntry,
 } from '@/data/stores';
 import { StoreLogo } from './StoreLogo';
 
 /** What the empty box offers. */
-const SUGGESTED = TOP_STORES.filter((s) => s.domain !== 'temu.com').slice(0, 5);
+const SUGGESTED = MAIN_STORES;
 
 export function StoreSearch({ small }: { small?: boolean }) {
   const id = useId();
@@ -28,7 +28,7 @@ export function StoreSearch({ small }: { small?: boolean }) {
   /** Whether the whole list has been asked for. Until then, no match only means "not yet". */
   const [loaded, setLoaded] = useState(false);
   const typed = query.trim().length > 0;
-  const [stores, setStores] = useState(loadedStores);
+  const [stores, setStores] = useState(knownStores);
   const hits = useMemo(
     () => (typed ? findStores(query, 5, stores) : SUGGESTED),
     [query, typed, stores],

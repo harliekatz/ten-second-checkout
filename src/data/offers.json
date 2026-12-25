@@ -1,377 +1,542 @@
 {
-  "readOn": "Dec 22, 2026",
-  "featured": [
-    { "store": "nike.com", "code": "FINISH", "tags": ["Select styles"] },
-    { "store": "vistaprint.com", "code": "AFFBMSM", "tags": ["No minimum"] },
-    { "store": "crocs.com", "code": "SUNNYDEAL20", "tags": ["$100+ orders"] },
-    { "store": "sephora.com", "code": "GRK4DB3K", "tags": ["Foundation", "Members"] },
-    { "store": "vistaprint.com", "code": "SAVEBIG", "tags": ["$100+ orders", "Members"] },
-    { "store": "crocs.com", "code": "COZY20", "tags": ["Full-price styles"] }
-  ],
+  "asOf": "December 24th, 2026",
   "stores": {
-    "nike.com": {
-      "name": "Nike",
-      "cart": { "label": "bag", "url": "https://www.nike.com/cart" },
-      "codes": [
-        {
-          "id": "nike-finish",
-          "code": "FINISH",
-          "amount": "25% off",
-          "scope": "select styles",
-          "proof": { "by": "user", "on": "Dec 15", "ago": "20h ago" },
-          "uses": "8.2K",
-          "headline": "25% off",
-          "condition": "Works only on Nike styles with this label under the price.",
-          "trust": { "level": "good", "text": "Last reported working 20 hours ago" },
-          "terms": [
-            ["Works on", "Styles labeled “Extra 25% off”, including some already on sale"],
-            ["Doesn’t work on", "New releases and anything marked “excluded from site promotions”"],
-            ["Ends", "No date given"],
-            ["Not published", "A full list of excluded styles"]
-          ],
-          "results": [
-            {
-              "worked": true,
-              "cart": "Labeled shoes",
-              "outcome": "$95 to $71.25",
-              "by": "Shopper",
-              "when": "20 hours ago"
-            },
-            {
-              "worked": true,
-              "cart": "Labeled shoes on sale",
-              "outcome": "$92.97 to $69.73",
-              "by": "Checkout test",
-              "when": "1 day ago"
-            },
-            {
-              "worked": false,
-              "cart": "Shoes without the label",
-              "outcome": "Not accepted",
-              "by": "Shopper",
-              "when": "2 days ago"
-            }
-          ],
-          "ifRefused": "Check your item for the label. Without it, the code won’t lower the price. We have no other Nike code.",
-          "source": {
-            "label": "Nike’s sale page",
-            "url": "https://www.nike.com/w/finish-strong-sale-9xiq9"
-          },
-          "label": {
-            "stylesUrl": "https://www.nike.com/w/finish-strong-sale-9xiq9",
-            "example": {
-              "name": "Nike V5 RNR",
-              "kind": "Men’s Shoes",
-              "price": "$95",
-              "label": "Extra 25% off w/ code FINISH",
-              "photo": "https://static.nike.com/a/images/t_web_pw_592_v2/f_auto/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/2326519c-bc7b-4df4-b721-7c466e18b6d1/NIKE+V5+RNR.png"
-            }
-          }
-        }
-      ],
-      "moreCodes": [],
-      "sales": [
-        {
-          "amount": "Free shipping",
-          "tags": ["$50+ orders", "Members only"],
-          "url": "https://www.nike.com/membership",
-          "action": "Join free"
-        },
-        {
-          "amount": "10% off",
-          "scope": "most items",
-          "tags": ["Students and military"],
-          "url": "https://www.nike.com/promo-code",
-          "action": "Who qualifies"
-        }
-      ]
-    },
     "vistaprint.com": {
       "name": "VistaPrint",
       "cart": { "label": "cart", "url": "https://www.vistaprint.com/c/" },
       "codes": [
         {
-          "id": "vp-affbmsm",
           "code": "AFFBMSM",
-          "amount": "15-25% off",
-          "scope": "by number of products",
-          "proof": { "by": "shopper", "on": "Dec 5", "ago": "12h ago" },
-          "uses": "6.1K",
-          "headline": "15-25% off",
-          "condition": "On most products",
-          "steps": [
-            ["15%", "on 1 product"],
-            ["20%", "on 2"],
-            ["25%", "on 3"]
-          ],
-          "trust": { "level": "good", "text": "Last reported working 12 hours ago" },
-          "terms": [
-            ["Works on", "Most products, up to $100 off"],
+          "title": "15% off 1 item, 20% off 2, 25% off 3+ at regular prices",
+          "amount": "Up to 25% off",
+          "range": "15-25% off",
+          "timesUsed": 6100,
+          "status": "verified",
+          "on": "Dec 5",
+          "ends": "Dec 31",
+          "details": [
+            ["Maximum off", "$100"],
+            ["Sale items", "The code replaces the sale price"],
             ["Doesn’t work on", "Delivery, logo boxes, design services, digital products"],
-            ["Ends", "Dec 31"],
-            ["Not published", "Whether several of one item count as one product"]
-          ],
-          "results": [
-            {
-              "worked": true,
-              "cart": "2 products",
-              "outcome": "$90 to $72",
-              "by": "Shopper",
-              "when": "12 hours ago"
-            },
-            {
-              "worked": true,
-              "cart": "1 product",
-              "outcome": "$40 to $34",
-              "by": "Checkout test",
-              "when": "1 day ago"
-            },
-            {
-              "worked": false,
-              "cart": "A $40 mug on sale for $28",
-              "outcome": "Went up to $34",
-              "by": "Checkout test",
-              "when": "2 days ago"
-            }
-          ],
-          "ifRefused": "Take it off if your total went up. If this is your first order, try NEW20.",
-          "source": { "label": "other coupon sites" },
-          "tryNext": { "id": "vp-new20", "code": "NEW20" }
+            ["Same item twice", "May count as one item"]
+          ]
         },
         {
-          "id": "vp-savebig",
-          "code": "SAVEBIG",
-          "amount": "$15-55 off",
-          "scope": "orders of $100+",
-          "minimum": "$100",
-          "proof": { "by": "shopper", "on": "Dec 2", "ago": "1d ago" },
-          "uses": "2.3K",
-          "headline": "$15-55 off",
-          "condition": "For members, on orders of $100 or more",
-          "steps": [
-            ["$15", "on $100+"],
-            ["$30", "on $150+"],
-            ["$55", "on $250+"]
-          ],
-          "trust": { "level": "good", "text": "Last reported working 1 day ago" },
-          "terms": [
-            ["Works on", "Most products"],
-            ["Doesn’t work on", "Delivery, logo boxes, design services, digital products"],
-            ["Ends", "Dec 31"],
-            ["Not published", "What counts as a member"]
-          ],
-          "results": [
-            {
-              "worked": true,
-              "cart": "A $120 order",
-              "outcome": "$120 to $105",
-              "by": "Shopper",
-              "when": "1 day ago"
-            },
-            {
-              "worked": true,
-              "cart": "A $260 order",
-              "outcome": "$260 to $205",
-              "by": "Shopper",
-              "when": "3 days ago"
-            },
-            {
-              "worked": false,
-              "cart": "A $90 order",
-              "outcome": "Not accepted",
-              "by": "Checkout test",
-              "when": "4 days ago"
-            }
-          ],
-          "ifRefused": "Sign in, and check that you’re at $100 before delivery. Under $100, try AFFBMSM.",
-          "source": { "label": "other coupon sites" },
-          "tryNext": { "id": "vp-affbmsm", "code": "AFFBMSM" }
-        },
-        {
-          "id": "vp-new20",
-          "code": "NEW20",
-          "amount": "20% off",
-          "scope": "your first order",
-          "proof": { "by": "shopper", "on": "Nov 27" },
-          "headline": "20% off",
-          "condition": "On your first VistaPrint order",
-          "trust": { "level": "good", "text": "Last reported working 3 days ago" },
-          "terms": [
-            ["Works on", "Most products, up to $100 off"],
-            ["Doesn’t work on", "Delivery, logo boxes, design services, digital products"],
-            ["Ends", "June 30, 2027"],
-            ["Not published", "Whether you need to sign in"]
-          ],
-          "results": [
-            {
-              "worked": true,
-              "cart": "A first order",
-              "outcome": "$75 to $60",
-              "by": "Shopper",
-              "when": "3 days ago"
-            },
-            {
-              "worked": false,
-              "cart": "A second order",
-              "outcome": "Not accepted",
-              "by": "Checkout test",
-              "when": "5 days ago"
-            }
-          ],
-          "ifRefused": "You may need to sign in. If you’ve ordered before, try AFFBMSM.",
-          "source": {
-            "label": "VistaPrint’s offer terms",
-            "url": "https://www.vistaprint.com/offers"
-          },
-          "tryNext": { "id": "vp-affbmsm", "code": "AFFBMSM" }
-        }
-      ],
-      "moreCodes": [
-        {
-          "id": "vp-listed-15",
-          "code": "HOLIDAY50",
-          "amount": "Up to 50% off",
-          "tags": ["Holiday cards and calendars"],
-          "lastUsed": "Last used Dec 21"
-        },
-        {
-          "id": "vp-listed-8",
-          "code": "OFR50",
-          "amount": "Up to $50 off",
-          "tags": ["$100+ orders"],
-          "lastUsed": "Last used mid-December"
-        },
-        {
-          "id": "vp-listed-9",
-          "code": "RMN50",
-          "amount": "Up to $50 off",
-          "tags": ["$100+ orders"],
-          "lastUsed": "Last used mid-December"
-        },
-        {
-          "id": "vp-listed-12",
-          "code": "NEXT25",
-          "amount": "$25 off",
-          "tags": ["$75+ orders", "Members only"],
-          "lastUsed": "Last used Dec 18"
-        },
-        {
-          "id": "vp-listed-13",
-          "code": "foryou",
-          "amount": "$40 off",
-          "tags": ["$120+ orders", "Select products"],
-          "lastUsed": "Last used Dec 20"
-        },
-        {
-          "id": "vp-listed-2",
-          "code": "WELCOME15",
-          "amount": "15% off",
-          "tags": ["Storewide"],
-          "lastUsed": "Last used Dec 18"
-        },
-        {
-          "id": "vp-listed-3",
-          "code": "15WELCOME",
-          "amount": "15% off",
-          "tags": ["Storewide"],
-          "lastUsed": "Last used mid-December"
-        },
-        {
-          "id": "vp-listed-6",
-          "code": "FSB15",
-          "amount": "$15 off",
-          "tags": ["Members only"],
-          "lastUsed": "Last used mid-December"
-        },
-        {
-          "id": "vp-listed-11",
-          "code": "VPCREATOR20",
-          "amount": "Free gift",
-          "tags": ["Members only"],
-          "lastUsed": "Last used early December"
-        },
-        {
-          "id": "vp-listed-1",
           "code": "OFR20",
+          "title": "20% off your order",
           "amount": "20% off",
-          "note": "No conditions listed",
-          "lastUsed": "Last used Dec 18"
+          "timesUsed": 4400,
+          "status": "used",
+          "on": "Dec 18",
+          "details": [
+            ["Maximum off", "Not listed. Similar codes stop at $100"],
+            ["Sale items", "Comes off the regular price"],
+            ["Doesn’t work on", "Delivery, design services"]
+          ]
         },
         {
-          "id": "vp-listed-4",
-          "code": "SIMPLYSNOW20",
-          "amount": "$20 off",
-          "note": "No conditions listed",
-          "lastUsed": "Last used mid-December"
+          "code": "HOLIDAY50",
+          "title": "Up to 50% off holiday cards and calendars",
+          "amount": "Up to 50% off",
+          "timesUsed": 3700,
+          "status": "used",
+          "on": "Dec 21",
+          "details": [
+            ["How much", "Depends on the product"],
+            ["Sale items", "Comes off the regular price"],
+            ["Doesn’t work on", "Delivery, design services"]
+          ]
         },
         {
-          "id": "vp-listed-5",
-          "code": "RMN20",
+          "code": "SAVEBIG",
+          "title": "$15 off $100, $30 off $150, $55 off $250",
+          "amount": "Up to $55 off",
+          "range": "$15-55 off",
+          "timesUsed": 2300,
+          "status": "verified",
+          "on": "Dec 2",
+          "limits": ["$100+ orders", "Members only"],
+          "needs": { "minimum": 10000, "member": true },
+          "ends": "Dec 31",
+          "details": [
+            ["Sale items", "Comes off the regular price"],
+            ["Doesn’t work on", "Delivery, logo boxes, design services, digital products"],
+            ["Account", "You may need to sign in first"]
+          ]
+        },
+        {
+          "code": "NEW20",
+          "title": "20% off for new customers",
           "amount": "20% off",
-          "note": "No conditions listed",
-          "lastUsed": "Last used Dec 17"
+          "timesUsed": 1900,
+          "status": "verified",
+          "on": "Nov 27",
+          "limits": ["New customers only"],
+          "needs": { "newCustomer": true },
+          "ends": "June 30, 2027",
+          "details": [
+            ["Maximum off", "$100"],
+            ["Sale items", "Comes off the regular price"],
+            ["Doesn’t work on", "Delivery, logo boxes, design services, digital products"],
+            ["Account", "Sign in first"]
+          ]
         },
         {
-          "id": "vp-listed-7",
-          "code": "jenna10",
+          "code": "NEXT25",
+          "title": "$25 off for members",
+          "amount": "$25 off",
+          "timesUsed": 1200,
+          "status": "used",
+          "on": "Dec 18",
+          "limits": ["$75+ orders", "Members only"],
+          "needs": { "minimum": 7500, "member": true },
+          "details": [
+            ["Sale items", "Comes off the regular price"],
+            ["Doesn’t work on", "Delivery, design services"],
+            ["Account", "You may need to sign in first"]
+          ]
+        },
+        {
+          "code": "foryou",
+          "title": "$40 off select products",
+          "amount": "$40 off",
+          "timesUsed": 860,
+          "status": "used",
+          "on": "Dec 20",
+          "limits": ["$120+ orders"],
+          "needs": { "minimum": 12000 },
+          "details": [
+            ["Which products", "Not listed"],
+            ["Sale items", "Comes off the regular price"],
+            ["Doesn’t work on", "Delivery, design services"]
+          ]
+        }
+      ],
+      "terms": [
+        "One promo code per order",
+        "Sale prices may beat a code",
+        "Delivery and design services excluded"
+      ],
+      "deals": [
+        {
+          "saves": "Up to 50% off",
+          "action": "Shop calendars and New Year’s cards",
+          "who": "Ends Jan 3",
+          "url": "https://www.vistaprint.com/offers"
+        },
+        {
+          "saves": "10% off",
+          "action": "Claim military discount",
+          "who": "Active and former military",
+          "url": "https://www.vistaprint.com/military-discount"
+        },
+        {
+          "saves": "15% off",
+          "action": "Sign up for emails",
+          "who": "First order",
+          "url": "https://www.vistaprint.com/"
+        },
+        {
+          "saves": "Free delivery",
+          "action": "Get free delivery",
+          "who": "$100 or more",
+          "url": "https://www.vistaprint.com/offers"
+        }
+      ],
+      "reviews": [
+        {
+          "stars": 5,
+          "text": "Took 25% off cards, a banner and stickers.",
+          "author": "fernwoodbakes",
+          "on": "Dec 5"
+        },
+        {
+          "stars": 3,
+          "text": "The code replaced my sale price and my total went up. I took it off and kept the sale.",
+          "author": "printshop_leo",
+          "on": "Dec 4"
+        },
+        { "stars": 4, "text": "Took $30 off a $160 order.", "author": "nkechi_o", "on": "Dec 2" },
+        {
+          "stars": 4,
+          "text": "Worked on my first order once I signed in.",
+          "author": "ruth.anselm",
+          "on": "Nov 27"
+        },
+        {
+          "stars": 2,
+          "text": "The first order code didn’t work for me. I’d ordered before.",
+          "author": "halden.p",
+          "on": "Nov 25"
+        }
+      ]
+    },
+    "adidas.com": {
+      "name": "adidas",
+      "cart": { "label": "bag", "url": "https://www.adidas.com/us/cart" },
+      "codes": [
+        {
+          "code": "WINTER30",
+          "example": true,
+          "title": "30% off sale styles",
+          "amount": "30% off",
+          "timesUsed": 9400,
+          "status": "verified",
+          "on": "Dec 23",
+          "ends": "Dec 31",
+          "details": [
+            ["How it works", "Comes off the sale price"],
+            ["Doesn’t work on", "Limited releases"]
+          ]
+        },
+        {
+          "code": "ADICLUB20",
+          "example": true,
+          "title": "20% off for adiClub members",
+          "amount": "20% off",
+          "timesUsed": 7200,
+          "status": "verified",
+          "on": "Dec 22",
+          "limits": ["Members only"],
+          "needs": { "member": true },
+          "details": [
+            ["How often", "Once per member"],
+            ["Account", "Sign in before checkout"]
+          ]
+        },
+        {
+          "code": "STEP50",
+          "example": true,
+          "title": "$25 off $100, $50 off $175",
+          "amount": "Up to $50 off",
+          "timesUsed": 5600,
+          "status": "verified",
+          "on": "Dec 21",
+          "limits": ["$100+ orders"],
+          "needs": { "minimum": 10000 },
+          "ends": "Jan 4, 2027",
+          "details": [
+            ["Minimum", "Doesn’t include shipping or tax"],
+            ["Sale items", "Included"]
+          ]
+        },
+        {
+          "code": "HELLO15",
+          "example": true,
+          "title": "15% off for new customers",
+          "amount": "15% off",
+          "timesUsed": 4800,
+          "status": "verified",
+          "on": "Dec 21",
+          "limits": ["New customers only"],
+          "needs": { "newCustomer": true },
+          "details": [
+            ["Works on", "Your first order"],
+            ["Sale items", "Not included"]
+          ]
+        },
+        {
+          "code": "STRIDE20",
+          "example": true,
+          "title": "20% off running shoes",
+          "amount": "20% off",
+          "timesUsed": 3900,
+          "status": "verified",
+          "on": "Dec 19",
+          "limits": ["$80+ orders"],
+          "needs": { "minimum": 8000 },
+          "details": [
+            ["Doesn’t work on", "Adizero racing shoes"],
+            ["Minimum", "Only running shoes count"]
+          ]
+        },
+        {
+          "code": "PITCH15",
+          "example": true,
+          "title": "15% off soccer cleats and jerseys",
+          "amount": "15% off",
+          "timesUsed": 2700,
+          "status": "verified",
+          "on": "Dec 18",
+          "details": [
+            ["Doesn’t work on", "Customized jerseys"],
+            ["Sale items", "Included"]
+          ]
+        },
+        {
+          "code": "LOUNGE40",
+          "example": true,
+          "title": "40% off hoodies and sweatpants",
+          "amount": "40% off",
+          "timesUsed": 2200,
+          "status": "used",
+          "on": "Dec 20",
+          "details": [
+            ["Doesn’t work on", "Jackets and tracksuits"],
+            ["Sale items", "Not included"]
+          ]
+        },
+        {
+          "code": "MINI10",
+          "example": true,
+          "title": "$10 off kids’ shoes",
+          "amount": "$10 off",
+          "timesUsed": 1900,
+          "status": "verified",
+          "on": "Dec 17",
+          "limits": ["$50+ orders"],
+          "needs": { "minimum": 5000 },
+          "details": [
+            ["Works on", "Toddler to youth sizes"],
+            ["Minimum", "Only kids’ shoes count"]
+          ]
+        },
+        {
+          "code": "SHIPFREE50",
+          "example": true,
+          "title": "Free standard shipping",
+          "amount": "Free shipping",
+          "timesUsed": 1500,
+          "status": "verified",
+          "on": "Dec 20",
+          "limits": ["$50+ orders"],
+          "needs": { "minimum": 5000 },
+          "details": [
+            ["Doesn’t work on", "Express shipping"],
+            ["Minimum", "Counted after other discounts"]
+          ]
+        },
+        {
+          "code": "ORIGINAL10",
+          "example": true,
+          "title": "10% off Samba, Gazelle and Spezial",
           "amount": "10% off",
-          "note": "No conditions listed",
-          "lastUsed": "Last used mid-December"
+          "timesUsed": 1100,
+          "status": "verified",
+          "on": "Dec 15",
+          "details": [
+            ["Doesn’t work on", "Limited releases"],
+            ["Works on", "Adult and kids’ sizes"]
+          ]
         },
         {
-          "id": "vp-get50",
-          "code": "GET50",
-          "amount": "Up to 50% off",
-          "tags": ["Invitations and announcements"],
-          "lastUsed": "Reported not working Dec 1",
-          "notWorking": true
-        },
-        {
-          "id": "vp-perks15",
-          "code": "PERKS15",
-          "amount": "$15 off",
-          "tags": ["$65+ orders", "Members only"],
-          "lastUsed": "Reported not working Aug 27",
-          "notWorking": true
-        },
-        {
-          "id": "vp-listed-10",
-          "code": "BLACKFRIDAY",
-          "amount": "Amount not confirmed",
-          "note": "The last published terms ended Nov 20, 2025",
-          "lastUsed": "Last shopper report Dec 12"
+          "code": "INAPP15",
+          "example": true,
+          "title": "15% off in the adidas app",
+          "amount": "15% off",
+          "timesUsed": 860,
+          "status": "used",
+          "on": "Dec 22",
+          "details": [
+            ["How often", "Once per account"],
+            ["Account", "Sign in to the app first"]
+          ]
         }
       ],
-      "sales": [
+      "terms": ["One promo code per order", "adiClub is free to join"],
+      "deals": [
         {
-          "amount": "Up to 50% off",
-          "scope": "holiday cards",
-          "tags": ["No code needed"],
-          "url": "https://www.vistaprint.com/offers",
-          "action": "Shop sale"
+          "saves": "Up to 50% off",
+          "action": "Shop the End of Year Sale",
+          "who": "No code needed",
+          "url": "https://www.adidas.com/us/promotions"
         },
         {
-          "amount": "Free delivery",
-          "scope": "after your code",
-          "tags": ["$100+ orders"],
-          "url": "https://www.vistaprint.com/offers",
-          "action": "See terms"
+          "saves": "Free shipping",
+          "action": "Join adiClub",
+          "who": "Free to join",
+          "url": "https://www.adidas.com/us/adiclub"
         },
         {
-          "amount": "Military discount",
-          "tags": ["Active and former military"],
-          "url": "https://www.vistaprint.com/military-discount",
-          "action": "Who qualifies"
+          "saves": "15% off",
+          "action": "Sign up for emails",
+          "who": "Your next order",
+          "url": "https://www.adidas.com/us/promotions"
+        },
+        {
+          "saves": "$25 off",
+          "action": "Buy a $100 gift card",
+          "who": "Ends Dec 31",
+          "url": "https://www.adidas.com/us/promotions"
         }
       ],
-      "questions": [
+      "reviews": [
         {
-          "question": "Can I use two codes?",
-          "answer": "No. VistaPrint takes one code per order."
+          "stars": 5,
+          "text": "Took 30% off two hoodies in the sale.",
+          "author": "katya.sol",
+          "on": "Dec 22"
+        },
+        { "stars": 4, "text": "Took $25 off a $118 order.", "author": "mbali_k", "on": "Dec 20" },
+        {
+          "stars": 2,
+          "text": "My racing shoes weren’t included in the running code.",
+          "author": "oskar.v",
+          "on": "Dec 19"
         },
         {
-          "question": "Why was I charged for delivery?",
-          "answer": "Delivery is free from $100 after your code. A code can take you below that."
+          "stars": 5,
+          "text": "The member code worked as soon as I logged in.",
+          "author": "delphine.r",
+          "on": "Dec 18"
+        },
+        {
+          "stars": 4,
+          "text": "$10 came off two pairs for my son.",
+          "author": "tobias.g",
+          "on": "Dec 16"
+        },
+        {
+          "stars": 3,
+          "text": "Free shipping only started at $50, so I added socks.",
+          "author": "yun.seo",
+          "on": "Dec 15"
+        }
+      ]
+    },
+    "doordash.com": {
+      "name": "DoorDash",
+      "cart": { "label": "cart", "url": "https://www.doordash.com/", "opens": "DoorDash" },
+      "codes": [
+        {
+          "code": "HAIR10",
+          "title": "$10 off your order",
+          "amount": "$10 off",
+          "timesUsed": 6100,
+          "status": "verified",
+          "on": "Dec 16",
+          "limits": ["$40+ orders"],
+          "needs": { "minimum": 4000 },
+          "details": [
+            ["Works on", "Any restaurant or store"],
+            ["Doesn’t work on", "Alcohol"]
+          ]
+        },
+        {
+          "code": "PATRIANA40NEW",
+          "title": "40% off for new DoorDash customers",
+          "amount": "40% off",
+          "timesUsed": 4200,
+          "status": "verified",
+          "limits": ["New users only"],
+          "needs": { "newCustomer": true },
+          "details": [
+            ["Works on", "Any restaurant or store"],
+            ["How often", "Limited per customer"],
+            ["Doesn’t work on", "Alcohol"]
+          ]
+        },
+        {
+          "code": "MIDDAY7",
+          "example": true,
+          "title": "$7 off lunch orders",
+          "amount": "$7 off",
+          "timesUsed": 2400,
+          "status": "verified",
+          "on": "Dec 22",
+          "limits": ["$25+ orders"],
+          "needs": { "minimum": 2500 },
+          "details": [
+            ["When", "Monday to Friday, 11 AM to 2 PM"],
+            ["Doesn’t work on", "Alcohol"]
+          ]
+        },
+        {
+          "code": "PANTRY20",
+          "example": true,
+          "title": "20% off groceries",
+          "amount": "20% off",
+          "timesUsed": 1300,
+          "status": "verified",
+          "on": "Dec 19",
+          "limits": ["$50+ orders"],
+          "needs": { "minimum": 5000 },
+          "details": [
+            ["Maximum off", "$25"],
+            ["Doesn’t work on", "Alcohol"]
+          ]
+        },
+        {
+          "code": "PASS15",
+          "example": true,
+          "title": "15% off for DashPass members",
+          "amount": "15% off",
+          "timesUsed": 980,
+          "status": "verified",
+          "on": "Dec 21",
+          "limits": ["Members only"],
+          "needs": { "member": true },
+          "details": [
+            ["Maximum off", "$15"],
+            ["Doesn’t work on", "Alcohol"]
+          ]
+        },
+        {
+          "code": "YOURDP30",
+          "title": "30% off for select customers",
+          "amount": "30% off",
+          "timesUsed": 5,
+          "status": "verified",
+          "on": "Dec 20",
+          "limits": ["Select customers"],
+          "details": [
+            ["Who can use it", "Only some accounts. DoorDash doesn’t list which"],
+            ["How often", "Limited per customer"],
+            ["Doesn’t work on", "Alcohol"]
+          ]
+        }
+      ],
+      "terms": ["One promo code per order", "Minimums exclude taxes and fees"],
+      "deals": [
+        {
+          "saves": "$0 delivery fee",
+          "action": "Place your first order",
+          "who": "Other fees apply",
+          "url": "https://www.doordash.com/"
+        },
+        {
+          "saves": "30 days free",
+          "action": "Try DashPass",
+          "who": "Then $9.99 a month",
+          "url": "https://www.doordash.com/dashpass/"
+        },
+        {
+          "saves": "$4.99 a month",
+          "action": "Claim student DashPass",
+          "who": "Proof of enrollment needed",
+          "url": "https://help.doordash.com/en-us/consumers/article/dashpass-for-students"
+        }
+      ],
+      "reviews": [
+        {
+          "stars": 5,
+          "text": "Took $10 off a $43 dinner order.",
+          "author": "mateo.ruiz",
+          "on": "Dec 16"
+        },
+        {
+          "stars": 3,
+          "text": "The $40 minimum is before fees. I was $3 short.",
+          "author": "odalys_n",
+          "on": "Dec 14"
+        },
+        {
+          "stars": 2,
+          "text": "Nothing came off my wine. Alcohol is excluded.",
+          "author": "brennan.t",
+          "on": "Dec 13"
+        },
+        {
+          "stars": 5,
+          "text": "Paid no delivery fee on my first order.",
+          "author": "keisha.m",
+          "on": "Dec 11"
+        },
+        {
+          "stars": 2,
+          "text": "The 30% code said my account wasn’t eligible.",
+          "author": "aldo_v",
+          "on": "Dec 10"
         }
       ]
     },
@@ -380,127 +545,133 @@
       "cart": { "label": "basket", "url": "https://www.sephora.com/basket" },
       "codes": [
         {
-          "id": "GRK4DB3K",
           "code": "GRK4DB3K",
+          "title": "20% off foundation",
           "amount": "20% off",
-          "scope": "foundation, for members",
-          "proof": { "by": "user", "on": "Dec 22", "ago": "12h ago" },
-          "uses": "3.4K",
-          "headline": "20% off",
-          "condition": "On foundation",
-          "facts": [{ "kind": "who", "text": "Beauty Insider members only" }],
-          "trust": { "level": "good", "text": "Last reported working 12 hours ago" },
-          "terms": [
-            ["Members", "Free to join"],
-            ["Works on", "Liquid and powder foundation"],
-            ["Doesn’t work on", "Value sets, minis and sale items"],
-            ["Ends", "Dec 31"],
-            ["Not published", "Whether tinted moisturizer counts"]
-          ],
-          "results": [
-            {
-              "worked": true,
-              "cart": "Liquid foundation, signed in",
-              "outcome": "$48 to $38.40",
-              "by": "Shopper",
-              "when": "12 hours ago"
-            },
-            {
-              "worked": false,
-              "cart": "The same, signed out",
-              "outcome": "Not accepted",
-              "by": "Checkout test",
-              "when": "1 day ago"
-            },
-            {
-              "worked": false,
-              "cart": "Lipstick",
-              "outcome": "No change",
-              "by": "Shopper",
-              "when": "2 days ago"
-            }
-          ],
-          "ifRefused": "Sign in to Beauty Insider, then try it again. It only lowers foundation."
+          "timesUsed": 3400,
+          "status": "verified",
+          "on": "Dec 22",
+          "limits": ["Select members"],
+          "needs": { "member": true },
+          "details": [
+            ["Who can use it", "Only accounts Sephora picks"],
+            ["Account", "Sign in to Beauty Insider first"]
+          ]
         },
         {
-          "id": "GIFTNOW",
+          "code": "GLOW15",
+          "example": true,
+          "title": "15% off skincare",
+          "amount": "15% off",
+          "timesUsed": 2600,
+          "status": "verified",
+          "on": "Dec 20",
+          "limits": ["$50+ orders"],
+          "needs": { "minimum": 5000 },
+          "details": [
+            ["Doesn’t work on", "Skincare devices"],
+            ["Minimum", "Only skincare counts"]
+          ]
+        },
+        {
           "code": "GIFTNOW",
+          "title": "Free Same-Day or Fast Delivery",
           "amount": "Free shipping",
-          "scope": "for members",
-          "headline": "Free shipping",
-          "condition": "With Same-Day or Fast Delivery",
-          "facts": [
-            { "kind": "who", "text": "Beauty Insider members only" },
-            { "kind": "ends", "text": "Ends in 2 days" }
-          ],
-          "trust": { "level": "good", "text": "Last reported working 1 day ago" },
-          "terms": [
-            ["Members", "Free to join"],
-            ["Works on", "Same-Day and Fast Delivery"],
-            ["Doesn’t work on", "Standard shipping and store pickup"],
-            ["Ends", "In 2 days"],
-            ["Not published", "Which ZIP codes are covered"]
-          ],
-          "results": [
-            {
-              "worked": true,
-              "cart": "Same-Day Delivery",
-              "outcome": "$6.95 to free",
-              "by": "Shopper",
-              "when": "1 day ago"
-            },
-            {
-              "worked": false,
-              "cart": "Standard shipping",
-              "outcome": "Not accepted",
-              "by": "Checkout test",
-              "when": "2 days ago"
-            }
-          ],
-          "ifRefused": "Sign in, choose Same-Day or Fast Delivery, then enter it."
+          "timesUsed": 1800,
+          "status": "listed",
+          "on": "Dec 21",
+          "limits": ["Members only"],
+          "needs": { "member": true },
+          "details": [
+            ["Where", "Select areas"],
+            ["Doesn’t work on", "Standard shipping"],
+            ["Account", "Sign in to Beauty Insider first"]
+          ]
         },
         {
-          "id": "SAVESCENTS",
+          "code": "MINI5",
+          "example": true,
+          "title": "$5 off minis",
+          "amount": "$5 off",
+          "timesUsed": 1200,
+          "status": "verified",
+          "on": "Dec 18",
+          "limits": ["$25+ orders"],
+          "needs": { "minimum": 2500 },
+          "details": [
+            ["Doesn’t work on", "Value sets"],
+            ["Minimum", "Only minis count"]
+          ]
+        },
+        {
+          "code": "HELLOBI10",
+          "example": true,
+          "title": "10% off for new customers",
+          "amount": "10% off",
+          "timesUsed": 930,
+          "status": "verified",
+          "on": "Dec 17",
+          "limits": ["New customers only"],
+          "needs": { "newCustomer": true },
+          "details": [
+            ["Works on", "Your first order"],
+            ["Sale items", "Not included"]
+          ]
+        },
+        {
           "code": "SAVESCENTS",
+          "title": "20% off full-size fragrance",
           "amount": "20% off",
-          "scope": "full-size fragrance",
-          "headline": "20% off",
-          "condition": "On full-size perfume and cologne",
-          "facts": [{ "kind": "who", "text": "Beauty Insider members only" }],
-          "trust": { "level": "none", "text": "No reports in the last month" },
-          "terms": [
-            ["Members", "Free to join"],
-            ["Works on", "Full-size perfume and cologne"],
-            ["Doesn’t work on", "Travel sizes, gift sets and candles"],
-            ["Ends", "No date given"],
-            ["Not published", "Whether it’s still running"]
-          ],
-          "results": [
-            {
-              "worked": true,
-              "cart": "Full-size perfume",
-              "outcome": "$120 to $96",
-              "by": "Shopper",
-              "when": "5 weeks ago"
-            }
-          ],
-          "ifRefused": "Sign in to Beauty Insider, then try it again. If it’s refused twice, it has probably ended."
+          "timesUsed": 85,
+          "status": "listed",
+          "on": "Dec 22",
+          "limits": ["Members only"],
+          "needs": { "member": true },
+          "details": [
+            ["Other offers", "May be refused if you already have a better one"],
+            ["Account", "Sign in to Beauty Insider first"]
+          ]
         }
       ],
-      "moreCodes": [],
-      "sales": [
+      "terms": ["One promo code per order", "Beauty Insider is free to join"],
+      "deals": [
         {
-          "amount": "Up to 50% off",
-          "scope": "sale items",
-          "tags": ["No code needed"],
-          "url": "https://www.sephora.com/",
-          "action": "Shop sale"
+          "saves": "Free shipping",
+          "action": "Join Beauty Insider",
+          "who": "Free to join",
+          "url": "https://www.sephora.com/profile/BeautyInsider"
         },
         {
-          "amount": "Free shipping",
-          "tags": ["Beauty Insider members only"],
-          "url": "https://www.sephora.com/",
-          "action": "Join free"
+          "saves": "Free gift",
+          "action": "Claim your birthday gift",
+          "who": "Members",
+          "url": "https://www.sephora.com/profile/BeautyInsider"
+        }
+      ],
+      "reviews": [
+        {
+          "stars": 5,
+          "text": "Took 20% off my foundation. I had to sign in first.",
+          "author": "isolde.m",
+          "on": "Dec 22"
+        },
+        {
+          "stars": 2,
+          "text": "It said my account wasn’t eligible for the foundation code.",
+          "author": "teagan_w",
+          "on": "Dec 20"
+        },
+        {
+          "stars": 4,
+          "text": "Only the foundation was discounted, not the rest of my basket.",
+          "author": "yaz.k",
+          "on": "Dec 19"
+        },
+        {
+          "stars": 2,
+          "text": "Tried the fragrance code on a travel size. It’s for full sizes only.",
+          "author": "marcusdvl",
+          "on": "Dec 18"
         }
       ]
     },
@@ -509,230 +680,354 @@
       "cart": { "label": "cart", "url": "https://www.crocs.com/cart" },
       "codes": [
         {
-          "id": "COZY20",
-          "code": "COZY20",
-          "amount": "20% off",
-          "scope": "full-price styles",
-          "proof": { "by": "shopper", "on": "Dec 16", "ago": "2h ago" },
-          "uses": "1.6K",
-          "headline": "20% off",
-          "condition": "On full-price styles",
-          "facts": [{ "kind": "not", "text": "Not clearance or limited editions" }],
-          "trust": { "level": "good", "text": "Last reported working 2 hours ago" },
-          "terms": [
-            ["Works on", "Full-price styles and Jibbitz charms"],
-            ["Doesn’t work on", "Clearance, limited editions and gift cards"],
-            ["Ends", "Jan 4"],
-            ["Not published", "Whether it adds to a sale price"]
-          ],
-          "results": [
-            {
-              "worked": true,
-              "cart": "Full-price clogs",
-              "outcome": "$60 to $48",
-              "by": "Shopper",
-              "when": "2 hours ago"
-            },
-            {
-              "worked": false,
-              "cart": "Clearance sandals",
-              "outcome": "No change",
-              "by": "Checkout test",
-              "when": "1 day ago"
-            }
-          ],
-          "ifRefused": "It skips clearance. If your order is $100 or more, try SUNNYDEAL20.",
-          "tryNext": { "id": "SUNNYDEAL20", "code": "SUNNYDEAL20" }
-        },
-        {
-          "id": "SUNNYDEAL20",
           "code": "SUNNYDEAL20",
+          "title": "$20 off storewide",
           "amount": "$20 off",
-          "scope": "orders of $100+",
-          "minimum": "$100",
-          "proof": { "by": "shopper", "on": "Dec 18", "ago": "1h ago" },
-          "uses": "5.0K",
-          "headline": "$20 off",
-          "condition": "On orders of $100 or more",
-          "facts": [{ "kind": "not", "text": "Not gift cards or limited editions" }],
-          "trust": { "level": "good", "text": "Last reported working 1 hour ago" },
-          "terms": [
-            ["Works on", "Clogs, sandals, kids’ styles and Jibbitz charms"],
-            ["Doesn’t work on", "Gift cards and limited editions"],
-            ["Ends", "Dec 31"],
-            ["Not published", "Whether sale items count toward $100"]
-          ],
-          "results": [
-            {
-              "worked": true,
-              "cart": "A $112 order",
-              "outcome": "$112 to $92",
-              "by": "Shopper",
-              "when": "1 hour ago"
-            },
-            {
-              "worked": true,
-              "cart": "A $104 order",
-              "outcome": "$104 to $84",
-              "by": "Checkout test",
-              "when": "1 day ago"
-            },
-            {
-              "worked": false,
-              "cart": "An $89 order",
-              "outcome": "Not accepted",
-              "by": "Shopper",
-              "when": "1 day ago"
-            }
-          ],
-          "ifRefused": "Check that you’re at $100 without gift cards. From $75, try VISA15.",
-          "tryNext": { "id": "VISA15", "code": "VISA15" }
+          "timesUsed": 5000,
+          "status": "verified",
+          "on": "Dec 18",
+          "limits": ["$100+ orders"],
+          "needs": { "minimum": 10000 },
+          "details": [
+            ["Sale items", "May not count toward $100"],
+            ["Jibbitz charms", "Included"],
+            ["Doesn’t work on", "Gift cards"]
+          ]
         },
         {
-          "id": "VISA15",
           "code": "VISA15",
+          "title": "$15 off storewide",
           "amount": "$15 off",
-          "scope": "orders of $75+",
-          "minimum": "$75",
-          "proof": { "by": "shopper", "on": "Dec 21" },
-          "headline": "$15 off",
-          "condition": "On orders of $75 or more",
-          "facts": [{ "kind": "not", "text": "Not gift cards or limited editions" }],
-          "trust": { "level": "good", "text": "Last reported working 3 days ago" },
-          "terms": [
-            ["Works on", "Clogs, sandals and kids’ styles"],
-            ["Doesn’t work on", "Gift cards and limited editions"],
-            ["Ends", "No date given"],
-            ["Not published", "Whether you have to pay with a Visa"]
-          ],
-          "results": [
-            {
-              "worked": true,
-              "cart": "An $80 order",
-              "outcome": "$80 to $65",
-              "by": "Shopper",
-              "when": "3 days ago"
-            },
-            {
-              "worked": false,
-              "cart": "A $70 order",
-              "outcome": "Not accepted",
-              "by": "Checkout test",
-              "when": "4 days ago"
-            }
-          ],
-          "ifRefused": "You may have to pay with a Visa. If your items are full price, try COZY20.",
-          "tryNext": { "id": "COZY20", "code": "COZY20" }
+          "timesUsed": 2900,
+          "status": "verified",
+          "on": "Dec 21",
+          "limits": ["$75+ orders"],
+          "needs": { "minimum": 7500 },
+          "details": [
+            ["Sale items", "May not count toward $75"],
+            ["Payment", "You may need a Visa card"],
+            ["Doesn’t work on", "Gift cards"]
+          ]
+        },
+        {
+          "code": "CLUB10",
+          "example": true,
+          "title": "$10 off for Crocs Club members",
+          "amount": "$10 off",
+          "timesUsed": 2100,
+          "status": "verified",
+          "on": "Dec 19",
+          "limits": ["$60+ orders", "Members only"],
+          "needs": { "minimum": 6000, "member": true },
+          "details": [
+            ["How often", "Once per member"],
+            ["Account", "Sign in before checkout"]
+          ]
+        },
+        {
+          "code": "COZY20",
+          "title": "20% off full-price styles",
+          "amount": "20% off",
+          "timesUsed": 1600,
+          "status": "verified",
+          "on": "Dec 16",
+          "details": [
+            ["In a mixed cart", "Only full-price styles get 20% off"],
+            ["Doesn’t work on", "Gift cards"]
+          ]
+        },
+        {
+          "code": "NEWSTEP15",
+          "example": true,
+          "title": "15% off for new customers",
+          "amount": "15% off",
+          "timesUsed": 1400,
+          "status": "verified",
+          "on": "Dec 18",
+          "limits": ["New customers only"],
+          "needs": { "newCustomer": true },
+          "details": [
+            ["Works on", "Your first order"],
+            ["Sale items", "Not included"]
+          ]
+        },
+        {
+          "code": "CHARM5",
+          "example": true,
+          "title": "$5 off Jibbitz charms",
+          "amount": "$5 off",
+          "timesUsed": 1100,
+          "status": "verified",
+          "on": "Dec 20",
+          "limits": ["$20+ orders"],
+          "needs": { "minimum": 2000 },
+          "details": [
+            ["Doesn’t work on", "Packs already on sale"],
+            ["Minimum", "Only Jibbitz charms count"]
+          ]
+        },
+        {
+          "code": "TINY15",
+          "example": true,
+          "title": "15% off kids’ styles",
+          "amount": "15% off",
+          "timesUsed": 740,
+          "status": "verified",
+          "on": "Dec 17",
+          "details": [
+            ["Works on", "Toddler and kids’ sizes"],
+            ["Sale items", "Included"]
+          ]
         }
       ],
-      "moreCodes": [],
-      "sales": [
+      "terms": ["Most codes can’t be combined", "Minimums exclude shipping"],
+      "deals": [
         {
-          "amount": "Up to 50% off",
-          "scope": "sale styles",
-          "tags": ["No code needed"],
-          "url": "https://www.crocs.com/",
-          "action": "Shop sale"
+          "saves": "$30 off $100",
+          "action": "Shop winter favorites",
+          "who": "Comes off in your cart",
+          "url": "https://www.crocs.com/"
         },
         {
-          "amount": "Free shipping",
-          "tags": ["$55+ orders"],
-          "url": "https://www.crocs.com/",
-          "action": "See terms"
+          "saves": "15% off",
+          "action": "Join Crocs Club",
+          "who": "Your next order",
+          "url": "https://www.crocs.com/Crocs-Club"
+        },
+        {
+          "saves": "15% off",
+          "action": "Claim military discount",
+          "who": "Select styles",
+          "url": "https://www.crocs.com/military.html"
+        }
+      ],
+      "reviews": [
+        {
+          "stars": 4,
+          "text": "The $15 code went through on an $81 order.",
+          "author": "paolo.reyes",
+          "on": "Dec 21"
+        },
+        {
+          "stars": 3,
+          "text": "The $15 code needs $75 before shipping. I was $4 short.",
+          "author": "dunya.k",
+          "on": "Dec 19"
+        },
+        {
+          "stars": 5,
+          "text": "Added a pack of Jibbitz to reach $100 and got $20 off.",
+          "author": "sixtoes",
+          "on": "Dec 18"
+        },
+        {
+          "stars": 5,
+          "text": "Took 20% off two full-price pairs.",
+          "author": "clogmom_tx",
+          "on": "Dec 16"
+        },
+        {
+          "stars": 2,
+          "text": "My clogs were on sale already and the code didn’t change the total.",
+          "author": "hanne_b",
+          "on": "Dec 15"
+        }
+      ]
+    },
+    "nike.com": {
+      "name": "Nike",
+      "cart": { "label": "bag", "url": "https://www.nike.com/cart" },
+      "codes": [
+        {
+          "code": "FINISH",
+          "title": "25% off styles labeled “Extra 25% off”",
+          "amount": "25% off",
+          "timesUsed": 8200,
+          "status": "verified",
+          "on": "Dec 15",
+          "details": [
+            ["The label", "Under the price"],
+            ["Sale items", "Included if labeled"],
+            ["Doesn’t work on", "Styles marked “excluded from site promotions”"]
+          ]
+        },
+        {
+          "code": "CREW20",
+          "example": true,
+          "title": "20% off for Nike members",
+          "amount": "20% off",
+          "timesUsed": 5900,
+          "status": "verified",
+          "on": "Dec 22",
+          "limits": ["Members only"],
+          "needs": { "member": true },
+          "details": [
+            ["How often", "Once per member"],
+            ["Account", "Sign in before checkout"]
+          ]
+        },
+        {
+          "code": "MILES25",
+          "example": true,
+          "title": "$25 off running shoes",
+          "amount": "$25 off",
+          "timesUsed": 3600,
+          "status": "verified",
+          "on": "Dec 21",
+          "limits": ["$125+ orders"],
+          "needs": { "minimum": 12500 },
+          "details": [
+            ["Doesn’t work on", "Vaporfly and Alphafly"],
+            ["Minimum", "Only running shoes count"]
+          ]
+        },
+        {
+          "code": "STARTER15",
+          "example": true,
+          "title": "15% off for new customers",
+          "amount": "15% off",
+          "timesUsed": 2800,
+          "status": "verified",
+          "on": "Dec 19",
+          "limits": ["New customers only"],
+          "needs": { "newCustomer": true },
+          "details": [
+            ["Works on", "Your first order"],
+            ["Sale items", "Not included"]
+          ]
+        },
+        {
+          "code": "FLEECE20",
+          "example": true,
+          "title": "20% off jackets and fleece",
+          "amount": "20% off",
+          "timesUsed": 2200,
+          "status": "verified",
+          "on": "Dec 20",
+          "ends": "Dec 31",
+          "details": [
+            ["Doesn’t work on", "Team jackets"],
+            ["Sale items", "Included"]
+          ]
+        },
+        {
+          "code": "LITTLE10",
+          "example": true,
+          "title": "10% off kids’ shoes",
+          "amount": "10% off",
+          "timesUsed": 1300,
+          "status": "verified",
+          "on": "Dec 18",
+          "details": [
+            ["Works on", "Sizes up to 7Y"],
+            ["Sale items", "Included"]
+          ]
+        }
+      ],
+      "terms": ["One percent-off code per order", "New releases excluded"],
+      "deals": [
+        {
+          "saves": "Free shipping",
+          "action": "Join Nike for free",
+          "who": "$50 or more",
+          "url": "https://www.nike.com/membership"
+        },
+        {
+          "saves": "10% off",
+          "action": "Claim student discount",
+          "who": "Most items",
+          "url": "https://www.nike.com/promo-code"
+        },
+        {
+          "saves": "10% off",
+          "action": "Claim military discount",
+          "who": "Most items",
+          "url": "https://www.nike.com/promo-code"
+        }
+      ],
+      "reviews": [
+        {
+          "stars": 5,
+          "text": "Took 25% off a pair of Pegasus that were already marked down.",
+          "author": "tamsin_runs",
+          "on": "Dec 15"
+        },
+        {
+          "stars": 4,
+          "text": "Worked on one of my two pairs. The other didn’t have the label.",
+          "author": "okaforj88",
+          "on": "Dec 14"
+        },
+        {
+          "stars": 2,
+          "text": "My Jordans were excluded, so nothing came off.",
+          "author": "dre_kicks",
+          "on": "Dec 14"
+        },
+        {
+          "stars": 5,
+          "text": "My $110 jacket came to $82.50.",
+          "author": "mirela.v",
+          "on": "Dec 13"
+        },
+        {
+          "stars": 4,
+          "text": "It came off in my bag, before I paid.",
+          "author": "lou.tan",
+          "on": "Dec 13"
         }
       ]
     },
     "apple.com": {
       "name": "Apple",
       "codes": [],
-      "moreCodes": [],
-      "sales": [
+      "terms": ["Apple rarely offers promo codes"],
+      "deals": [
         {
-          "amount": "Up to 15% off",
-          "scope": "Certified Refurbished",
-          "tags": ["No code needed"],
-          "url": "https://www.apple.com/shop/refurbished",
-          "action": "Shop now"
+          "saves": "Up to 15% off",
+          "action": "Shop refurbished",
+          "who": "Certified by Apple",
+          "url": "https://www.apple.com/shop/refurbished"
         },
         {
-          "amount": "Trade-in credit",
-          "scope": "toward a new device",
-          "tags": ["No code needed"],
-          "url": "https://www.apple.com/shop/trade-in",
-          "action": "Get estimate"
+          "saves": "Credit",
+          "action": "Trade in a device",
+          "who": "Toward a new one",
+          "url": "https://www.apple.com/shop/trade-in"
         },
         {
-          "amount": "Education pricing",
-          "scope": "select products",
-          "tags": ["Students and school staff only"],
-          "url": "https://www.apple.com/shop/browse/open/salespolicies/edu",
-          "action": "Who qualifies"
+          "saves": "Lower prices",
+          "action": "Claim education pricing",
+          "who": "Students and school staff",
+          "url": "https://www.apple.com/shop/browse/open/salespolicies/edu"
         },
         {
-          "amount": "10% off",
-          "tags": ["Military and veterans only"],
-          "url": "https://www.apple.com/shop/browse/home/veterans_military",
-          "action": "Who qualifies"
+          "saves": "10% off",
+          "action": "Claim military discount",
+          "who": "Military and veterans",
+          "url": "https://www.apple.com/shop/browse/home/veterans_military"
         }
       ],
-      "tried": [
+      "reviews": [
         {
-          "worked": false,
-          "cart": "AirPods Pro",
-          "outcome": "Not accepted",
-          "by": "Checkout test",
-          "when": "2 hours ago"
+          "stars": 5,
+          "text": "My refurbished MacBook Air was $150 less than a new one.",
+          "author": "benoit_l",
+          "on": "Dec 19"
         },
         {
-          "worked": false,
-          "cart": "A MacBook Air",
-          "outcome": "Not accepted",
-          "by": "Shopper",
-          "when": "1 day ago"
+          "stars": 4,
+          "text": "Education pricing took $100 off my laptop.",
+          "author": "grad_priya",
+          "on": "Dec 12"
         },
         {
-          "worked": false,
-          "cart": "An iPad case",
-          "outcome": "Not accepted",
-          "by": "Checkout test",
-          "when": "4 days ago"
+          "stars": 4,
+          "text": "Traded in my old iPhone toward a new one.",
+          "author": "wes.tharp",
+          "on": "Dec 10"
         }
       ]
     }
-  },
-  "comparison": {
-    "store": "vistaprint.com",
-    "offers": [
-      {
-        "code": "NEW20",
-        "benefit": { "kind": "percent", "pct": 20, "cap": 10000 },
-        "rules": [{ "k": "firstOrder" }]
-      },
-      {
-        "code": "AFFBMSM",
-        "benefit": {
-          "kind": "byItems",
-          "steps": [
-            { "items": 1, "pct": 15 },
-            { "items": 2, "pct": 20 },
-            { "items": 3, "pct": 25 }
-          ],
-          "cap": 10000
-        },
-        "rules": []
-      },
-      {
-        "code": "SAVEBIG",
-        "benefit": {
-          "kind": "bySpend",
-          "steps": [
-            { "spend": 10000, "off": 1500 },
-            { "spend": 15000, "off": 3000 },
-            { "spend": 25000, "off": 5500 }
-          ]
-        },
-        "rules": [{ "k": "minSpend", "cents": 10000 }]
-      }
-    ]
   }
 }
