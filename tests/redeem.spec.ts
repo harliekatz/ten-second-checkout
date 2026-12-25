@@ -68,3 +68,72 @@ test('asks if the code worked once it’s copied, and takes an answer back', asy
   await nike.getByRole('button', { name: /^Undo/ }).click();
   await expect(nike.getByText('Did the code work?')).toBeVisible();
 });
+
+for (const width of [402, 360, 320])
+  test(`on a ${width}px touch screen, the words under a code are part of its button`, async ({
+    page,
+    context,
+    isMobile,
+  }) => {
+    test.skip(!isMobile, 'Only touch screens always show the words');
+    await page.setViewportSize({ width, height: 812 });
+    /** Inside the card, over nothing else that can be pressed. */
+    const isClear = () =>
+      page.locator('.code-tip').evaluate((tip) => {
+        const box = tip.closest('.code-card')!;
+        const a = tip.getBoundingClientRect();
+        const c = box.getBoundingClientRect();
+        const covered = [...box.querySelectorAll('.card-foot button, .did-it-work > span')].some(
+          (e) => {
+            const b = e.getBoundingClientRect();
+            return a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+          },
+        );
+        const inside = a.left >= c.left && a.right <= c.right && a.bottom <= c.bottom;
+        return getComputedStyle(tip).opacity === '1' && inside && !covered;
+      });
+    for (const store of ['vistaprint.com', 'doordash.com']) {
+      await page.goto(`/store/${store}`);
+      await page
+        .getByRole('button', { name: /^Show code/ })
+        .first()
+        .tap();
+      await page.waitForTimeout(550);
+      await expect.poll(isClear).toBe(true);
+      const code = await page.locator('.code-text').innerText();
+      const words = (await page.locator('.code-tip').boundingBox())!;
+      const opened = context.waitForEvent('page');
+      await page.touchscreen.tap(words.x + words.width / 2, words.y + words.height / 2);
+      await (await opened).close();
+      expect(context.pages()).toHaveLength(1);
+      await expect(page.getByRole('button', { name: /^Hide details/ })).toHaveCount(0);
+      expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(code.trim());
+
+      // The browser holds the store's tab back, so the words stay and say what to do.
+      await page.evaluate(() => sessionStorage.clear());
+      await page.reload();
+      await page.evaluate(() => {
+        window.open = () => null;
+      });
+      await page
+        .getByRole('button', { name: /^Show code/ })
+        .first()
+        .tap();
+      await page.waitForTimeout(550);
+      await page.locator('.code-link').first().tap();
+      await expect(page.locator('.code-tip')).toContainText('Press again to open');
+      await expect.poll(isClear).toBe(true);
+    }
+  });
+
+test('the homepage only offers to share a tab where that’s possible', async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto('/');
+  await expect(page.locator('main')).toContainText(
+    isMobile
+      ? 'Upload a screenshot of your cart. We recommend'
+      : 'Share your cart’s tab or upload a screenshot. We recommend',
+  );
+});

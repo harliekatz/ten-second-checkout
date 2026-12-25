@@ -8,6 +8,7 @@ import { Scan } from '@phosphor-icons/react/dist/csr/Scan';
 import { SealCheck } from '@phosphor-icons/react/dist/csr/SealCheck';
 import { Tag } from '@phosphor-icons/react/dist/csr/Tag';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { canCaptureTab } from '@/cart/captureTab';
 import { UploadAnyCart } from '@/cart/UploadCart';
 import { IconList, type IconPoint } from '@/components/IconList';
 import { AddToChrome, Footer, Header } from '@/components/Layout';
@@ -197,7 +198,7 @@ const ExtensionAndCart = () => (
     <Feature
       id="scan-cart"
       title="Scan your cart for personalized codes"
-      lead="Share your cart’s tab or upload a screenshot. We recommend the code that saves you the most on what’s in it."
+      lead={`${canCaptureTab ? 'Share your cart’s tab or upload a screenshot' : 'Upload a screenshot of your cart'}. We recommend the code that saves you the most on what’s in it.`}
       points={CART_POINTS}
     >
       <UploadAnyCart className="btn">

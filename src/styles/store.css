@@ -2119,3 +2119,34 @@
     white-space: normal;
   }
 }
+/* A touch screen always shows what the button does, and the words look like something to press, so they're part of the button. */
+@media (hover: none) {
+  .code-link:is([data-new], [data-now], [data-held]) .code-tip {
+    pointer-events: auto;
+  }
+}
+/* See details moves out of the words' way. They get a line of their own where both don't fit, or when they stay because the browser held the store's tab back. */
+@media (hover: none) {
+  @container offers (max-width: 659px) {
+    .code-link[data-new] ~ .card-foot [data-see] {
+      margin-inline: 0 auto;
+    }
+  }
+}
+@media (hover: none) {
+  @container offers (max-width: 319px) {
+    .code-link[data-new] ~ .card-foot {
+      margin-top: 46px;
+    }
+  }
+}
+@container offers (max-width: 659px) {
+  .code-link[data-held] ~ .card-foot {
+    margin-top: 46px;
+  }
+}
+@container offers (max-width: 319px) {
+  .code-link[data-held] .code-tip {
+    font-size: 0.8125rem;
+  }
+}
