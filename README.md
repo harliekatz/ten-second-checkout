@@ -1,57 +1,94 @@
-# SimplyCodes: The Ten-Second Checkout Moment
+# SimplyCodes | The Ten-Second Checkout Moment
 
 Harlie Katz, December 2026
 
-A shopper is at checkout, sees "Do you have a promo code?" and searches for one. SimplyCodes has about ten seconds to show them a code that works for their order and get them back to their cart.
-
-My objective was to increase conversion and shopper trust by reducing the uncertainty and effort between search and checkout.
-
-### [Live prototype](https://simplycodes-harliekatz.netlify.app) &nbsp;·&nbsp; [Executive memo](docs/executive-memo.pdf) &nbsp;·&nbsp; [Measurement dashboard](https://simplycodes-harliekatz-dashboard.netlify.app) &nbsp;·&nbsp; [Supporting research](#supporting-research)
+### [Live prototype](https://simplycodes-harliekatz.netlify.app) &nbsp;·&nbsp; [Memo (PDF)](docs/executive-memo.pdf) &nbsp;·&nbsp; [Measurement dashboard](https://simplycodes-harliekatz-dashboard.netlify.app) &nbsp;·&nbsp; [Supporting research](#supporting-research)
 
 [![The redesigned VistaPrint page on desktop and phone](docs/images/preview.png)](https://simplycodes-harliekatz.netlify.app/store/vistaprint.com)
 
-This is an independent prototype, not an official SimplyCodes product. Some of its codes and results are [illustrative](#data-sources-and-prototype-limitations), and the dashboard uses sample data.
+This is an independent prototype, not an official SimplyCodes product. [Some codes and results are illustrative](#explore-the-prototype).
+
+## Objective
+
+**Increase conversion and shopper trust by reducing the uncertainty and effort between search and checkout.**
+
+## Research approach
+
+I evaluated the desktop and mobile journeys, tested codes in merchant carts, and compared SimplyCodes with five other coupon sites to identify friction (anything that reduces shopper trust or inhibits conversion).
+
+## Current customer journey
+
+![Cart, search, SimplyCodes, then "Show Code", which opens a window and a new tab. The shopper either navigates back to the original cart, or lands on the store's home page and navigates to the cart from there.](docs/images/current-journey.png)
+
+## Friction points and solutions
+
+I prioritized these by their potential impact on trust and conversion. I left out the browser extension, product discovery, and how codes are verified because they fall outside the ten seconds before checkout.
+
+| Friction point                 | What I found                                                                      | Potential impact                                                  | Solution                                                                                                                                                                   |
+| ------------------------------ | --------------------------------------------------------------------------------- | ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **1. Unclear eligibility**     | Verified codes may be limited to specific criteria, which were often unclear.     | Weakens the credibility of SimplyCodes and its other codes.       | Show eligibility requirements alongside each discount, let shoppers flag missing restrictions, and offer optional filters and cart sharing to personalize recommendations. |
+| **2. Information overload**    | Much of the page competes with or does not contribute to the shopper's objective. | Dilutes the information that matters and causes decision fatigue. | Simplify the page and organize it around choosing and redeeming a code, so key information is immediately apparent.                                                        |
+| **3. Disrupted checkout flow** | Redemption introduced additional tabs, none of which opened the cart.             | Disorientation and potential abandonment.                         | Copy the code and open the cart with one click (using SimplyCodes' affiliate link), so shoppers return directly to checkout.                                               |
+
+## Redesigned customer journey
+
+![Cart, search, SimplyCodes, then "Copy & Open Cart", which copies the code and opens the cart in one click. The shopper pastes the code in the cart.](docs/images/redesigned-journey.png)
 
 ## Explore the prototype
 
-| Store                                                                             | What to look for                                             | Codes                                                            |
-| --------------------------------------------------------------------------------- | ------------------------------------------------------------ | ---------------------------------------------------------------- |
-| [**VistaPrint**](https://simplycodes-harliekatz.netlify.app/store/vistaprint.com) | Each discount tier, with its minimum and who qualifies       | All 7 are sourced                                                |
-| [**Nike**](https://simplycodes-harliekatz.netlify.app/store/nike.com)             | Show the code, then copy it and open Nike's bag in one press | `FINISH`, the top pick, is sourced. The other 5 are illustrative |
-| [**Apple**](https://simplycodes-harliekatz.netlify.app/store/apple.com)           | What the page does when a store has no working codes         | None. Its other offers are sourced                               |
+- [**VistaPrint**](https://simplycodes-harliekatz.netlify.app/store/vistaprint.com): each discount tier with its minimum and who qualifies. All 7 codes are sourced.
+- [**Nike**](https://simplycodes-harliekatz.netlify.app/store/nike.com): show the code, then copy it and open the bag in one click. The top pick, `FINISH`, is sourced. The other 5 codes are illustrative.
+- [**Apple**](https://simplycodes-harliekatz.netlify.app/store/apple.com): what the page does when a store has no working codes. Its other offers are sourced.
 
-Reviews, star ratings and nearly all usage counts are illustrative.
+These are easy to miss:
 
-A few things are easy to miss:
+- [**Cart sharing**](https://simplycodes-harliekatz.netlify.app/store/vistaprint.com?sample=both): a sample VistaPrint cart, which takes a few seconds to read. The codes are then ranked by what they save.
+- [**A cart that's better off without a code**](https://simplycodes-harliekatz.netlify.app/store/vistaprint.com?sample=mug): every code would raise this total, so the page says to keep the sale price.
+- [**Eligibility filters**](https://simplycodes-harliekatz.netlify.app/store/doordash.com): on DoorDash, answer "No" to New customer, and the 40% code for new customers disappears.
+- [**A code that didn't work**](https://simplycodes-harliekatz.netlify.app/store/nike.com): copy a code, come back and answer "No". You can suggest the restriction it was missing.
+- [**A browser that blocks copying**](https://simplycodes-harliekatz.netlify.app/store/nike.com?noclip): show a code and press it. Nothing opens, and the code is selected so you can copy it yourself.
 
-- [**Upload a cart.**](https://simplycodes-harliekatz.netlify.app/store/vistaprint.com?sample=both) This opens VistaPrint with a sample cart, which takes a few seconds to read. The codes are then ranked by what they save on it.
-- [**A cart that's better off without a code.**](https://simplycodes-harliekatz.netlify.app/store/vistaprint.com?sample=mug) Every VistaPrint code would raise this total, so the page says to keep the sale price.
-- [**Filter by eligibility.**](https://simplycodes-harliekatz.netlify.app/store/doordash.com) On DoorDash, answer "No" to New customer and the 40% code for new customers disappears.
-- [**Report a code that didn't work.**](https://simplycodes-harliekatz.netlify.app/store/nike.com) Copy a code, come back and answer "No". You can suggest the label it was missing.
-- [**A browser that blocks copying.**](https://simplycodes-harliekatz.netlify.app/store/nike.com?noclip) Show a code and press it. Nothing opens, and the code is selected so you can copy it yourself.
+**What's simulated:** 26 of the 43 codes, reviews, star ratings and nearly all usage counts. Reports on codes stay in the browser, so no team receives them. Store links are plain, not affiliate links. Whether an affiliate link can open each store's cart and still earn commission hasn't been verified.
+
+## Metrics
+
+**Primary: Successful checkout rate** is the percentage of search visitors who complete a purchase after landing on a store page with a verified code. I expect both redesigns to increase it compared with SimplyCodes' current website. Measuring it depends on attributing each order to the version the shopper saw, using an ID in the affiliate link.
+
+**Supporting metrics**
+
+- **Time to cart:** time from landing on the page to opening the cart. Should decrease as uncertainty is reduced.
+- **Repeat copying:** percentage of shoppers who copy more than one code. Should decrease, although fewer copies could also indicate abandonment.
+- **Reported success:** percentage of reports that say the code worked. Serves as a guardrail.
+  - **Reporting rate:** percentage of shoppers who copy a code and report back. Indicates how representative those reports are, since voluntary feedback is subject to response bias.
+
+## Measurement dashboard
+
+I developed a [dashboard](https://simplycodes-harliekatz-dashboard.netlify.app) to compare SimplyCodes' current website with my two redesigns on purchases, speed, and codes copied. It uses sample data to model the live experiment and will display my study's results.
+
+**What I would track:** version seen, codes copied, timestamps, shopper responses, orders, and commission.
+
+## Experiment design
+
+![A. Control, SimplyCodes' current website. B. Minimum viable redesign, the current design, only addressing the friction points. C. Full redesign, the same solutions in a new design, with filters and cart sharing to personalize codes.](docs/images/three-versions.png)
+
+**Usability study.** I [designed a study](https://short-shopping-study.netlify.app/?practice) in which participants make simulated purchases with all three versions in counterbalanced order. I will measure whether they choose the right code first, decision time, and preference. The study opened December 25, 2026, and is in progress.
+
+**Live experiment.** I would randomly assign search visitors to the same three versions. Comparing A with B isolates the effect of addressing the friction points. Comparing B with C tests the new design and added features together.
+
+## Guardrails and launch decision
+
+**Guardrails.** Commission per visitor and reported redemption success must remain within predefined acceptable limits. I would monitor feedback response rates alongside reported success.
+
+**Launch.** I would launch the redesign with the higher successful checkout rate, provided it exceeds the current website by a predefined margin and both guardrails stay within their limits.
+
+**Failure.** If neither redesign delivers a meaningful improvement with sufficient evidence, I would retain the current experience and use shopper feedback to reassess my approach. Inconclusive results would warrant further testing.
 
 ## Supporting research
 
-- [**Current vs. Redesigned Customer Journey**](docs/customer-journey.pdf): the two journeys side by side, from the homepage to a code that doesn't help
-- [**Competitive Analysis**](docs/competitive-analysis.pdf): SimplyCodes and five other coupon sites
-- [**Usability Study**](https://short-shopping-study.netlify.app/?practice): a practice version for reviewers, and the [study plan](docs/usability-study-plan.md). The study opened December 25, 2026, and is in progress. It tests whether shoppers choose the right code first, not conversion or revenue
-- [**Measurement Dashboard**](https://simplycodes-harliekatz-dashboard.netlify.app): how I would compare the current website with my two redesigns
-
-## Product decisions
-
-I focused on three friction points. The [memo](docs/executive-memo.pdf) has the full reasoning.
-
-1. **Transparency and eligibility.** Verified codes were often limited to certain shoppers or orders without saying so clearly. I put those requirements next to the discount and let shoppers flag a missing one.
-2. **Information hierarchy and clarity.** Much of the page competed with the codes. I organized it around choosing and redeeming one, and moved the rest under "See details" or further down.
-3. **Checkout continuity and redemption.** Showing a code opened extra tabs, and none of them was the cart. Now one press copies the code and opens the cart.
-
-## What's real and what isn't
-
-**Working:** search, filters, copying a code, opening the store's cart, and reading a cart from a picture to rank the codes for it.
-
-**Simulated:** 26 of the 43 codes, reviews, star ratings, nearly all usage counts, the checkout on the homepage's phone, the receipts on the About page and the dashboard's sample data. Reports on codes stay in the browser, so no team receives them.
-
-**Needed for production:** live offer data, a server and review step for reports, analytics that match orders to the version a shopper saw, and affiliate links that open the cart and still earn commission. That last one hasn't been verified.
+- [Customer journey](docs/customer-journey.pdf): current and redesigned, side by side
+- [Competitive analysis](docs/competitive-analysis.pdf): SimplyCodes and five other coupon sites
+- [Usability study](https://short-shopping-study.netlify.app/?practice): a practice version for reviewers, with the [study plan](docs/usability-study-plan.md)
+- [Measurement dashboard](https://simplycodes-harliekatz-dashboard.netlify.app)
 
 ## Technical documentation
 
