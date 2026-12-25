@@ -2,7 +2,7 @@
 
 An interactive prototype for one moment: someone is at a store's checkout, sees the promo code box, and leaves to look for a code. They want to know how much it saves, whether it applies to their order, why they should trust it and how to use it, and they have about ten seconds.
 
-**Live prototype:** https://ten-second-checkout.netlify.app
+**Live prototype:** https://simplycodes-harliekatz.netlify.app
 
 This is an independent design prototype. It isn't an official SimplyCodes product, and it hasn't been deployed to SimplyCodes' production site.
 
