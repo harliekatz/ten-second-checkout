@@ -2157,6 +2157,41 @@
     transform: none;
   }
 }
+/* With a mouse, a small dark label that stays by the pointer (ShowCode.tsx moves it), so it doesn't look like a second button. With a keyboard it's in the middle, above the button. */
+@media (hover: hover) {
+  .codes-page .code-tip {
+    right: auto;
+    bottom: calc(100% + 7px);
+    left: 50%;
+    padding: 4px 9px 5px;
+    border-radius: 6px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--text);
+    background: #303633;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.35);
+    transform: translate(-50%, 3px);
+  }
+  .codes-page
+    :is(.show-code, .code-link):is(:hover, :focus-visible, [data-now], [data-held])
+    .code-tip {
+    transform: translate(-50%, 0);
+  }
+  .codes-page .act .code-tip[data-near] {
+    top: 0;
+    bottom: auto;
+    left: 0;
+    transform: none;
+    transition: opacity 140ms;
+  }
+  @container offers (max-width: 659px) {
+    .codes-page .code-tip:not([data-near]) {
+      top: calc(100% + 7px);
+      bottom: auto;
+    }
+  }
+}
 /* In a narrow window with a mouse, the words sit under the button too. */
 @media (hover: hover) {
   @container offers (max-width: 659px) {

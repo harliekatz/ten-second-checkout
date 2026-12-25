@@ -37,7 +37,7 @@ I prioritized these by their potential impact on trust and conversion. I left ou
 ## Explore the prototype
 
 - [**VistaPrint**](https://simplycodes-harliekatz.netlify.app/store/vistaprint.com): each discount tier with its minimum and who qualifies. All 7 codes are sourced.
-- [**Nike**](https://simplycodes-harliekatz.netlify.app/store/nike.com): one click shows the code, copies it and opens the bag. The top pick, `FINISH`, is sourced. The other 5 codes are illustrative.
+- [**Nike**](https://simplycodes-harliekatz.netlify.app/store/nike.com): one click shows the code, copies it and opens the cart. The top pick, `FINISH`, is sourced. The other 5 codes are illustrative.
 - [**Apple**](https://simplycodes-harliekatz.netlify.app/store/apple.com): what the page does when a store has no working codes. Its other offers are sourced.
 
 These are easy to miss:

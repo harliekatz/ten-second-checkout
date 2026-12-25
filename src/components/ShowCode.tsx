@@ -1,13 +1,21 @@
 /**
  * "Show code": one press uncovers the code, copies it and opens the store's cart in a new tab.
  * The press itself copies, because browsers don't allow it later. Then the cover slides off, the copy icon turns into a check, and the cart opens. The code is still there when they come back, and pressing it does the same again.
+ * It says cart at every store, also where the store calls it a bag or a basket.
  * If the browser refuses to copy, the code is shown and selected, with a link to the cart beside it. If it holds the new tab back, the next press opens it.
  */
 import { ArrowUpRight } from '@phosphor-icons/react/dist/csr/ArrowUpRight';
 import { Check } from '@phosphor-icons/react/dist/csr/Check';
 import { Copy } from '@phosphor-icons/react/dist/csr/Copy';
 import { WarningCircle } from '@phosphor-icons/react/dist/csr/WarningCircle';
-import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react';
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type MouseEvent,
+  type PointerEvent,
+} from 'react';
 import type { CartLink } from '@/data/offers';
 import { useLastCopied, type CopyResult } from '@/hooks/useCopyCode';
 import { rememberDeparture } from '@/hooks/useReturn';
@@ -15,8 +23,10 @@ import { track, trackStoreLink } from '@/lib/events';
 import { motionAllowed } from '@/lib/motion';
 import { isModified } from '@/lib/router';
 
-/** When the check shows, after a press that slides the cover off. The slide itself is 360 ms, in store.css. */
-const CHECK_DELAY = 480;
+/** How long after the cover has slid off the check shows. The slide itself is 360 ms, in store.css. */
+const CHECK_DELAY = 120;
+/** The latest the check can show after the press, however slow the slide. */
+const CHECK_LATEST = 700;
 /** When the cart opens. Safari only lets a page open a tab within about a second of the press, and only from a timer the press sets itself. */
 const OPEN_AFTER_SLIDE = 860;
 /** The same when nothing slides: long enough to see that it copied. */
@@ -83,10 +93,37 @@ function CodeLink({ code, title, storeName, cart, shown, onShow, onCopy }: Props
     if (!step) return;
     const timer = setTimeout(
       () => setStep(step === 'sliding' ? 'copied' : null),
-      step === 'sliding' ? CHECK_DELAY : CONFIRM_MS,
+      step === 'copied' ? CONFIRM_MS : peeling ? CHECK_LATEST : CHECK_DELAY,
     );
     return () => clearTimeout(timer);
-  }, [step]);
+  }, [step, peeling]);
+
+  // With a mouse, the words stay just above the pointer, within the button's width and never over the code. Otherwise they're where store.css puts them.
+  const tip = useRef<HTMLSpanElement>(null);
+  const button = useRef<HTMLAnchorElement>(null);
+  const mouse = useRef<{ x: number; y: number } | null>(null);
+  const placeTip = () => {
+    if (!tip.current || !button.current) return;
+    tip.current.toggleAttribute('data-near', !!mouse.current);
+    if (!mouse.current) {
+      tip.current.style.translate = '';
+      return;
+    }
+    const { left, top, width } = button.current.getBoundingClientRect();
+    const { offsetWidth, offsetHeight } = tip.current;
+    const centered = mouse.current.x - left - offsetWidth / 2;
+    const x = Math.max(-8, Math.min(width - offsetWidth + 8, centered));
+    const y = Math.min(mouse.current.y - top - 12, 10) - offsetHeight;
+    tip.current.style.translate = `${Math.round(x)}px ${Math.round(y)}px`;
+  };
+  // What it says can change its width.
+  useLayoutEffect(placeTip);
+  const followMouse = (e: PointerEvent) => {
+    // Safari can report a tap as a mouse's, so the screen has to be one that can hover too.
+    if (e.pointerType === 'touch' || !matchMedia('(hover: hover)').matches) return;
+    mouse.current = e.type === 'pointerleave' ? null : { x: e.clientX, y: e.clientY };
+    placeTip();
+  };
 
   const showCopyAndOpen = (e: MouseEvent) => {
     const isDoublePress = e.detail > 1 || e.timeStamp - lastPress.current < DOUBLE_PRESS;
@@ -123,17 +160,20 @@ function CodeLink({ code, title, storeName, cart, shown, onShow, onCopy }: Props
     );
   };
 
-  const place = cart.opens ?? cart.label;
-  const where = cart.opens ?? `${cart.label} at ${storeName}`;
+  const place = cart.opens ?? 'cart';
+  const where = cart.opens ?? `cart at ${storeName}`;
   return (
     <a
       className={`${uncovered ? 'code-link' : 'show-code'} act`}
+      ref={button}
       href={cart.url}
       {...NEW_TAB}
       onClick={showCopyAndOpen}
       onAuxClick={(e) => {
         if (isMiddleClick(e)) showCopyAndOpen(e);
       }}
+      onPointerMove={followMouse}
+      onPointerLeave={followMouse}
       data-took={(copiedLast && step !== 'sliding') || undefined}
       data-sliding={step === 'sliding' || undefined}
       data-now={step === 'copied' || undefined}
@@ -153,7 +193,7 @@ function CodeLink({ code, title, storeName, cart, shown, onShow, onCopy }: Props
           </span>
         </>
       )}
-      <span key="tip" className="code-tip" aria-hidden="true">
+      <span key="tip" ref={tip} className="code-tip" aria-hidden="true">
         {heldBack ? (
           `Copied. Press again to open ${place}`
         ) : step === 'copied' ? (
@@ -166,7 +206,7 @@ function CodeLink({ code, title, storeName, cart, shown, onShow, onCopy }: Props
           <>
             <span className="tip-hover">Copy & open {place}</span>
             <span className="tip-touch">
-              {cart.opens ? `Copies & opens ${cart.opens}` : `Copies code & opens ${cart.label}`}
+              {cart.opens ? `Copies & opens ${cart.opens}` : 'Copies code & opens cart'}
             </span>
           </>
         )}
@@ -217,7 +257,7 @@ function CopyBlocked({ code, cart }: Props) {
           if (isMiddleClick(e)) leave();
         }}
       >
-        Open {cart.opens ?? cart.label}
+        Open {cart.opens ?? 'cart'}
         <ArrowUpRight size={17} weight="bold" aria-hidden="true" />
         <span className="sr"> in a new tab</span>
       </a>
