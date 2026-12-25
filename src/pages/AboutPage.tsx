@@ -92,7 +92,7 @@ const REASONS: IconPoint[] = [
 const FAILURES: [name: string, text: ReactNode][] = [
   [
     'Shoppers say why',
-    'Copied a code that didn’t work? Say what went wrong, and your note goes in its details with the date.',
+    'Copied a code that didn’t work? Tell us and suggest a label. Our team reviews it before it’s added.',
   ],
   [
     'It comes down',
