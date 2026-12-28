@@ -63,7 +63,7 @@ These are easy to miss:
 
 ## Measurement dashboard
 
-I developed a [dashboard](https://simplycodes-harliekatz-dashboard.netlify.app) to compare SimplyCodes' current website with my two redesigns on purchases, speed, and codes copied. It uses sample data to model the live experiment and will display my study's results.
+I developed a [dashboard](https://simplycodes-harliekatz-dashboard.netlify.app) to compare SimplyCodes' current website with my two redesigns on purchases, speed, and codes copied. It uses sample data to model the live experiment and displays my study's results.
 
 **What I would track:** version seen, codes copied, timestamps, shopper responses, orders, and commission.
 
@@ -71,7 +71,9 @@ I developed a [dashboard](https://simplycodes-harliekatz-dashboard.netlify.app) 
 
 ![A. Control, SimplyCodes' current website. B. Minimum viable redesign, the current design, only addressing the friction points. C. Full redesign, the same solutions in a new design, with filters and cart sharing to personalize codes.](docs/images/three-versions.png)
 
-**Usability study.** I [designed a study](https://short-shopping-study.netlify.app/?practice) in which participants make simulated purchases with all three versions in counterbalanced order. I will measure whether they choose the right code first, decision time, and preference. The study opened December 25, 2026, and is in progress.
+**Usability study.** I [designed a study](https://short-shopping-study.netlify.app/?practice) in which participants make simulated purchases with all three versions in counterbalanced order. I am measuring whether they choose the right code first, decision time, and preference. The study opened December 25, 2026, and is in progress.
+
+**Early results (22 participants).** The full redesign was most often preferred and found easiest to navigate. The minimum viable redesign had the fastest and most accurate first choices (50% correct). The full redesign matched the current website on accuracy (both 36%). These results are not conclusive.
 
 **Live experiment.** I would randomly assign search visitors to the same three versions. Comparing A with B isolates the effect of addressing the friction points. Comparing B with C tests the new design and added features together.
 

@@ -42,7 +42,7 @@ Choosing correctly and preferring a design are reported separately.
 ## Analysis
 
 - The main comparison is C against A, within the same person.
-- A difference is reported only if at least 24 people finish and the 95% interval excludes zero.
+- A difference is reported only if at least 24 people finish and the 95% interval excludes zero. Early results are shared before then for information only, not as conclusions.
 - No one is left out for being slow, choosing wrong or preferring a design.
 - If C doesn't beat B on correct choices or lowest total, this study gives no reason to build C over B.
 
