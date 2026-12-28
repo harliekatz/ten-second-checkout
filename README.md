@@ -73,7 +73,7 @@ I developed a [dashboard](https://simplycodes-harliekatz-dashboard.netlify.app) 
 
 **Usability study.** I [designed a study](https://short-shopping-study.netlify.app/?practice) in which participants make simulated purchases with all three versions in counterbalanced order. I am measuring whether they choose the right code first, decision time, and preference. The study opened December 25, 2026, and is in progress.
 
-**Early results (22 participants).** The full redesign was most often preferred and found easiest to navigate. The minimum viable redesign had the fastest and most accurate first choices (50% correct). The full redesign matched the current website on accuracy (both 36%). These results are not conclusive.
+**Early results (22 participants).** The full redesign was most often preferred and found easiest to navigate. The minimum viable redesign had the fastest and most accurate first choices. The sample is too small to draw conclusions.
 
 **Live experiment.** I would randomly assign search visitors to the same three versions. Comparing A with B isolates the effect of addressing the friction points. Comparing B with C tests the new design and added features together.
 
